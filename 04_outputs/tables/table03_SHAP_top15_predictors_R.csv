@@ -1,0 +1,16 @@
+Rank,Variable,Mean |SHAP|,% Contribution,Interpretation
+1,rq_est,1.159,10.9%,rq_est
+2,v2exl_legitlead,0.701,6.6%,v2exl_legitlead
+3,sh_xpd_chex_gd_zs,0.609,5.7%,sh_xpd_chex_gd_zs
+4,health_exp_gdp,0.575,5.4%,health_exp_gdp
+5,log_gdp_pc,0.415,3.9%,log_gdp_pc
+6,ny_gdp_pcap_pp_kd,0.393,3.7%,ny_gdp_pcap_pp_kd
+7,cc_est,0.385,3.6%,Control of corruption (WGI)
+8,sp_dyn_le00_in,0.383,3.6%,sp_dyn_le00_in
+9,log_pop,0.36,3.4%,log_pop
+10,v2x_libdem,0.357,3.4%,Liberal democracy index
+11,year_trend,0.349,3.3%,year_trend
+12,v2x_libdem_lag1,0.344,3.2%,Liberal democracy (lagged)
+13,ihr_age_2005,0.338,3.2%,Years since IHR 2005
+14,sp_pop_totl,0.333,3.1%,sp_pop_totl
+15,gov1_seats_pct,0.319,3%,Gov't legislative seat share

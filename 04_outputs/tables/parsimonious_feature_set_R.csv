@@ -1,0 +1,16 @@
+variable,construct
+rq_est,State capacity/governance
+v2xcl_rol,Legal-democratic accountability
+v2exl_legitlead,Executive-legislative structure
+sh_xpd_chex_gd_zs,Health system commitment
+log_gdp_pc,Socioeconomic capacity
+log_pop,Socioeconomic capacity
+exec_year1,Political timing
+gov_honeymoon,Political timing
+populism_score,Ideology/polarisation
+v2lgoppart,Legislative constraints
+ihr_age_2005,IHR institutional age
+election_year,Election cycle
+year_trend,Temporal control
+covid_period,Temporal control
+v2exrescon,Executive constraint

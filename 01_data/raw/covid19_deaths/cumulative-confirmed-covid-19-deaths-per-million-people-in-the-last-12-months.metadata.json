@@ -1,0 +1,34 @@
+{
+  "chart": {
+    "title": "Cumulative confirmed COVID-19 deaths per million people in the last 12 months",
+    "subtitle": "Due to varying protocols and challenges in the attribution of the cause of death, the number of confirmed deaths may not accurately represent the true number of deaths caused by COVID-19.",
+    "citation": "World Health Organization (2026); Population based on various sources (2024)",
+    "originalChartUrl": "https://ourworldindata.org/explorers/covid?Metric=Confirmed+deaths&Interval=Cumulative+%28last+12+months%29&Relative+to+population=true&country=USA~BRA~JPN~DEU",
+    "selection": [
+      "United States",
+      "Brazil",
+      "Japan",
+      "Germany"
+    ]
+  },
+  "columns": {
+    "Total confirmed deaths due to COVID-19 per million people (last 12 months)": {
+      "titleShort": "Total confirmed deaths due to COVID-19 per million people (last 12 months)",
+      "titleLong": "Total confirmed deaths due to COVID-19 per million people (last 12 months)",
+      "descriptionShort": "Total deaths attributed to COVID-19 per 1,000,000 people. Counts can include probable deaths, where reported.",
+      "descriptionProcessing": "This indicator is estimated by normalizing by population. We have used daily population estimates, which leads to changes in the denominator between datapoints from different days. For instance, the denominator for January 1st will be different to the one on January 2nd.",
+      "unit": "deaths per million people",
+      "timespan": "",
+      "type": "Numeric",
+      "owidVariableId": 1083791,
+      "shortName": "total_deaths_per_million_last12m",
+      "lastUpdated": "2026-03-05",
+      "nextUpdate": "2026-04-05",
+      "citationShort": "World Health Organization (2026); Population based on various sources (2024) – with minor processing by Our World in Data",
+      "citationLong": "World Health Organization (2026); Population based on various sources (2024) – with minor processing by Our World in Data. “Total confirmed deaths due to COVID-19 per million people (last 12 months)” [dataset]. World Health Organization, “COVID-19 Dashboard WHO COVID-19 Dashboard - Daily cases and deaths”; Various sources, “Population” [original data].",
+      "fullMetadata": "https://api.ourworldindata.org/v1/indicators/1083791.metadata.json"
+    }
+  },
+  "dateDownloaded": "2026-03-05",
+  "activeFilters": {}
+}

@@ -1,0 +1,8 @@
+Model,Metric Type,R2 Oob,Rmse Oob,Note,Rmse,Mae,R2,Metric,Mean,Sd,Ci Lower 2.5,Ci Upper 97.5,Method
+A_internal,OOB,0.8787,3.9181,OOB metrics from training (biased),NA,NA,NA,NA,NA,NA,NA,NA,NA
+B_external,OOB,0.7069,6.0913,OOB metrics from training (biased),NA,NA,NA,NA,NA,NA,NA,NA,NA
+C_external_strict,OOB,0.6945,6.2187,OOB metrics from training (biased),NA,NA,NA,NA,NA,NA,NA,NA,NA
+rf_external_strict,LOOCV,NA,NA,Leave-One-Country-Out CV (honest out-of-sample),10.8205,8.9437,0.0717,NA,NA,NA,NA,NA,NA
+NA,Bootstrap_CI_95_corrected,NA,NA,"1000 corrected LOOCV cluster bootstrap iterations (country resampling, no fixed seed)",NA,NA,NA,RMSE,10.7777374696866,0.890776688284933,9.11941186660973,12.5206113092898,corrected_cluster_bootstrap
+NA,Bootstrap_CI_95_corrected,NA,NA,"1000 corrected LOOCV cluster bootstrap iterations (country resampling, no fixed seed)",NA,NA,NA,MAE,8.93695949835584,0.839653632492909,7.38598552186958,10.5728985334767,corrected_cluster_bootstrap
+NA,Bootstrap_CI_95_corrected,NA,NA,"1000 corrected LOOCV cluster bootstrap iterations (country resampling, no fixed seed)",NA,NA,NA,R2,0.0344915075181574,0.0998565991835227,-0.176670454097873,0.20565497829421,corrected_cluster_bootstrap

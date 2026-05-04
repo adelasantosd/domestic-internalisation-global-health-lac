@@ -1,0 +1,788 @@
+﻿COUNTRY,FIRST YEAR,LAST YEAR,Variable,Old Value,New Value,Reason for Change
+Armenia,2013,2017,allhouse,0,1,The party of the chief executive got 69/131 or 53% of the total seats in the National Assembly.
+C.Verde Is.,2007,2011,allhouse,0,1,The party of the chief executive got 41/72 or 57% of the total seats. 
+C.Verde Is.,2017,,allhouse,0,1,The party of the chief executive got 40/72 or 56% of the total seats.
+Canada,2012,2017,allhouse,0,1,"The party of the chief executive got 167/308 or 54% of the total seats (2012-2015), 183/338 or 54% of the total seats (2016-2017) in the Canadian House of Commons."
+Chile,2014,2017,allhouse,0,1,The party of chief executive got 12/19 or 63% of the total seats in the Senate and 67/120 or 56% of the total seats in the Chamber of Deputies.
+Comoro Is.,2017,,allhouse,0,1,The party of the chief executive got 20/33 or 61% of the total seats.
+Congo,2014,2017,allhouse,0,1,The party of the chief executive got 89/136 or 65% of the total seats.
+Cote d'Ivoire,2017,,allhouse,0,1,The party of the chief executive got 167/255 or 65% of the total seats.
+Dom. Rep.,2010,2016,allhouse,0,1,The party of the chief executive got 105/183 or 57% of the total seats in the Chamber of Deputies and 31/32 seats in the Senate. 
+Dom. Rep.,2017,,allhouse,0,1,The party of the chief executive got 106/190 or 56% of the total seats in the Chamber of Deputies and 26/32 seats in the Senate.
+Equador,2014,2017,allhouse,0,1,The party of the chief executive got 97/137 or 71% of the total seats in the National Assembly.
+Guinea-Bissau,2010,2012,allhouse,0,1,The party of the chief executive got 67/100 seats in the People's National Assembly.
+Hungary,1995,1998,allhouse,0,1,The largest government party got more than 50% of the seats 
+Hungary,2007,2018,allhouse,0,1,The largest government party got more than 50% of the seats 
+Hungary,2007,2017,allhouse,0,1,"The party of the chief executive got 210/386 or 54% of the total seats (2007-2010), 263/386 or 69% of the total seats (2011-2014), 133/199 or 67% of the total seats (2015-2017) in the National Assembly."
+India,2015,2017,allhouse,0,1,The party of the chief executive got 282/543 or 52% of the total seats in the House of the People.
+Malawi,2010,2014,allhouse,0,1,The party of the chief executive got 112/185 or 61% of the total seats in the National Assembly.
+Mauritiania,2014,2017,allhouse,0,1,The party of the chief executive got 75/147 or 51% of the total seats.
+Mauritius,2015,2017,allhouse,0,1,The party of the chief executive got 51/69 or 74% of the total seats in the National Assembly.
+Mexico,2013,2017,allhouse,1,0,The party of the chief executive does not have an absolute majority in the legislature.
+Nicaragua,2012,2017,allhouse,0,1,"The party of the chief executive got 62/90 or 69% of the total seats (2012-2016), and 70/92 or 76% of the total seats (2017) in the National Assembly."
+Niger,2010,2011,allhouse,0,1,The party (coalition) of the chief executive got 76/112 or 68% of the total seats in the National Assembly. 
+Panama,2010,2014,allhouse,0,1,The party of the chief executive got 42/78 or 54% of the total seats in the National Assembly.
+Poland,2016,2017,allhouse,0,1,The party of the chief executive got 61/100 of the total seats in the Senate and 235/460 or 51% of the total seats in the Sejem. 
+ROK,2005,2007,allhouse,0,1,The party of the chief executive got 152/299 or 51% of the total seats (2005-2007) in the National Assembly.
+ROK,2009,2016,allhouse,0,1,"The party of the chief executive got 153/299 (51%) of the total seats (2009-2012), and 152/300 or 51% of the total seats (2013-2016) in the National Assembly."
+Sierra Leone,2008,2017,allhouse,0,1,"The party of the chief executive got 59/112 or 53% of the total seats (2008-2012), 67/112 or 60% of the total seats (2013-2017) in the National Assembly."
+Slovakia,2013,2016,allhouse,0,1,The party of the chief executive got 83/150 or 55% of the total seats in the National Council.
+Spain,2012,2016,allhouse,0,1,The party of the chief executive got 186/350 or 53% of the total seats in the Congress of Deputies and 136/208 or 65% of the total seats in the Senate.
+Suriname,2016,2017,allhouse,0,1,The party of the chief executive got 26/51 or 51% of the total seats in the National Assembly.
+Taiwan,2009,2017,allhouse,0,1,"The party of the chief executive got 81/113 or 72% of the total seats (2009-2012), 64/113 or 72% of the total seats (2013-2016), and 68/113 or 60% (2017) in the Taiwan Legislative Yuan."
+Thailand,2012,2014,allhouse,0,1,The party of the chief executive got 265/500 or 53% of the total seats in the House of Representatives.
+Zambia,2017,,allhouse,0,1,The party of the chief executive got 80/150 or 53% of the total seats.
+Eq.Guinea,2016,,dateexec,-999,4,Sources report that the presideltial election was held in 2016
+Slovakia,2016,,dateexec,3,-999,"Legislative balloting happened, and not executive election."
+Slovenia,2012,,dateexec,10,-999,"The chief executive in Slovenia is the Prime Minister and the role of the President is largely ceremonial, hence the value should be changed to -999."
+Slovenia,2017,,dateexec,11,-999,"The chief executive in Slovenia is the Prime Minister and the role of the President is largely ceremonial, hence the value should be changed to -999."
+Slovenia,2002,,dateexec,11,-999,"The chief executive in Slovenia is the Prime Minister and the role of the President is largely ceremonial, hence the value should be changed to -999."
+Zambia,2016,,dateexec,-999,8,National elections (both presidential and legislative) were held in August 2016.
+Armenia,2017,,dateleg,-999,4,Europa reports that legislative election was held in 2017
+Samoa,2017,,dateleg,3,-999,overlooked the variable
+Slovakia,2016,,dateleg,-999,3,"Legislative balloting happened, and not executive election."
+Taiwan,2014,2017,defmin,0,1,Sources report that the defense minister is a military officer in these years.
+Thailand,2016,2017,defmin,0,1,Sources indicate that the current defense minister is a member of the military. 
+Botswana,2015,,eiec,6,7,The largest party got 37/57 or 64.91% of the seats
+Botswana,2016,,eiec,6,7,The largest party got 37/57 or 64.91% of the seats
+Botswana,2017,,eiec,6,7,The largest party got 37/57 or 64.91% of the seats
+Botswana,2018,,eiec,6,7,The largest party got 37/57 or 64.91% of the seats
+Botswana,2019,,eiec,6,7,The largest party got 37/57 or 64.91% of the seats
+Samoa,2017,,eiec,6,7,EIEC is scored 7 since the legislature is scored as competitive (7).
+Uzbekistan,2017,,eiec,3,6,"PH, Europa, and IFES report that the President got 88.6% of the total votes."
+Hungary,2016,,execage,27,28,Typographical error
+Hungary,2017,,execage,27,29,Typographical error
+Latvia,2017,,execage,5,15,"PHW 2018-2019 reports that the party of the Prime Minister is ZZS, not Unity. The age of the party is 15, not 5."
+Madagascar,2014,,execage,7,1,"PHW reports that the party, A New Force for Madagascar was formed in 2013, hence the values should be changed."
+Madagascar,2015,,execage,3,2,"PHW reports that the party, A New Force for Madagascar was formed in 2013, hence the values should be changed."
+Madagascar,2016,,execage,4,3,"PHW reports that the party, A New Force for Madagascar was formed in 2013, hence the values should be changed."
+Madagascar,2017,,execage,5,4,"PHW reports that the party, A New Force for Madagascar was formed in 2013, hence the values should be changed."
+Sri Lanka,2016,,execage,70,21,"PHW reports that the party of the President is NDF, and not UNP. UNP is one of the allies of the NDF. The party age should therefore be changed."
+Sri Lanka,2017,,execage,71,22,"PHW reports that the party of the President is NDF, and not UNP. UNP is one of the allies of the NDF. The party age should therefore be changed."
+Turkmenistan,1992,,execage,2,1,Sources report that the DPT was founded in 1991.
+Turkmenistan,1993,,execage,3,2,Sources report that the DPT was founded in 1991.
+Turkmenistan,1994,,execage,4,3,Sources report that the DPT was founded in 1991.
+Turkmenistan,1995,,execage,5,4,Sources report that the DPT was founded in 1991.
+Turkmenistan,1996,,execage,6,5,Sources report that the DPT was founded in 1991.
+Turkmenistan,1997,,execage,7,6,Sources report that the DPT was founded in 1991.
+Turkmenistan,1998,,execage,8,7,Sources report that the DPT was founded in 1991.
+Turkmenistan,1999,,execage,9,8,Sources report that the DPT was founded in 1991.
+Turkmenistan,2000,,execage,10,9,Sources report that the DPT was founded in 1991.
+Turkmenistan,2001,,execage,11,10,Sources report that the DPT was founded in 1991.
+Turkmenistan,2002,,execage,12,11,Sources report that the DPT was founded in 1991.
+Turkmenistan,2003,,execage,13,12,Sources report that the DPT was founded in 1991.
+Turkmenistan,2004,,execage,14,13,Sources report that the DPT was founded in 1991.
+Turkmenistan,2005,,execage,15,14,Sources report that the DPT was founded in 1991.
+Turkmenistan,2006,,execage,16,15,Sources report that the DPT was founded in 1991.
+Turkmenistan,2007,,execage,17,16,Sources report that the DPT was founded in 1991.
+Turkmenistan,2008,,execage,18,17,Sources report that the DPT was founded in 1991.
+Turkmenistan,2009,,execage,19,18,Sources report that the DPT was founded in 1991.
+Turkmenistan,2010,,execage,20,19,Sources report that the DPT was founded in 1991.
+Turkmenistan,2011,,execage,21,20,Sources report that the DPT was founded in 1991.
+Turkmenistan,2012,,execage,22,21,Sources report that the DPT was founded in 1991.
+Turkmenistan,2013,,execage,23,22,Sources report that the DPT was founded in 1991.
+Turkmenistan,2014,,execage,24,23,Sources report that the DPT was founded in 1991.
+Turkmenistan,2015,,execage,25,24,Sources report that the DPT was founded in 1991.
+Turkmenistan,2016,,execage,26,25,Sources report that the DPT was founded in 1991.
+Turkmenistan,2017,,execage,27,26,Sources report that the DPT was founded in 1991.
+Turkmenistan,2018,,execage,28,27,Sources report that the DPT was founded in 1991.
+Turkmenistan,2019,,execage,29,28,Sources report that the DPT was founded in 1991.
+Turkmenistan,2020,,execage,30,29,Sources report that the DPT was founded in 1991.
+Latvia,2017,,execme,Unity,ZZS,"PHW 2018-2019 reports that the party of the Prime Minister is ZZS, not Unity. "
+Madagascar,2014,,execme,TGV,A New Force for Madagascar,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect, and his party's term in office has already started."
+Sri Lanka,2016,2017,execme,UNP,NDF,"PHW reports that the party of the President is NDF, and not UNP. UNP is one of the allies of the NDF."
+Libya,2013,2014,execnat,1,0,Overlooked the variable
+Latvia,2017,,execrlc,0,2,"PHW 2018-2019 reports that the party of the Prime Minister is ZZS, not Unity. ZZS is a center party, hence the change."
+Libya,2011,2017,execrlc,3,0,Overlooked the variable
+Latvia,2017,,execrurl,0,1,"PHW 2018-2019 reports that the party of the Prime Minister is ZZS, not Unity.  Rural issues are a key component of ZZS platforms, hence the change."
+Eq.Guinea,2016,,exelec,0,1,Sources report that the presideltial election was held in 2016
+Slovakia,2016,,exelec,1,0,"Legislative balloting happened, and not executive election."
+Slovenia,2012,,exelec,1,0,"The chief executive in Slovenia is the Prime Minister and the role of the President is largely ceremonial, hence the value should be changed to 0."
+Slovenia,2017,,exelec,1,0,"The chief executive in Slovenia is the Prime Minister and the role of the President is largely ceremonial, hence the value should be changed to 0."
+Slovenia,2002,,exelec,1,0,"The chief executive in Slovenia is the Prime Minister and the role of the President is largely ceremonial, hence the value should be changed to 0."
+Zambia,2016,,exelec,0,1,National elections (both presidential and legislative) were held in August 2016.
+Congo (DRC),2017,,finittrm,1,0,"The president should be limited to a five-year term, however, the election in 2016 was postponed."
+Albania,2016,,gov1age,24,25,overlooked the variable
+Albania,2017,,gov1age,24,26,overlooked the variable
+Estonia,2017,,gov1age,24,26,The party of the new chief executive is the  leading government party
+Hungary,2016,,gov1age,27,28,Typographical error
+Hungary,2017,,gov1age,27,29,Typographical error
+Turkmenistan,1992,,gov1age,4,1,Sources report that the DPT was founded in 1991.
+Turkmenistan,1993,,gov1age,5,2,Sources report that the DPT was founded in 1991.
+Turkmenistan,1994,,gov1age,6,3,Sources report that the DPT was founded in 1991.
+Turkmenistan,1995,,gov1age,7,4,Sources report that the DPT was founded in 1991.
+Turkmenistan,1996,,gov1age,8,5,Sources report that the DPT was founded in 1991.
+Turkmenistan,1997,,gov1age,9,6,Sources report that the DPT was founded in 1991.
+Turkmenistan,1998,,gov1age,10,7,Sources report that the DPT was founded in 1991.
+Turkmenistan,1999,,gov1age,11,8,Sources report that the DPT was founded in 1991.
+Turkmenistan,2000,,gov1age,12,9,Sources report that the DPT was founded in 1991.
+Turkmenistan,2001,,gov1age,13,10,Sources report that the DPT was founded in 1991.
+Turkmenistan,2002,,gov1age,14,11,Sources report that the DPT was founded in 1991.
+Turkmenistan,2003,,gov1age,15,12,Sources report that the DPT was founded in 1991.
+Turkmenistan,2004,,gov1age,16,13,Sources report that the DPT was founded in 1991.
+Turkmenistan,2005,,gov1age,17,14,Sources report that the DPT was founded in 1991.
+Turkmenistan,2006,,gov1age,18,15,Sources report that the DPT was founded in 1991.
+Turkmenistan,2007,,gov1age,19,16,Sources report that the DPT was founded in 1991.
+Turkmenistan,2008,,gov1age,20,17,Sources report that the DPT was founded in 1991.
+Turkmenistan,2009,,gov1age,21,18,Sources report that the DPT was founded in 1991.
+Turkmenistan,2010,,gov1age,22,19,Sources report that the DPT was founded in 1991.
+Turkmenistan,2011,,gov1age,23,20,Sources report that the DPT was founded in 1991.
+Turkmenistan,2012,,gov1age,24,21,Sources report that the DPT was founded in 1991.
+Turkmenistan,2013,,gov1age,25,22,Sources report that the DPT was founded in 1991.
+Turkmenistan,2014,,gov1age,26,23,Sources report that the DPT was founded in 1991.
+Turkmenistan,2015,,gov1age,27,24,Sources report that the DPT was founded in 1991.
+Turkmenistan,2016,,gov1age,28,25,Sources report that the DPT was founded in 1991.
+Turkmenistan,2017,,gov1age,29,26,Sources report that the DPT was founded in 1991.
+Turkmenistan,2018,,gov1age,30,27,Sources report that the DPT was founded in 1991.
+Turkmenistan,2019,,gov1age,31,28,Sources report that the DPT was founded in 1991.
+Turkmenistan,2020,,gov1age,32,29,Sources report that the DPT was founded in 1991.
+Estonia,2017,,gov1me,RE,EK,The party of the new chief executive is the  leading government party
+Estonia,2017,,gov1nat,0,1,The party of the new chief executive is the  leading government party
+Estonia,2017,,gov1rlc,1,2,The party of the new chief executive is the  leading government party
+Comoro Is.,2015,2016,gov1seat,2,20,Typographical error
+Estonia,2017,,gov1seat,30,27,The party of the new chief executive is the  leading government party
+Samoa,2017,,gov1seat,47,35,"PH 2019 reports that the HRPP won only 35 seats, the other 12 were independents, but were aligned with the largest government party."
+Syria,2017,,gov1seat,184,200,Followed the data from the PHW because there were conflicting seats in the other sources.
+Syria,2013,2016,gov1seat,168,184,IFES reports that the NPF won a total of 168 seats.
+Venezuela,2016,2017,gov1seat,109,55,overlooked the variable
+Vietnam,2017,,gov1seat,473,475,"PH, Europa, and IFES report that the VCP won 475 seats, and not 473 as reported by IPU Parline."
+Estonia,2017,,gov1vote,27.7,24.8,The party of the new chief executive is the  leading government party
+Albania,2016,,gov2age,9,10,overlooked the variable
+Albania,2017,,gov2age,9,11,overlooked the variable
+Angola,2013,,gov2age,47,-999,overlooked the variable
+Angola,2014,,gov2age,48,-999,overlooked the variable
+Angola,2015,,gov2age,49,-999,overlooked the variable
+Angola,2016,,gov2age,50,-999,overlooked the variable
+Argentina,1990,,gov2age,0,11,Typographical error
+Argentina,1991,,gov2age,1,12,Typographical error
+Sweden,2016,,gov2seat,26,25,overlooked the variable
+Sweden,2017,,gov2seat,27,25,overlooked the variable
+Albania,2016,,gov3age,23,24,overlooked the variable
+Albania,2017,,gov3age,23,25,overlooked the variable
+Albania,2013,,gov3age,7,8,Typographical error
+Turkey,2001,,gov3age,17,18,Typographical error
+Turkey,2002,,gov3age,17,19,Typographical error
+Morocco,2017,,govoth,1,3,PHW and IPU Parline report that there are two other parties that are part of the government (USFP and UC).
+Morocco,2017,,govothst,12,51,PHW and IPU Parline report that there are two other parties that are part of the government (USFP and UC).
+Armenia,2017,,legelec,0,1,Europa reports that legislative election was held in 2017
+Samoa,2017,,legelec,1,0,overlooked the variable
+Slovakia,2016,,legelec,0,1,"Legislative balloting happened, and not executive election."
+Bhutan,2014,,liec,6,7,The largest party got 32/47 or 68.08% of the seats
+Bhutan,2015,,liec,6,7,The largest party got 32/47 or 68.08% of the seats
+Bhutan,2016,,liec,6,7,The largest party got 32/47 or 68.08% of the seats
+Bhutan,2017,,liec,6,7,The largest party got 32/47 or 68.08% of the seats
+Bhutan,2018,,liec,6,7,The largest party got 32/47 or 68.08% of the seats
+Kyrgyzstan,2011,2017,liec,6,7,The largest government party got less than 75% of the total seats.
+Samoa,2017,,liec,6,7,"PH reports that only 35 (and not 47) of the total seats were won by the HRPP, hence 0.7% merits the value of 7 in the LIEC."
+Somalia,2013,2017,liec,1,2,"Under the terms of the constitution approved in August 2012, a new bicameral legislature, the Federal Parliament was created. Owing to the difficulty of conducting elections, it was agreed that the initial members of the new parliament would be selected by the clans. Hence, there is an indirectly elected legislature."
+Syria,2017,,liec,7,6,"Since the NPF won 200 out of the 250 seats (80%) as indicated in the PHW, liec should have a score of 6."
+Libya,2011,2017,military,1,0,Overlooked the variable
+Nigeria,2016,2017,military,0,1,Europa reports that the chief executive is a retired Major General.
+Singapore,2005,2017,military,0,1,Europa reports that Prime Minister Lee Hsien Loong is a retired Brigadier General. 
+Thailand,2015,2017,military,0,1,"There was a military coup from 2014 to 2019, headed by the National Council for Peace and Order Leader General Prayut Chan-o-cha."
+Madagascar,2014,2017,multpl,-999,1,"PHW reports that under the 2010 constitution, the president is elected for a five year term, renewable twice."
+Thailand,2016,2017,multpl,1,-999,There was a military coup from 2014 to 2019.
+Venezuela,2010,2017,multpl,0,1,"PH and IFES report that in February 2009, a national referendum approved the elimination of term limits on all elected officials, including the presidency."
+Morocco,2017,,numul,23,4,PHW and IPU Parline report that the other independent party (UC) was part of the government.
+Syria,2017,,numul,0,50,PHW indicates that there are 50 independents who won in the legislative balloting.
+Syria,2013,2016,numul,0,77,IFES reports that independents won 77 seats.
+Tajikistan,2015,2016,numul,1,0,overlooked the variable
+Albania,2016,,opp1age,25,26,overlooked the variable
+Albania,2017,,opp1age,25,27,overlooked the variable
+Angola,2013,,opp1age,0,47,overlooked the variable
+Angola,2014,,opp1age,0,48,overlooked the variable
+Angola,2015,,opp1age,0,49,overlooked the variable
+Angola,2016,,opp1age,0,50,overlooked the variable
+Armenia,1999,,opp1age,8,9,Typographical error
+Columbia,2016,,opp1age,1,2,overlooked the variable
+Columbia,2017,,opp1age,1,3,overlooked the variable
+Cote d'Ivoire,1997,,opp1age,2,4,Typographical error
+Cote d'Ivoire,1998,,opp1age,2,5,Typographical error
+Estonia,2017,,opp1age,26,24,The party of the new chief executive is the  leading government party
+Hungary,2016,,opp1age,27,28,Typographical error
+Hungary,2017,,opp1age,1,1,Typographical error
+Cyprus,1985,,opp1me,8,9,Typographical error
+Cyprus,1986,,opp1me,9,10,Typographical error
+Cyprus,1987,,opp1me,10,11,Typographical error
+Cyprus,1988,,opp1me,11,12,Typographical error
+Estonia,2017,,opp1me,EK,RE,The party of the new chief executive is the  leading government party
+South Sudan,2017,,opp1me,NA,Members of the Opposition,"According to the terms of the Agreement on the Resolution of the Conflict in South Sudan, signed in August 2015, the NLA was to be expanded to 400 members and was to be known as the Transitional National Legislative Assembly (TNLA). The additional 68 members were selected to represent: the South Sudan armed opposition (50 members); former detainees (one member); other political parties (17 members). The TNLA was established on 4 August 2016 and was officially inaugurated on 14 August."
+Syria,2017,,opp1me,independent,NA,Followed the information from the PHW.
+Syria,2013,2016,opp1me,independent,Popular Front for Change and Liberation,"IFES reports that the opposition party, Popular Front for Change and Liberation won 5 seats."
+Estonia,2017,,opp1nat,1,0,The party of the new chief executive is the  leading government party
+Estonia,2017,,opp1rlc,2,1,The party of the new chief executive is the  leading government party
+Estonia,2017,,opp1seat,27,30,The party of the new chief executive is the  leading government party
+Samoa,2017,,opp1seat,3,2,"PH 2019, IFES and IPU Parline report that the TSP won only 2 seats, contrary to Europaworld."
+South Sudan,2017,,opp1seat,0,68,"According to the terms of the Agreement on the Resolution of the Conflict in South Sudan, signed in August 2015, the NLA was to be expanded to 400 members and was to be known as the Transitional National Legislative Assembly (TNLA). The additional 68 members were selected to represent: the South Sudan armed opposition (50 members); former detainees (one member); other political parties (17 members). The TNLA was established on 4 August 2016 and was officially inaugurated on 14 August."
+Syria,2017,,opp1seat,59,0,Followed the information from the PHW.
+Syria,2013,2016,opp1seat,83,5,"IFES reports that the opposition party, Popular Front for Change and Liberation won 5 seats."
+Venezuela,2016,2017,opp1seat,55,109,overlooked the variable
+Estonia,2017,,opp1vote,24.8,27.7,The party of the new chief executive is the  leading government party
+Hungary,2016,,opp2me,1,2,Typographical error
+Hungary,2017,,opp2me,25,23,Overlooked the variable
+Syria,2017,,opp2vote,2,0,There were no opposition parties clearly stated in the PHW.
+Morocco,2017,,opp3me,USFP,MDS,PHW and IPU Parline report that USFP is part of the government.
+Ukraine,2015,2017,opp3me,Others,Strong Ukraine,overlooked the variable
+Morocco,2017,,opp3seat,20,3,PHW and IPU Parline report that USFP is part of the government.
+Ukraine,2015,2017,opp3seat,4,1,overlooked the variable
+Venezuela,2016,2017,oppmajh,0,1,"The opposition party, MUD, got 109/167 or 65% of the total seats."
+Morocco,2017,,oppoth,1,0,"PHW and IPU Parline report that there are no other opposition parties aside from PAM, Istiqlal, and MDS."
+Ukraine,2015,2017,oppoth,0,3,overlooked the variable
+Morocco,2017,,oppothst,3,0,"PHW and IPU Parline report that there are no other opposition parties aside from PAM, Istiqlal, and MDS."
+Ukraine,2015,2017,oppothst,0,3,overlooked the variable
+Australia,1996,,partyin,12,13,Typographical error
+Croatia,2011,2015,percent1,32.4,-999,The head of the government is the Prime Minister
+Croatia,2016,2019,percent1,37.82,-999,The head of the government is the Prime Minister
+Madagascar,2014,,percent1,-999,15.85,"Since the presidential election took place in December 2013, the value for percent1 and percentl should show up in the year 2014. "
+Zambia,2016,,percent1,50.35,48.3,"Following the death of President Michael Sata in October 2014, a presidential by-election was held in January 20, 2015. Edgar Lungu was elected garnering 48.3% of the votes."
+Croatia,2011,2015,percentl,60.3,-999,The head of the government is the Prime Minister
+Croatia,2016,2019,percentl,50.74,999,The head of the government is the Prime Minister
+Czech Rep.,2013,,percentl,-99,-999,Typographical error
+Madagascar,2014,,percentl,-999,53.49,"Since the presidential election took place in December 2013, the value for percent1 and percentl should show up in the year 2014. "
+Botswana,1985,,prtyin,19,20,Typographical error
+Botswana,1986,,prtyin,20,21,Typographical error
+Botswana,1987,,prtyin,21,22,Typographical error
+Botswana,1988,,prtyin,22,23,Typographical error
+Botswana,1989,,prtyin,23,24,Typographical error
+Botswana,1990,,prtyin,24,25,Typographical error
+Botswana,1991,,prtyin,25,26,Typographical error
+Botswana,1992,,prtyin,26,27,Typographical error
+Botswana,1993,,prtyin,27,28,Typographical error
+Botswana,1994,,prtyin,28,29,Typographical error
+Botswana,1995,,prtyin,29,30,Typographical error
+Botswana,1996,,prtyin,30,31,Typographical error
+Botswana,1997,,prtyin,31,32,Typographical error
+Botswana,1998,,prtyin,32,33,Typographical error
+Botswana,1999,,prtyin,33,34,Typographical error
+Botswana,2000,,prtyin,34,35,Typographical error
+Botswana,2001,,prtyin,35,36,Typographical error
+Botswana,2002,,prtyin,36,37,Typographical error
+Botswana,2003,,prtyin,37,38,Typographical error
+Botswana,2004,,prtyin,38,39,Typographical error
+Botswana,2005,,prtyin,39,40,Typographical error
+Botswana,2006,,prtyin,40,41,Typographical error
+Botswana,2007,,prtyin,41,42,Typographical error
+Botswana,2008,,prtyin,42,43,Typographical error
+Botswana,2009,,prtyin,43,44,Typographical error
+Botswana,2010,,prtyin,44,45,Typographical error
+Botswana,2011,,prtyin,45,46,Typographical error
+Botswana,2012,,prtyin,46,47,Typographical error
+Botswana,2013,,prtyin,47,48,Typographical error
+Botswana,2014,,prtyin,48,49,Typographical error
+Botswana,2015,,prtyin,49,50,Typographical error
+Botswana,2016,,prtyin,50,51,Typographical error
+Botswana,2017,,prtyin,51,52,Typographical error
+Dom. Rep.,2000,,prtyin,3,4,Typographical error
+Ghana,2017,,prtyin,9,1,Election was held in 2016 and the new Chief executive is in a different party
+Madagascar,2014,,prtyin,5,1,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect, and his party's term in office has already started."
+Madagascar,2015,,prtyin,1,2,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect, and his party's term in office has already started."
+Madagascar,2016,,prtyin,2,3,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect, and his party's term in office has already started."
+Madagascar,2017,,prtyin,3,4,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect, and his party's term in office has already started."
+Senegal,2002,,prtyin,1,2,Typographical error
+Senegal,2003,,prtyin,2,3,Typographical error
+Senegal,2004,,prtyin,3,4,Typographical error
+Senegal,2005,,prtyin,4,5,Typographical error
+Senegal,2006,,prtyin,5,6,Typographical error
+Senegal,2007,,prtyin,6,7,Typographical error
+Senegal,2008,,prtyin,7,8,Typographical error
+Senegal,2009,,prtyin,8,9,Typographical error
+Senegal,2010,,prtyin,9,10,Typographical error
+Senegal,2011,,prtyin,10,11,Typographical error
+Senegal,2012,,prtyin,11,12,Typographical error
+Suriname,1992,,prtyin,1,2,Typographical error
+Suriname,1993,,prtyin,2,3,Typographical error
+Suriname,1994,,prtyin,3,4,Typographical error
+Suriname,1995,,prtyin,4,5,Typographical error
+Suriname,1996,,prtyin,5,6,Typographical error
+Suriname,1997,,prtyin,6,1,Typographical error
+Suriname,1998,,prtyin,7,2,Typographical error
+Suriname,1999,,prtyin,8,3,Typographical error
+Suriname,2000,,prtyin,9,4,Typographical error
+Ireland,1983,,ptyin,1,2,Typographical error
+Ireland,1984,,ptyin,2,3,Typographical error
+Ireland,1985,,ptyin,3,4,Typographical error
+Ireland,1986,,ptyin,4,5,Typographical error
+Ireland,1987,,ptyin,5,6,Typographical error
+Suriname,2010,,ptyin,10,1,Typographical error
+Romania,1990,2017,system,2,0,"All sources including the DPI codebook reports that the system is presidential, not parliamentary."
+Greece,2011,,totalseats,301,300,Typographical error
+Greece,2012,,totalseats,302,300,Typographical error
+South Sudan,2017,,totalseats,332,400,"According to the terms of the Agreement on the Resolution of the Conflict in South Sudan, signed in August 2015, the NLA was to be expanded to 400 members and was to be known as the Transitional National Legislative Assembly (TNLA). The additional 68 members were selected to represent: the South Sudan armed opposition (50 members); former detainees (one member); other political parties (17 members). The TNLA was established on 4 August 2016 and was officially inaugurated on 14 August."
+Togo,2016,2017,totalseats,100,91,overlooked the variable
+Morocco,2017,,ulprty,4,3,PHW and IPU Parline report that the other independent party (UC) was part of the government.
+Syria,2017,,ulprty,0,50,PHW indicates that there are 50 independents who won in the legislative balloting.
+Syria,2013,2016,ulprty,0,77,IFES reports that independents won 77 seats.
+Tajikistan,2015,2016,ulprty,1,0,overlooked the variable
+Chad,2016,,yrcurnt,1,0,overlooked the variable
+Chad,2017,,yrcurnt,1,4,overlooked the variable
+Congo,2017,,yrcurnt,6,4,IFES reports that the term of the excecutive was reduced from 7 years to 5 years
+Egypt,2015,,yrcurnt,4,,Sources indicate that the term of the executive was reduced from 5 years to 4 years
+Egypt,2016,,yrcurnt,3,,Sources indicate that the term of the executive was reduced from 5 years to 4 years
+Egypt,2017,,yrcurnt,2,,Sources indicate that the term of the executive was reduced from 5 years to 4 years
+Hungary,2016,,yrcurnt,3,2,Typographical error
+Hungary,2017,,yrcurnt,3,1,Typographical error
+Madagascar,2014,2017,yrcurnt,-999,1,"There was a presidential election in December 2013 and according to the 2010 constitution, the president-elect will serve for five years, this variable should be changed to 1."
+Madagascar,2014,,yrcurnt,-999,4,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect, and his term in the office has already started."
+Madagascar,2015,,yrcurnt,4,3,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect, and his term in the office has already started."
+Madagascar,2016,,yrcurnt,3,2,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect, and his term in the office has already started."
+Madagascar,2017,,yrcurnt,2,1,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect, and his term in the office has already started."
+Thailand,2016,,yrcurnt,2,-999,There was a military coup from 2014 to 2019.
+Thailand,2017,,yrcurnt,1,-999,There was a military coup from 2014 to 2019.
+Uzbekistan,2017,,yrcurnt,3,4,"PH and IFES report that presidential elections were not due until 2020, but due to the death of President KARIMOV in September 2016, an early election was called to fill the seat. Hence, the president starts his five-year term in this year."
+Zambia,2016,,yrcurnt,4,0,"Egdar Lungu served out the remainder of the ex-President's term, after winning in the January 2015 presidential by-election."
+Zambia,2017,,yrcurnt,3,4,"Edgar Lungu won in the 2016 elections as President, hence he gets to start a new term."
+Dom. Rep.,2017,,yrsoffc,5,1,The head of the government last term was ended in 2016
+Egypt,2016,,yrsoffc,1,2,Typographical error
+Egypt,2017,,yrsoffc,1,3,Typographical error
+Guinea-Bissau,2016,,yrsoffc,1,2,Typographical error
+Guinea-Bissau,2017,,yrsoffc,1,3,Typographical error
+Madagascar,2014,,yrsoffc,5,1,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect."
+Madagascar,2015,,yrsoffc,1,2,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect."
+Madagascar,2016,,yrsoffc,2,3,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect."
+Madagascar,2017,,yrsoffc,3,4,"PHW and IFES report that the presidential election took place in December 2013, hence by January of 2014, Hery Martial Rajaonarimampianina Rakotoarimanana is now the president-elect."
+Turkey,2008,,yrsoffc,1,6,"The head of the government of Turkey during these years is the Prime Minister and not the President, hence Erdogan's years of office is continued."
+Turkey,2009,,yrsoffc,2,7,"The head of the government of Turkey during these years is the Prime Minister and not the President, hence Erdogan's years of office is continued."
+Turkey,2010,,yrsoffc,3,8,"The head of the government of Turkey during these years is the Prime Minister and not the President, hence Erdogan's years of office is continued."
+Turkey,2011,,yrsoffc,4,9,"The head of the government of Turkey during these years is the Prime Minister and not the President, hence Erdogan's years of office is continued."
+Turkey,2012,,yrsoffc,5,10,"The head of the government of Turkey during these years is the Prime Minister and not the President, hence Erdogan's years of office is continued."
+Turkey,2013,,yrsoffc,6,11,"The head of the government of Turkey during these years is the Prime Minister and not the President, hence Erdogan's years of office is continued."
+Turkey,2014,,yrsoffc,7,12,"The head of the government of Turkey during these years is the Prime Minister and not the President, hence Erdogan's years of office is continued."
+Zambia,2015,,yrsoffc,4,1,"Guy Scott was the Acting Chief of State and Head of Government since 28 October 2014 because of the untimely death of President Michael Sata until the Presidential Election on January 20, 2015."
+Bolivia,1996,,,10,11,Typographical error
+Bolivia,1997,,,10,12,Typographical error
+Bolivia,1998,,,10,13,Typographical error
+Portugal,2017,2020,percent1,-999,52,"The chief executive is the President, hence this should have a value."
+Portugal,1983,2017,system,2,1,"The system is assembly-elected presidential, hence this should be changed to 1."
+Portugal,2017,,yrsoffc,2,1,"The chief executive, President, has just been elected in January 2016, hence for 2017 he gets 1."
+Portugal,2017,,yrcurnt,2,4,"The chief executive, President, has just been elected in January 2016, hence for 2017 he gets 4."
+Portugal,2016,2017,execme,PS,PSD,"The chief executive, President, is part of the PSD, not PS."
+Portugal,2017,,execage,44,43,PSD was established in 1974.
+Portugal,2017,,execrlc,3,1,PSD is right-wing.
+Portugal,2016,,yrsoffc,1,5,"Former President Anibal Silva was still in the office as of January 1, 2016."
+Portugal,2012,,yrcurnt,3,4,"Former President Anibal Silva was re-elected in January 2011, hence current years in office as of 2012 is 4."
+Portugal,2013,,yrcurnt,2,3,"Former President Anibal Silva was re-elected in January 2011, hence current years in office as of 2013 is 3."
+Portugal,2014,,yrcurnt,1,2,"Former President Anibal Silva was re-elected in January 2011, hence current years in office as of 2014 is 2."
+Portugal,2015,,yrcurnt,0,1,"Former President Anibal Silva was re-elected in January 2011, hence current years in office as of 2015 is 1."
+Portugal,2016,,yrcurnt,3,0,"Former President Anibal Silva was re-elected in January 2011, hence current years in office as of 2016 is 0."
+Portugal,2007,,yrsoffc,2,1,"Former President Anibal Silva was elected in January 2006, hence for 2007, this value should have 1."
+Portugal,2008,,yrsoffc,3,2,"Former President Anibal Silva was elected in January 2006, hence for 2008, this value should have 2."
+Portugal,2009,,yrsoffc,4,3,"Former President Anibal Silva was elected in January 2006, hence for 2009, this value should have 3."
+Portugal,2010,,yrsoffc,5,4,"Former President Anibal Silva was elected in January 2006, hence for 2010, this value should have 4."
+Portugal,2011,,yrsoffc,6,5,"Former President Anibal Silva was elected in January 2006, hence for 2011, this value should have 5."
+Portugal,2012,,yrsoffc,1,6,"Former President Anibal Silva was re-elected in January 2011, hence for 2012, this value should have 6."
+Portugal,2013,,yrsoffc,2,7,"Former President Anibal Silva was re-elected in January 2011, hence for 2013, this value should have 7."
+Portugal,2014,,yrsoffc,3,8,"Former President Anibal Silva was re-elected in January 2011, hence for 2014, this value should have 8."
+Portugal,2015,,yrsoffc,4,9,"Former President Anibal Silva was re-elected in January 2011, hence for 2015, this value should have 9."
+Portugal,2016,,yrsoffc,5,10,"Former President Anibal Silva was re-elected in January 2011, hence for 2016, this value should have 10."
+Portugal,2007,,yrcurnt,2,4,"Former President Anibal Silva was elected in January 2006, hence for 2007, this value should be 4."
+Portugal,2008,,yrcurnt,1,3,"Former President Anibal Silva was elected in January 2006, hence for 2008, this value should be 3."
+Portugal,2009,,yrcurnt,0,2,"Former President Anibal Silva was elected in January 2006, hence for 2009, this value should be 2."
+Portugal,2010,,yrcurnt,3,1,"Former President Anibal Silva was elected in January 2006, hence for 2010, this value should be 1."
+Portugal,2011,,yrcurnt,2,0,"Former President Anibal Silva was elected in January 2006, hence for 2011, this value should be 0."
+Portugal,2007,2011,percent1,-999,50.54,"The chief executive is the President, hence this value was changed to the % of votes of the President."
+Portugal,2012,2016,percent1,-999,52.95,"The chief executive is the President, hence this value was changed to the % of votes of the President."
+Portugal,2007,,prtyin,2,1,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2008,,prtyin,3,2,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2009,,prtyin,4,3,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2010,,prtyin,5,4,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2011,,prtyin,6,5,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2012,,prtyin,1,6,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2013,,prtyin,2,7,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2014,,prtyin,3,8,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2015,,prtyin,4,9,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2016,,prtyin,1,10,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2017,,prtyin,2,11,"The party of former President Anibal Silva is PSD, hece this value should be changed."
+Portugal,2007,2011,execme,PS,PSD,"The party of former President Anibal Silva is PSD, not PS."
+Portugal,2007,2011,execrlc,3,1,PSD is right-wing.
+Portugal,16,,execrlc,3,1,PSD is right-wing.
+Portugal,2007,,execage,34,33,PSD was established in 1974.
+Portugal,2008,,execage,35,34,PSD was established in 1974.
+Portugal,2009,,execage,36,35,PSD was established in 1974.
+Portugal,2010,,execage,37,36,PSD was established in 1974.
+Portugal,2011,,execage,38,37,PSD was established in 1974.
+Portugal,2016,,execage,43,42,PSD was established in 1974.
+Portugal,2002,2006,percent1,-999,55.76,"The chief executive is the President, hence this value was changed to the % of votes of the President."
+Portugal,2000,,yrsoffc,1,4,"Jose Sampaio was the elected President (chief executive), hence the values changed."
+Portugal,2001,,yrsoffc,2,5,"Jose Sampaio was the elected President (chief executive), hence the values changed."
+Portugal,2002,,yrsoffc,3,6,"Jose Sampaio was the elected President (chief executive), hence the values changed."
+Portugal,2003,,yrsoffc,1,7,"Jose Sampaio was the elected President (chief executive), hence the values changed."
+Portugal,2004,,yrsoffc,2,8,"Jose Sampaio was the elected President (chief executive), hence the values changed."
+Portugal,2005,,yrsoffc,3,9,"Jose Sampaio was the elected President (chief executive), hence the values changed."
+Portugal,2006,,yrsoffc,1,10,"Jose Sampaio was the elected President (chief executive), hence the values changed."
+Portugal,2000,,yrcurnt,2,1,The elected President (chief executive) still has two years in his term.
+Portugal,2001,,yrcurnt,1,0,The elected President (chief executive) still has one year in his term.
+Portugal,2002,,yrcurnt,0,4,"The President (chief executive) was re-elected, hence has 5 years in his term."
+Portugal,2003,,yrcurnt,2,3,"The President (chief executive) was re-elected, hence has 4 more years in his term."
+Portugal,2004,,yrcurnt,1,2,"The President (chief executive) was re-elected, hence has 3 more years in his term."
+Portugal,2005,,yrcurnt,0,1,"The President (chief executive) was re-elected, hence has two more years in his term."
+Portugal,2006,,yrcurnt,3,0,"The President (chief executive) was re-elected, hence has 1 more year in his term."
+Portugal,1997,2001,percent1,-999,53.8,"The chief executive is the President, hence this value was changed to the % of votes of the President."
+Portugal,1987,,yrsoffc,2,1,"Mario Soares was the elected President (chief executive), hence the values changed."
+Portugal,1988,,yrsoffc,1,2,"Mario Soares was the elected President (chief executive), hence the values changed."
+Portugal,1989,,yrsoffc,2,3,"Mario Soares was the elected President (chief executive), hence the values changed."
+Portugal,1990,,yrsoffc,3,4,"Mario Soares was the elected President (chief executive), hence the values changed."
+Portugal,1991,,yrsoffc,4,5,"Mario Soares was the elected President (chief executive), hence the values changed."
+Portugal,1992,,yrsoffc,5,6,"Mario Soares was the elected President (chief executive), hence the values changed."
+Portugal,1993,,yrsoffc,6,7,"Mario Soares was the elected President (chief executive), hence the values changed."
+Portugal,1994,,yrsoffc,7,8,"Mario Soares was the elected President (chief executive), hence the values changed."
+Portugal,1995,,yrsoffc,8,9,"Mario Soares was the elected President (chief executive), hence the values changed."
+Portugal,1996,,yrsoffc,1,10,"Mario Soares was the elected President (chief executive), hence the values changed."
+Portugal,1987,1991,percent1,-999,25.43,"The chief executive is the President, hence this value was changed to the % of votes of the eventual President."
+Portugal,1987,1991,percentl,-999,51,"The chief executive is the President, hence this value was changed to the % of votes of the President."
+Portugal,1992,1996,percent1,-999,70.4,"The chief executive is the President, hence this value was changed to the % of votes of the President."
+Portugal,1987,,yrcurnt,0,4,"The President (chief executive) was elected in 1986, hence has 5 years in his term."
+Portugal,1992,,yrcurnt,3,4,"The President (chief executive) was re-elected in 1991, hence has 5 years remaining in his term."
+Portugal,1993,,yrcurnt,2,3,"The President (chief executive) was re-elected in 1991, hence has 4 years remaining in his term."
+Portugal,1994,,yrcurnt,1,2,"The President (chief executive) was re-elected in 1991, hence has 3 years remaining in his term."
+Portugal,1995,,yrcurnt,0,1,"The President (chief executive) was re-elected in 1991, hence has 2 years remaining in his term."
+Portugal,1996,,yrcurnt,3,0,"The President (chief executive) was re-elected in 1991, hence has 1 year remaining in his term."
+Portugal,1987,,prtyin,2,1,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1988,,prtyin,3,2,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1989,,prtyin,4,3,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1990,,prtyin,5,4,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1991,,prtyin,6,5,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1992,,prtyin,7,6,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1993,,prtyin,8,7,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1994,,prtyin,9,8,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1995,,prtyin,10,9,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1996,,prtyin,1,10,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1997,,prtyin,2,11,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1998,,prtyin,3,12,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1999,,prtyin,4,13,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,2000,,prtyin,5,14,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,2001,,prtyin,6,15,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,2002,,prtyin,7,16,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,2003,,prtyin,1,17,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,2004,,prtyin,2,18,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,2005,,prtyin,3,19,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,2006,,prtyin,1,20,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1987,1995,prtyin,PSD,PS,"Mario Soares was affiliated to the PS, not PSD, hence the change in values."
+Portugal,2003,2005,prtyin,PSD,PS,"Jose Sampaio was affiliated to the PS, not PSD, hence the change in values."
+Portugal,1987,1995,execrlc,1,3,PS is left-wing.
+Portugal,2003,2005,execrlc,1,3,PS is left-wing.
+Portugal,1996,,execage,23,22,PS was established in April 1973.
+Portugal,1997,,execage,24,23,PS was established in April 1973.
+Portugal,1998,,execage,25,24,PS was established in April 1973.
+Portugal,1999,,execage,26,25,PS was established in April 1973.
+Portugal,2000,,execage,27,26,PS was established in April 1973.
+Portugal,2001,,execage,28,27,PS was established in April 1973.
+Portugal,2002,,execage,29,28,PS was established in April 1973.
+Portugal,2006,,execage,33,32,PS was established in April 1973.
+Portugal,1996,1999,totalseats,231,230,IPU reports that there are only 230 seats.
+Portugal,1987,1996,nonchief,PSP,-999,"Since the system is 1, this value should be changed to NA or -999."
+Portugal,2006,,allhouse,1,0,IPU reports that the party of the chief executive got less than 50% of the votes in the 2005 balloting.
+Portugal,2007,2009,allhouse,1,0,"The party of the chief executive is not the largest government party, hence does not control the assembly"
+Portugal,2010,2011,allhouse,1,0,"The party of the chief executive is not the largest government party, hence does not control the assembly. Moreover, the party of the chief executive got less than 50% of the votes in the 2009 balloting."
+Portugal,2012,2015,allhouse,1,0,"In the 2011 balloting, the party of the chief executive got less than 50% of the votes."
+Portugal,2016,2017,allhouse,1,0,"In the 2015 balloting, the party of the chief executive got less than 50% of the votes."
+Portugal,2006,,dateexec,-999,1,There was a presidential election in January 2006.
+Portugal,2006,,exelec,0,1,There was a presidential election in January 2006.
+Portugal,1991,,dateexec,-999,1,There was a presidential election in January 1991.
+Portugal,1991,,exelec,0,1,There was a presidential election in January 1991.
+Portugal,1986,,dateexec,-999,2,There was a runoff presidential election in February 1986.
+Portugal,1986,,exelec,0,1,There was a runoff presidential election in February 1986.
+Portugal,1987,1995,gov1me,PSD,PS,"The party of former President Soares was PS, not PSD."
+Portugal,1987,1995,execme,PSD,PS,"The party of former President Soares was PS, not PSD."
+Portugal,2003,2005,gov1me,PSD,PS,"The party of former President Sampaio was PS, not PSD."
+Portugal,2003,2005,execme,PSD,PS,"The party of former President Sampaio was PS, not PSD."
+Portugal,2007,2011,gov1me,PS,PSD,"The party of former President Anibal Silva is PSD, not PS."
+Portugal,2016,,execme,PS,PSD,"The party of former President Anibal Silva is PSD, not PS."
+Portugal,2016,,gov1me,PS,PSD/CDS-PP,"The party of former President Anibal Silva, PSD, was part of the coalition PSD/CDS-PP."
+Portugal,2017,,execme,PS,PSD,"The party of President Marcelo Rebelo de Sousa is PSD, not PS."
+Portugal,2017,,gov1me,PS,PSD/CDS-PP,"The party of President Marcelo Rebelo de Sousa, PSD was part of the coalition PSD/CDS-PP."
+Portugal,1987,,gov1seat,88,57,PS got 57 seats.
+Portugal,1988,1991,gov1seat,148,60,PS got 60 seats.
+Portugal,1992,1995,gov1seat,135,72,PS got 72 seats.
+Portugal,1987,,gov1vote,29.87,20.77,PS got 20.77% votes.
+Portugal,1988,1991,gov1vote,50.22,22.24,PS got 22.24% votes.
+Portugal,1992,1995,gov1vote,50.6,29.14,PS got 29.14% votes.
+Portugal,2003,2005,gov1seat,105,96,PS got 96 seats.
+Portugal,2003,2005,gov1vote,40.92,38.6,PS got 38.6% votes.
+Portugal,2007,2009,gov1seat,121,75,PSD got 75 seats.
+Portugal,2007,2009,gov1vote,46.4,29.64,PSD got 29.64% votes.
+Portugal,2010,2011,gov1seat,97,81,PSD got 81 seats.
+Portugal,2010,2011,gov1vote,37.73,30.05,PSD got 30.05% votes
+Portugal,2016,2017,gov1vote,86,102,PSD/CDS-PP got 102 seats.
+Portugal,2016,2017,gov1seat,32.32,36.86,PSD/CDS-PP got 36.86% votes.
+Portugal,1987,1995,gov1rlc,1,3,PS is left wing.
+Portugal,2003,2005,gov1rlc,1,3,PS is left wing.
+Portugal,2007,2011,gov1rlc,3,1,PSD is right wing.
+Portugal,2016,2017,gov1rlc,3,1,PSD/CDS-PP is right-wing.
+Portugal,2006,,gov1seat,121,96,PS got 96 seats in the 2002 balloting.
+Portugal,2006,,gov1vote,46.4,38.6,PS got 38.6% votes in the 2002 balloting.
+Portugal,1987,,gov1age,14,13,The PS was established in April 1973.
+Portugal,1988,,gov1age,15,14,The PS was established in April 1973.
+Portugal,1989,,gov1age,16,15,The PS was established in April 1973.
+Portugal,1990,,gov1age,17,16,The PS was established in April 1973.
+Portugal,1991,,gov1age,18,17,The PS was established in April 1973.
+Portugal,1992,,gov1age,19,18,The PS was established in April 1973.
+Portugal,1993,,gov1age,20,19,The PS was established in April 1973.
+Portugal,1994,,gov1age,21,20,The PS was established in April 1973.
+Portugal,1995,,gov1age,22,21,The PS was established in April 1973.
+Portugal,1996,,gov1age,23,22,The PS was established in April 1973.
+Portugal,1997,,gov1age,24,23,The PS was established in April 1973.
+Portugal,1998,,gov1age,25,24,The PS was established in April 1973.
+Portugal,1999,,gov1age,26,25,The PS was established in April 1973.
+Portugal,2000,,gov1age,27,26,The PS was established in April 1973.
+Portugal,2001,,gov1age,28,27,The PS was established in April 1973.
+Portugal,2002,,gov1age,29,28,The PS was established in April 1973.
+Portugal,2006,,gov1age,33,32,The PS was established in April 1973.
+Portugal,2007,,gov1age,34,32,The PSD was established in May 1974.
+Portugal,2008,,gov1age,35,33,The PSD was established in May 1974.
+Portugal,2009,,gov1age,36,34,The PSD was established in May 1974.
+Portugal,2010,,gov1age,37,35,The PSD was established in May 1974.
+Portugal,2011,,gov1age,38,36,The PSD was established in May 1974.
+Portugal,2012,,gov1age,38,37,The PSD was established in May 1974.
+Portugal,2013,,gov1age,39,38,The PSD was established in May 1974.
+Portugal,2014,,gov1age,40,39,The PSD was established in May 1974.
+Portugal,2015,,gov1age,41,40,The PSD was established in May 1974.
+Portugal,2016,,gov1age,43,41,The PSD/CDS-PP (Portugal Alliance) coalition was established in 2014.
+Portugal,2017,,gov1age,44,42,The PSD/CDS-PP (Portugal Alliance) coalition was established in 2014.
+Portugal,2016,2017,gov2me,PSD-Meidera,PAN,The second largest government party was the People-Animals-Nature (PAN).
+Portugal,2016,2017,gov2seat,5,1,PAN got 1 seat in the 2015 balloting.
+Portugal,2016,2017,gov2vote,1.5,1.4,PAN got 1.4% vote share.
+Portugal,1987,,gov3me,NA,APU,APU was the third largest government party.
+Portugal,1988,1991,gov3me,NA,PRD,PRD was the third largest government party from 1988 to 1991.
+Portugal,1992,1995,gov3me,NA,CDS-PP,CDS-PP was the third largest government party from 1992 to 1995.
+Portugal,2003,2005,gov3me,NA,BE,BE was the third largest government party from 2003 to 2005.
+Portugal,2007,2009,gov3me,NA,CDS-PP,CDS-PP was the third largest government party from 2006 to 2009.
+Portugal,2010,2015,gov3me,NA,BE,BE was the third largest government party from 2010 to 2015.
+Portugal,1987,,gov3seat,0,38,APU got 38 seats.
+Portugal,1988,1991,gov3seat,0,7,PRD got 7 seats.
+Portugal,1992,1995,gov3seat,0,5,CDS-PP got 5 seats.
+Portugal,2003,2005,gov3seat,0,3,BE got 3 seats.
+Portugal,2007,2009,gov3seat,0,12,CDS-PP got 12 seats.
+Portugal,2010,2011,gov3seat,0,16,BE got 16 seats.
+Portugal,2012,2015,gov3seat,0,8,BE got 8 seats.
+Portugal,1987,,gov3vote,0,15.49,APU got 15.49% vote share.
+Portugal,1988,1991,gov3vote,0,4.91,PRD got 4.91% vote share.
+Portugal,1992,1995,gov3vote,0,4.43,CDS-PP got 4.43% vote share.
+Portugal,2003,2005,gov3vote,0,2.81,BE got 2.81% vote share.
+Portugal,2007,2009,gov3vote,0,7.46,CDS-PP got 7.46% vote share.
+Portugal,2010,2011,gov3vote,0,10.13,BE got 10.13% vote share.
+Portugal,2012,2015,gov3vote,0,5.39,BE got 5.39% vote share.
+Portugal,1987,,gov3rlc,-999,0,There is no information about the orientation of APU.
+Portugal,1988,1991,gov3rlc,-999,3,PRD is left-wing.
+Portugal,1992,1995,gov3rlc,-999,1,CDS-PP is right-wing.
+Portugal,2003,2005,gov3rlc,-999,3,BE is left wing.
+Portugal,2007,2009,gov3rlc,-999,1,CDS-PP is right-wing.
+Portugal,2010,2015,gov3rlc,-999,3,BE is left wing.
+Portugal,1987,1995,gov3nat,-999,0,There is no information if the parties are nationalist.
+Portugal,2003,2005,gov3nat,-999,0,There is no information if the parties are nationalist.
+Portugal,2007,2015,gov3nat,-999,0,There is no information if the parties are nationalist.
+Portugal,1987,1995,gov3rurl,-999,0,There is no information if the parties list rural issues as key component of their platform.
+Portugal,2003,2005,gov3rurl,-999,0,There is no information if the parties list rural issues as key component of their platform.
+Portugal,2007,2015,gov3rurl,-999,0,There is no information if the parties list rural issues as key component of their platform.
+Portugal,1987,1995,gov3reg,-999,0,There is no information if the parties list regional issues as key component of their platform.
+Portugal,2003,2005,gov3reg,-999,0,There is no information if the parties list regional issues as key component of their platform.
+Portugal,2007,2015,gov3reg,-999,0,There is no information if the parties list regional issues as key component of their platform.
+Portugal,1987,1995,gov3rel,-999,0,There is no information about the parties religious orientation.
+Portugal,2003,2005,gov3rel,-999,0,There is no information about the parties religious orientation.
+Portugal,2007,2015,gov3rel,-999,0,There is no information about the parties religious orientation.
+Portugal,2016,2017,gov3me,PCP-PEV,NA,There are only two government parties in the 2015 balloting.
+Portugal,2016,2017,gov3seat,17,0,There are only two government parties in the 2015 balloting.
+Portugal,2016,2017,gov3vote,8.25,0,There are only two government parties in the 2015 balloting.
+Portugal,2016,2017,gov3rlc,3,-999,There are only two government parties in the 2015 balloting.
+Portugal,2016,2017,gov3nat,0,-999,There are only two government parties in the 2015 balloting.
+Portugal,2016,2017,gov3rurl,0,-999,There are only two government parties in the 2015 balloting.
+Portugal,2016,2017,gov3reg,0,-999,There are only two government parties in the 2015 balloting.
+Portugal,2016,2017,gov3rel,0,-999,There are only two government parties in the 2015 balloting.
+Portugal,1987,,gov2me,NA,PRD,PRD is the second largest government party.
+Portugal,1988,1995,gov2me,NA,CDU,CDU is the second largest government party.
+Portugal,2010,2011,gov2me,NA,CDS-PP,CDS-PP is the second largest government party.
+Portugal,2003,2005,gov2me,PP,CDU,CDU is the second largest government party.
+Portugal,2007,2009,gov2me,NA,CDU,CDU is the second largest government party.
+Portugal,1987,,gov2seat,0,45,PRD got 45 seats.
+Portugal,1988,1991,gov2seat,0,31,CDU got 31 seats.
+Portugal,1992,1995,gov2seat,0,17,CDU got 17 seats.
+Portugal,2003,2005,gov2seat,14,12,CDS-PP got 12 seats.
+Portugal,2007,2009,gov2seat,0,14,CDU got 14 seats.
+Portugal,2010,2011,gov2seat,0,21,CDS-PP got 21 seats.
+Portugal,2012,2015,gov2seat,24,16,PCP-PEV got 16 seats.
+Portugal,1987,,gov2vote,0,17.92,PRD got 17.92% vote share.
+Portugal,1988,1991,gov2vote,0,12.14,CDU got 12.14% vote share.
+Portugal,1992,1995,gov2vote,0,8.8,CDU got 8.8% vote share.
+Portugal,2003,2005,gov2vote,8.92,7.11,CDS-PP got 7.11% vote share.
+Portugal,2007,2009,gov2vote,0,7.77,CDU got 7.77% vote share.
+Portugal,2010,2011,gov2vote,0,10.77,CDS-PP got 10.77% vote share.
+Portugal,2012,2015,gov2vote,12.21,8.24,PCP-PEV got 8.24% vote share.
+Portugal,1987,,gov2rlc,-999,2,PRD is centrist.
+Portugal,1988,1995,gov2rlc,-999,3,CDU is left-wing.
+Portugal,2003,2005,gov2rlc,2,3,CDU is left-wing.
+Portugal,2007,2009,gov2rlc,-999,3,CDU is left-wing.
+Portugal,2010,2011,gov2rlc,-999,1,CDS-PP is right-wing.
+Portugal,2012,2015,gov2rlc,1,3,PCP-PEV is left-wing.
+Portugal,1987,1995,gov2nat,-999,0,There is no information if the parties are nationalist.
+Portugal,2007,2011,gov2nat,-999,0,There is no information if the parties are nationalist.
+Portugal,1987,1995,gov2rurl,-999,0,There is no information if the parties list rural issues as key component of their platform.
+Portugal,2007,2011,gov2rurl,-999,0,There is no information if the parties list rural issues as key component of their platform.
+Portugal,1987,1995,gov2reg,-999,0,There is no information if the parties list regional issues as key component of their platform.
+Portugal,2007,2011,gov2reg,-999,0,There is no information if the parties list regional issues as key component of their platform.
+Portugal,1987,1995,gov2rel,-999,0,There is no information about the parties religious orientation.
+Portugal,2007,2011,gov2rel,-999,0,There is no information about the parties religious orientation.
+Portugal,1987,,gov2age,-999,2,PRD was established in 1985.
+Portugal,1988,,gov2age,-999,1,CDU was established in 1987.
+Portugal,1989,,gov2age,-999,2,CDU was established in 1987.
+Portugal,1990,,gov2age,-999,3,CDU was established in 1987.
+Portugal,1991,,gov2age,-999,4,CDU was established in 1987.
+Portugal,1992,,gov2age,-999,5,CDU was established in 1987.
+Portugal,1993,,gov2age,-999,6,CDU was established in 1987.
+Portugal,1994,,gov2age,-999,7,CDU was established in 1987.
+Portugal,1995,,gov2age,-999,8,CDU was established in 1987.
+Portugal,2003,,gov2age,29,16,CDU was established in 1987.
+Portugal,2004,,gov2age,30,17,CDU was established in 1987.
+Portugal,2005,,gov2age,31,18,CDU was established in 1987.
+Portugal,2007,,gov2age,-999,20,CDU was established in 1987.
+Portugal,2008,,gov2age,-999,21,CDU was established in 1987.
+Portugal,2009,,gov2age,-999,22,CDU was established in 1987.
+Portugal,2010,,gov2age,-999,36,CDS-PP was established in 1974.
+Portugal,2011,,gov2age,-999,37,CDS-PP was established in 1974.
+Portugal,2007,2009,govoth,0,1,"There is another government party, the BE."
+Portugal,2007,2009,govothst,0,8,"The fourth largest government party, BE, got 8 seats."
+Portugal,2007,2009,govothvt,0,6.54,"The fourth largest government party, BE, got 6.54% vote share."
+Portugal,1992,1995,govoth,0,1,"There is another government party, the PSN."
+Portugal,1992,1995,govothst,0,1,"The fourth largest government party, PSN, got 1 seat."
+Portugal,1992,1995,govothvt,0,1.67,"The fourth largest government party, PSN, got 1.67% vote share."
+Portugal,2010,2011,govoth,0,1,"There is another government party, the CDU."
+Portugal,2010,2011,govothst,0,15,"The fourth largest government party, CDU, got 15 seats."
+Portugal,2010,2011,govothvt,0,8.15,"The fourth largest government party, CDU, got 8.15% vote share."
+Portugal,2016,2017,opp1me,PSD/CDS-PP,PS,The largest opposition party is the coalition of the PSD and CDS-PP.
+Portugal,2016,2017,opp1seat,102,86,"The largest opposition party, the coalition of the PSD and CDS-PP, got 86 seats."
+Portugal,2016,2017,opp1vote,36.86,33.6,"The largest opposition party, the coalition of the PSD and CDS-PP, got 33.6% vote share."
+Portugal,2016,2017,opp1rlc,1,3,PS is left wing.
+Portugal,2016,2017,opp2me,PSD-Meidera,BE,The second largest opposition party is the BE.
+Portugal,2016,2017,opp2seat,5,19,"The second largest opposition party, the BE, got 19 seats."
+Portugal,2016,2017,opp2vote,1.5,10.6,"The second largest opposition party, the BE, got 10.6% vote share."
+Portugal,2016,2017,opp3me,PAN,PCP-PEV,The third largest opposition party is the PCP-PEV.
+Portugal,2016,2017,opp3seat,1,17,"The third largest opposition party, the PCP-PEV, got 17 seats."
+Portugal,2016,2017,opp3vote,1.39,8.6,"The third largest opposition party, the PCP-PEV, got 8.6% vote share."
+Portugal,2010,2011,opp1me,PSD,PS,The largest opposition party is the PS.
+Portugal,2010,2011,opp1seat,81,97,"The largest opposition party, the PS got 97 seats."
+Portugal,2010,2011,opp1vote,30.05,37.88,"The largest opposition party, the PS got 37.88% vote share."
+Portugal,2010,2011,opp1rlc,1,3,PS is left-wing.
+Portugal,2010,2011,opp2me,CDS-PP,NA,PS is the only opposition party.
+Portugal,2010,2011,opp2seat,21,0,PS is the only opposition party.
+Portugal,2010,2011,opp2vote,10.77,0,PS is the only opposition party.
+Portugal,2010,2011,opp3me,BE,NA,PS is the only opposition party.
+Portugal,2010,2011,opp3seat,16,0,PS is the only opposition party.
+Portugal,2010,2011,opp3vote,10.13,0,PS is the only opposition party.
+Portugal,2010,2011,oppoth,1,0,PS is the only opposition party.
+Portugal,2010,2011,oppothst,15,0,PS is the only opposition party.
+Portugal,2010,2011,oppothvt,8.12,0,PS is the only opposition party.
+Portugal,2007,2009,opp2me,CDU,NA,PS is the only opposition party.
+Portugal,2007,2009,opp2seat,14,0,PS is the only opposition party.
+Portugal,2007,2009,opp2vote,7.77,0,PS is the only opposition party.
+Portugal,2007,2009,opp3me,CDS-PP,NA,PS is the only opposition party.
+Portugal,2007,2009,opp3seat,12,0,PS is the only opposition party.
+Portugal,2007,2009,opp3vote,7.46,0,PS is the only opposition party.
+Portugal,2007,2009,oppoth,1,0,PS is the only opposition party.
+Portugal,2007,2009,oppothst,8,0,PS is the only opposition party.
+Portugal,2007,2009,oppothvt,6.54,0,PS is the only opposition party.
+Portugal,2007,2009,opp1me,PSD,PS,The largest opposition party is the PS.
+Portugal,2007,2009,opp1seat,75,121,"The largest opposition party, the PS, got 121 seats."
+Portugal,2007,2009,opp1vote,29.64,46.4,"The largest opposition party, the PS, got 46.4% vote share."
+Portugal,2007,2009,opp1rlc,1,3,PS is left-wing.
+Portugal,2003,2005,opp1me,PS,PSD,The largest opposition party is the PSD.
+Portugal,2003,2005,opp1seat,96,105,"The largest opposition party, the PSD, got 105 seats."
+Portugal,2003,2005,opp1vote,38.6,40.92,"The largest opposition party, the PSD, got 40.92% vote share."
+Portugal,2003,2005,opp1rlc,3,1,PSD is right-wing.
+Portugal,2003,2005,opp2me,CDU,PP,The second largest opposition party is the PP.
+Portugal,2003,2005,opp2seat,12,14,"The second largest opposition party, the PP, got 14 seats."
+Portugal,2003,2005,opp2vote,7.11,8.92,"The second largest opposition party, the PP, got 8.92% vote share."
+Portugal,2003,2005,opp3me,BE,NA,There are only two opposition parties in the 2002 balloting.
+Portugal,2003,2005,opp3seat,3,0,There are only two opposition parties in the 2002 balloting.
+Portugal,2003,2005,opp3vote,2.81,0,There are only two opposition parties in the 2002 balloting.
+Portugal,1992,1995,opp1me,PSP,PSD,PSD is the largest opposition party.
+Portugal,1992,1995,opp1seat,72,135,PSD got 135 seats.
+Portugal,1992,1995,opp1vote,29.14,50.6,PSD got 50.6% vote share.
+Portugal,1992,1995,opp1rlc,3,1,PSD is right-wing.
+Portugal,1992,1995,opp2me,CDU,NA,There are no other opposition parties aside from PSD.
+Portugal,1992,1995,opp2seat,17,0,There are no other opposition parties aside from PSD.
+Portugal,1992,1995,opp2vote,8.8,0,There are no other opposition parties aside from PSD.
+Portugal,1992,1995,opp3me,CDS-PP,NA,There are no other opposition parties aside from PSD.
+Portugal,1992,1995,opp3seat,5,0,There are no other opposition parties aside from PSD.
+Portugal,1992,1995,opp3vote,4.43,0,There are no other opposition parties aside from PSD.
+Portugal,1992,1995,oppoth,1,0,There are no other opposition parties aside from PSD.
+Portugal,1992,1995,oppothst,1,0,There are no other opposition parties aside from PSD.
+Portugal,1992,1995,oppothvt,1.67,0,There are no other opposition parties aside from PSD.
+Portugal,1988,1991,opp1me,PSP,PSD,PSD is the largest opposition party.
+Portugal,1988,1991,opp1seat,60,148,PSD got 148 seats.
+Portugal,1988,1991,opp1vt,22.24,50.22,PSD got 50.22% vote share.
+Portugal,1988,1991,opp1rlc,3,1,PSD is right-wing.
+Portugal,1988,1991,opp2me,CDU,CDS,CDS is the second-largest opposition party.
+Portugal,1988,1991,opp2seat,31,4,CDS got 4 seats.
+Portugal,1988,1991,opp2vote,12.14,4.44,CDS got 4.44% vote share.
+Portugal,1988,1991,opp3me,PRD,NA,There are no other opposition parties aside from PSD and CDS.
+Portugal,1988,1991,opp3seat,7,0,There are no other opposition parties aside from PSD and CDS.
+Portugal,1988,1991,opp3vote,4.91,0,There are no other opposition parties aside from PSD and CDS.
+Portugal,1988,1991,oppoth,1,0,There are no other opposition parties aside from PSD and CDS.
+Portugal,1988,1991,oppothst,4,0,There are no other opposition parties aside from PSD and CDS.
+Portugal,1988,1991,oppothvt,4.44,0,There are no other opposition parties aside from PSD and CDS.
+Portugal,1987,,opp1me,PSP,PSD,PSD is the largest opposition party.
+Portugal,1987,,opp1seat,57,88,PSD got 88 seats.
+Portugal,1987,,opp1vote,20.77,29.87,PSD got 29.87% vote share.
+Portugal,1987,,opp1rlc,3,1,PSD is right-wing.
+Portugal,1987,,opp2me,PRD,CDS,CDS is the second-largest opposition party.
+Portugal,1987,,opp2seat,45,22,CDS got 22 seats.
+Portugal,1987,,opp2vote,17.92,9.96,CDS got 9.96% vote share.
+Portugal,1987,,opp3me,APU,NA,There are no other opposition parties aside from PSD and CDS.
+Portugal,1987,,opp3seat,38,0,There are no other opposition parties aside from PSD and CDS.
+Portugal,1987,,opp3vote,15.49,0,There are no other opposition parties aside from PSD and CDS.
+Portugal,1987,,oppoth,1,0,There are no other opposition parties aside from PSD and CDS.
+Portugal,1987,,oppothst,22,0,There are no other opposition parties aside from PSD and CDS.
+Portugal,1987,,oppothvt,9.96,0,There are no other opposition parties aside from PSD and CDS.
+Portugal,1981,1982,percent1,61.54,56.4,President Eanes got 56.4% of votes in the 1980 presidential election.
+Portugal,1983,,yrsoffc,1,7,President Eanes continues his term since he was re-elected in 1980.
+Portugal,1984,,yrsoffc,1,8,President Eanes continues his term since he was re-elected in 1980.
+Portugal,1985,,yrsoffc,2,9,President Eanes continues his term since he was re-elected in 1980.
+Portugal,1986,,yrsoffc,1,10,President Eanes continues his term since he was re-elected in 1980.
+Portugal,1983,1986,military,0,1,"President Eanes is a military officer, a general."
+Portugal,1983,1986,percent1,-999,56.4,President Eanes got 56.4% of votes in the 1980 presidential election.
+Portugal,1983,,prtyin,3,-999,President Eanes is an independent.
+Portugal,1984,,prtyin,1,-999,President Eanes is an independent.
+Portugal,1985,,prtyin,2,-999,President Eanes is an independent.
+Portugal,1986,,prtyin,1,-999,President Eanes is an independent.
+Portugal,1983,,execme,PSD,independent,President Eanes is an independent.
+Portugal,1984,,execme,PSP,independent,President Eanes is an independent.
+Portugal,1985,,execme,PSP,independent,President Eanes is an independent.
+Portugal,1986,,execme,PSD,independent,President Eanes is an independent.
+Portugal,1983,,execrlc,1,0,No information about President Eanes' orientation.
+Portugal,1984,,execrlc,3,0,No information about President Eanes' orientation.
+Portugal,1985,,execrlc,3,0,No information about President Eanes' orientation.
+Portugal,1986,,execrlc,1,0,No information about President Eanes' orientation.
+Portugal,1983,,execage,9,-999,President Eanes is an independent.
+Portugal,1984,,execage,11,-999,President Eanes is an independent.
+Portugal,1985,,execage,12,-999,President Eanes is an independent.
+Portugal,1986,,execage,12,-999,President Eanes is an independent.
+Portugal,1977,1982,system,0,1,"The system is assembly-elected presidential, hence this should be changed to 1."
+Portugal,1984,1985,totalseats,251,250,IPU reports that there are only 250 seats.
+Portugal,1984,,gov1age,11,10,PS was established in April 1973.
+Portugal,1985,,gov1age,12,11,PS was established in April 1973.
+Portugal,1986,,gov1age,13,11,PSD was established in 1974.
+Portugal,1984,,gov2age,10,9,PSD was established in 1974.
+Portugal,1985,,gov2age,11,10,PSD was established in 1974.
+Portugal,1980,,totalseats,246,250,IPU reports that there are only 250 seats.
+Portugal,1981,,totalseats,234,250,IPU reports that there are only 250 seats.
+Portugal,1982,1983,totalseats,233,250,IPU reports that there are only 250 seats.
+Portugal,1977,1979,totalseats,262,263,IPU reports that there are 263 seats.
+Portugal,1979,,gov2me,CDS-PP,NA,PS is the only party supportive of the government according to sources.
+Portugal,1979,,gov2seat,42,0,PS is the only party supportive of the government according to sources.
+Portugal,1979,,gov2vote,16.71,0,PS is the only party supportive of the government according to sources.
+Portugal,1979,,gov2rlc,2,-999,PS is the only party supportive of the government according to sources.
+Portugal,1979,,opp2me,PCP,CDS,CDS is the second-largest opposition party according to sources.
+Portugal,1979,,opp2seat,40,42,CDS is the second-largest opposition party according to sources.
+Portugal,1979,,opp2vote,15.29,16.71,CDS is the second-largest opposition party according to sources.
+Portugal,1979,,opp3me,NA,PCP,PCP is the third largest opposition party.
+Portugal,1979,,opp3seat,0,40,PCP got 40 seats.
+Portugal,1979,,opp2vote,0,15.29,PCP got 15.29% vote share.
+Portugal,1981,1986,multpl,1,0,President Eanes cannot be re-elected after this term.
+Portugal,1992,1996,multpl,1,0,President Soares cannot be re-elected after this term.
+Portugal,2002,2006,multpl,1,0,President Sampaio cannot be re-elected after this term.
+Portugal,2012,2016,multpl,1,0,President Cavaco Silva cannot be re-elected after this term.
+Portugal,1988,1995,oppmajh,0,1,"The largest opposition party, PSD, has an absolute majority in the House."
+Togo,2006,2017,multpl,0,1,Togo's 1992 Constitution states that the President is eligible for unlimited re-election. It was only in 2002 (DPI years 2003-2005) when an ammendment allowed Gnassinbe Eyadema an additional term.
+Iran,2002,,yrsoffc,1,5,"President Khatami was re-elected as President of Iran, hence his years in office was just continued."
+Iran,2003,,yrsoffc,2,6,"President Khatami was re-elected as President of Iran, hence his years in office was just continued."
+Iran,2004,,yrsoffc,3,7,"President Khatami was re-elected as President of Iran, hence his years in office was just continued."
+Iran,2005,,yrsoffc,4,8,"President Khatami was re-elected as President of Iran, hence his years in office was just continued."
+Gambia,1997,2017,multpl,-999,1,"According to the 1996 Constitution, the President is eligible for unlimited 5-year terms, hence, s/he can serve additional terms following the current one."

@@ -1,0 +1,57 @@
+variable,source,role,used_in_ici,dimension_ici,weight_in_dimension,allowed_external_predictor,pipeline_r,pipeline_python,circularidad_python,notes
+ICI,constructed,outcome,FALSE,NA,NA,FALSE,TRUE,TRUE,FALSE,Variable dependiente principal (0-100)
+D1_legal,e-SPAR spar_cap1,outcome_component,TRUE,D1,1.0,FALSE,TRUE,TRUE,TRUE_PYTHON,"30% del ICI. EN PYTHON: spar_cap1 aparece como predictor en SHAP. CIRCULAR en Python."
+D2_ratification,Treatys_participation_LATAM,outcome_component,TRUE,D2,1.0,FALSE,TRUE,TRUE,FALSE,20% del ICI. No aparece como predictor externo.
+D3_fctc,TOBACCO_MPOWER_OVERVIEW,outcome_component,TRUE,D3,1.0,FALSE,TRUE,TRUE,FALSE,15% del ICI. No aparece como predictor externo.
+D4_wha,C_participation_clean,outcome_component,TRUE,D4,1.0,FALSE,TRUE,TRUE,FALSE,20% del ICI. wha_engagement es la variable base; es predictor en SHAP R pero no D4 directamente.
+D5_norm_change,pandem_country_clean + lex-atlas,outcome_component_R_only,TRUE,D5,1.0,FALSE,TRUE,FALSE,FALSE,"15% del ICI en R. Basado en cambio normativo real (pandem_index). Solo pipeline R."
+D5_reform_cap,v2x_rule + ge_est + gov_unified + n_veto_players,outcome_component_PYTHON_ONLY,TRUE,D5,1.0,FALSE,FALSE,TRUE,TRUE,"15% del ICI en Python. USA ge_est y rl_est (v2x_rule) que también son predictores externos. ALTAMENTE CIRCULAR."
+spar_all_raw,e-SPAR,outcome_component_proxy,TRUE,D1,0.85,"FALSE (si proxy D1)","TRUE (como fallback D1)","FALSE",FALSE,"Proxy de D1_legal cuando no hay spar_cap1. No debe ser predictor externo."
+spar_cap1,e-SPAR,outcome_component,TRUE,D1,1.0,FALSE,TRUE,"TRUE (como predictor en Python SHAP!)",TRUE_PYTHON,"ES D1_legal en Python. Aparece en features Python. CIRCULAR."
+ghsi_score,GHSI,potential_outcome_component,UNKNOWN,NA,NA,FALSE,TRUE (en features_C del RF principal),FALSE,TRUE_R_MAIN,"Incluido en features_C del modelo R principal y en health_capacity Python. Excluido correctamente en modelos externo/estricto R."
+wha_engagement,C_participation_clean,base_for_D4,TRUE,D4,NA,"TRUE (con cautela - es base de D4 no D4 directamente)",TRUE,TRUE,PARTIAL,"Base del cálculo de D4. Se usa como predictor en modelos estrictos R. Requiere justificación."
+sh_xpd_chex_gd_zs,WDI,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,"Gasto en salud % PIB. Predictor externo limpio. Top predictor SHAP estricto R."
+ge_est,WGI,external_predictor_ALSO_D5_PYTHON,FALSE_R,D5_PYTHON,0.35,"TRUE en R (externo limpio); FALSE en Python (va al ICI via D5)",TRUE,TRUE,TRUE_PYTHON,"En Python: construye D5_reform_cap (15% ICI) Y aparece como predictor externo. CIRCULAR en Python."
+cc_est,WGI,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,Control de corrupción. Predictor externo limpio en ambos pipelines.
+va_est,WGI,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,Voz y rendición de cuentas. Predictor externo limpio.
+rl_est,WGI,external_predictor_ALSO_D5_PYTHON,FALSE_R,D5_PYTHON,0.35 (como proxy v2x_rule),"TRUE en R; FALSE en Python",TRUE,TRUE,TRUE_PYTHON,"En Python: proxy de v2x_rule en D5. Circular en Python."
+v2x_rule,V-Dem,external_predictor_ALSO_D5_PYTHON,FALSE_R,D5_PYTHON,0.35,"TRUE en R; FALSE en Python",TRUE (features_A),FALSE (no en feature_matrix),TRUE_PYTHON,"En Python: 35% de D5_reform_cap. Circular si usado como predictor."
+v2x_libdem,V-Dem,external_predictor,FALSE,NA,NA,TRUE,TRUE,FALSE,FALSE,Democracia liberal. Predictor externo. Top en SHAP estricto R.
+v2x_polyarchy,V-Dem,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,Poliarquía electoral. Predictor externo limpio.
+v2exrescon,V-Dem,external_predictor,FALSE,NA,NA,TRUE,TRUE,FALSE,FALSE,Restricciones al ejecutivo.
+v2lgbicam,V-Dem,external_predictor,FALSE,NA,NA,TRUE,TRUE,FALSE,FALSE,Bicameralismo.
+v2lgoppart,V-Dem,external_predictor,FALSE,NA,NA,TRUE,TRUE,FALSE,FALSE,Participación de la oposición.
+v2smpolsoc,V-Dem,external_predictor,FALSE,NA,NA,TRUE,TRUE,FALSE,FALSE,Polarización societal.
+v2xcl_rol,V-Dem,external_predictor,FALSE,NA,NA,TRUE,TRUE,FALSE,FALSE,Estado de derecho (civil liberties).
+v2ex_legconhog,V-Dem,sensitivity_only,FALSE,NA,NA,FALSE,TRUE (excluido en estricto),FALSE,FALSE,"Distribución muy concentrada. Solo para análisis de sensibilidad. Correctamente excluido en modelo estricto R."
+v2x_corr,V-Dem,external_predictor,FALSE,NA,NA,TRUE,TRUE,FALSE,FALSE,Corrupción política V-Dem.
+v2dlcountr,V-Dem,external_predictor,FALSE,NA,NA,TRUE,TRUE,FALSE,FALSE,Deliberación nacional.
+log_gdp_pc,WDI,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,PIB per cápita (log). Predictor externo limpio.
+exec_ideology_num,DPI2020,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,Ideología del ejecutivo (1-10).
+gov_unified,DPI2020,external_predictor_ALSO_D5_PYTHON,FALSE_R,D5_PYTHON,0.15,"TRUE en R; FALSE en Python",TRUE,TRUE,TRUE_PYTHON,"En Python: 15% de D5_reform_cap. Circular en Python."
+gov1_seats_pct,DPI2020,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,% escaños del partido gobernante.
+exec_years,DPI2020,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,Años del ejecutivo en el poder.
+n_veto_players,DPI2020,external_predictor_ALSO_D5_PYTHON,FALSE_R,D5_PYTHON,0.15,"TRUE en R; FALSE en Python",TRUE,TRUE,TRUE_PYTHON,"En Python: inverso de n_veto_players = 15% de D5_reform_cap. Circular en Python."
+n_veto_proxy,DPI2020,external_predictor,FALSE,NA,NA,TRUE,FALSE,TRUE,FALSE,Proxy N jugadores de veto.
+election_year,DPI2020,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,Indicador año electoral.
+populism_score,GlobalPopulismDB,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,Score de populismo (0-1).
+lr_score,GlobalPopulismDB,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,Izquierda-Derecha.
+who_contrib_pc,WHO budget,sensitivity_only,FALSE,NA,NA,FALSE,TRUE (excluido en estricto),FALSE,FALSE,"Mayormente cross-sectional / invariante en el tiempo. Correctamente excluido en modelo estricto R."
+covid_period,constructed,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,Indicador período COVID (2020-2022).
+year_trend,constructed,external_predictor,FALSE,NA,NA,TRUE,TRUE,TRUE,FALSE,Tendencia temporal (años desde 2011).
+health_capacity,constructed,PROBLEMATIC_CIRCULAR,INDIRECT,D1 via spar_cap1,0.5 weight in composite,"FALSE - contiene componente ICI",FALSE,TRUE,TRUE_PYTHON,"Construida como composite con 50% spar_cap1 = D1_legal. CIRCULAR. Correlación 0.732 con ICI es matemática no predictiva."
+institutional_quality,constructed,POTENTIALLY_CIRCULAR_PYTHON,INDIRECT_PYTHON,D5 via ge_est+rl_est,NA,"FALSE en Python",FALSE (no en R features),TRUE,TRUE_PYTHON,"Contiene ge_est y rl_est que en Python construyen D5. Circular en Python."
+gov_quality,constructed,external_predictor,FALSE,NA,NA,TRUE,FALSE,TRUE,FALSE,"Media WGI (ge_est, cc_est, rl_est, va_est). En R: ge_est no va al ICI, por eso gov_quality es limpio en R."
+v2x_libdem_lag1,V-Dem,external_predictor_lagged,FALSE,NA,NA,TRUE,TRUE (features_A),FALSE,FALSE,Versión lagged de democracia liberal. Permite inferencia temporal más fuerte.
+D1_legal_lag1,e-SPAR,lagged_component_EXCLUDED,TRUE,D1,NA,FALSE (excluido explícitamente),FALSE,TRUE (excluido en DROP_COLS),FALSE,"Lag de componente ICI. CORRECTAMENTE EXCLUIDO en Python DROP_COLS."
+wha_engagement_lag1,WHO,lagged_engagement,TRUE via D4,D4,NA,FALSE (con cautela),FALSE,TRUE (excluido en DROP_COLS),FALSE,"Lag de variable base del D4. Excluido en Python."
+spar_cap1_lag1,e-SPAR,lagged_component_EXCLUDED,TRUE,D1,NA,FALSE,FALSE,TRUE (excluido en DROP_COLS),FALSE,"Lag de D1_legal. Excluido correctamente en Python."
+sp_dyn_le00_in,WDI,external_predictor,FALSE,NA,NA,TRUE,FALSE,TRUE,FALSE,Esperanza de vida. Predictor externo limpio.
+pandem_index,PANDEM,outcome_component_base,TRUE via D5_R,D5_R,NA,FALSE,TRUE (base de D5),FALSE,FALSE,"Base de D5_norm_change en R. No debe ser predictor externo."
+urban_pct,WDI,external_predictor,FALSE,NA,NA,TRUE,TRUE,FALSE,FALSE,Porcentaje de urbanización.
+ihr_age_2005,constructed,external_predictor,FALSE,NA,NA,TRUE,FALSE,TRUE,FALSE,Años desde ratificación IHR 2005.
+libdem_x_unified,constructed,external_predictor,FALSE,NA,NA,TRUE,FALSE,TRUE,FALSE,Interacción democracia × gobierno unificado.
+popul_x_lr,constructed,external_predictor,FALSE,NA,NA,TRUE,FALSE,TRUE,FALSE,Interacción populismo × ideología.
+exec_years_sq,constructed,external_predictor,FALSE,NA,NA,TRUE,FALSE,TRUE,FALSE,Años en poder al cuadrado.
+gov_honeymoon,constructed,external_predictor,FALSE,NA,NA,TRUE,FALSE,TRUE,FALSE,Indicador primer año de mandato.
+ICI_high,constructed,outcome_binary,FALSE,NA,NA,FALSE,FALSE,TRUE (excluido en DROP_COLS),FALSE,Binarización ICI>=65. Correctamente excluida.

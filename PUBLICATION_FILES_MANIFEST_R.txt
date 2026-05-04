@@ -1,0 +1,143 @@
+================================================================================
+PUBLICATION FILES MANIFEST
+================================================================================
+Project: ML Prediction of Pandemic Treaty Internalization (ICI)
+Author: Adela Beatriz Santos Domínguez
+Affiliation: Global Health Centre, Geneva Graduate Institute
+Date: May 2026
+
+================================================================================
+PUBLICATION-QUALITY TABLES (04_outputs/tables/)
+================================================================================
+
+TABLE 1: table01_ICI_descriptives_by_country_R.csv
+  Description: Descriptive statistics of ICI by country and period
+  Rows: 22 countries
+  Columns: Mean ICI by period (2011-2015, 2016-2019, 2020-2023), overall mean,
+           SD, 2011 and 2023 ICI values, change, sample size
+  Use: Main manuscript Table 1
+
+TABLE 2: table02_model_performance_R.csv
+  Description: Model performance comparison (OOB vs LOOCV vs Bootstrap CI)
+  Metrics: RMSE, MAE, R²
+  Note: OOB metrics from training (biased); LOOCV is honest out-of-sample
+  Use: Methods section and supplementary material
+
+TABLE 3: table03_SHAP_top15_predictors_R.csv
+  Description: Top 15 predictors by SHAP importance
+  Columns: Rank, variable name, mean |SHAP|, % contribution, interpretation
+  Method: fastshap permutation with nsim=200
+  Use: Results section / Feature importance discussion
+
+TABLE 4: table04_LOOCV_country_performance_R.csv
+  Description: Country-level LOOCV prediction performance
+  Rows: 22 countries, sorted by RMSE (ascending)
+  Columns: Country, n observations, RMSE, MAE, observed/predicted mean ICI,
+           mean error, performance tier (Excellent/Good/Moderate/Poor)
+  Use: Supplementary material / Country-level analysis
+
+TABLE 5: table05_variable_roles_appendix_R.csv
+  Description: Variable roles — Model C (External Strict) predictors (Methods appendix)
+  Rows: All predictors in Model C (in_model_C == TRUE)
+  Columns: Variable, In Model A, In Model B, In Model C (External Strict),
+           Forbidden (Circularity)
+  Use: Methods appendix / Variable selection documentation
+
+================================================================================
+PUBLICATION-QUALITY FIGURES (04_outputs/figures/)
+================================================================================
+
+FIGURES (PDF and PNG versions available):
+
+  - fig_bootstrap_loocv_uncertainty_R.pdf
+  - fig_bootstrap_loocv_uncertainty_R.png
+  - fig_shap_beeswarm_external_strict_R.pdf
+  - fig_shap_beeswarm_external_strict_R.png
+  - fig_shap_country_heatmap_R.pdf
+  - fig_shap_country_heatmap_R.png
+  - fig_shap_importance_external_strict_R.pdf
+  - fig_shap_importance_external_strict_R.png
+  - fig01_ICI_distribution_by_year_R.pdf
+  - fig01_ICI_distribution_by_year_R.png
+  - fig02_ICI_ranking_2023_R.pdf
+  - fig02_ICI_ranking_2023_R.png
+  - fig03_observed_vs_predicted_LOOCV_R.pdf
+  - fig03_observed_vs_predicted_LOOCV_R.png
+  - fig04_country_prediction_error_R.pdf
+  - fig04_country_prediction_error_R.png
+  - fig05_SHAP_importance_external_strict_R.pdf
+  - fig05_SHAP_importance_external_strict_R.png
+  - fig06_bootstrap_loocv_uncertainty_R.pdf
+  - fig06_bootstrap_loocv_uncertainty_R.png
+
+FIGURE DESCRIPTIONS:
+  Fig 1: ICI Distribution by Year (2011-2023)
+  Fig 2: ICI Country Ranking 2023
+  Fig 3: Observed vs Predicted ICI (LOOCV validation)
+  Fig 4: Country-Level Prediction Error
+  Fig 5: SHAP Feature Importance (Top 15)
+  Fig 6: Bootstrap Confidence Intervals (Performance metrics)
+
+================================================================================
+MODEL FILES (03_models/)
+================================================================================
+
+  - rf_external_R.rds
+  - rf_external_strict_R.rds
+  - rf_internal_R.rds
+
+================================================================================
+VALIDATION AND SUPPORTING DATA (04_outputs/)
+================================================================================
+
+INTERMEDIATE TABLES (used to generate publication tables):
+  - loocv_overall_metrics_external_strict_R.csv
+  - loocv_country_metrics_external_strict_R.csv
+  - loocv_predictions_external_strict_R.csv
+  - bootstrap_loocv_ci95_external_strict_R.csv  [CORRECTED — 1000 iter, cluster by country]
+  - bootstrap_loocv_results_external_strict_R.csv  [CORRECTED — 1000 iter raw results]
+  - shap_importance_external_strict_nsim200_R.csv
+  - table_model_metrics_oob_R.csv
+  - table_variable_roles_used_R.csv
+  DEPRECATED (do not use):
+  - 04_outputs/_deprecated_bootstrap/INVALID_bootstrap_ci95_external_strict_R.csv
+  - 04_outputs/_deprecated_bootstrap/INVALID_bootstrap_results_external_strict_R.csv
+
+DATA FILES (01_data/intermediate/):
+  - panel_model_R.csv (22 countries x 13 years = 286 observations)
+
+================================================================================
+NOTES ON FILE USAGE
+================================================================================
+
+PUBLICATION-QUALITY FILES (use these for manuscript and supplementary material):
+  ✓ table01_ICI_descriptives_by_country_R.csv
+  ✓ table02_model_performance_R.csv
+  ✓ table03_SHAP_top15_predictors_R.csv
+  ✓ table04_LOOCV_country_performance_R.csv
+  ✓ table05_variable_roles_appendix_R.csv
+  ✓ All .pdf and .png figures in 04_outputs/figures/
+
+DO NOT USE (Python-generated outputs, kept for audit purposes only):
+  ✗ Python pickle files (.pkl) — use R versions instead
+  ✗ Python .csv outputs with '_py' suffix — R versions are authoritative
+  Reason: R pipeline is the official publication pipeline per audit
+
+VALIDATION APPROACH:
+  - Leave-One-Country-Out Cross-Validation (honest out-of-sample)
+  - Bootstrap CI (1000 iterations, corrected LOOCV cluster bootstrap by country)
+  - SHAP interpretation (fastshap, nsim=200)
+  - All validation on external features only (no ICI components as predictors)
+
+================================================================================
+VERSION CONTROL
+================================================================================
+Script: 10_export_tables.R (R version)
+Generated: 
+2026-05-02
+R Version: 
+4.4.3
+
+For reproducibility, all .rds model files and intermediate .csv outputs
+are retained in the outputs directory.
+================================================================================

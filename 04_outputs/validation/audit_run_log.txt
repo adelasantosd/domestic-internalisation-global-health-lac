@@ -1,0 +1,678 @@
+==============================================================
+ AUDIT RUN: Bootstrap + Circularity
+ sábado,  2 de mayo de 2026, 21:35:12 CEST
+ Working directory: /Users/adelasantos/Documents/pan_governance_ml_clean
+==============================================================
+
+Rscript: /usr/local/bin/Rscript
+R version: Rscript (R) version 4.4.3 (2025-02-28)
+
+==============================================================
+ STEP 1: 12_bootstrap_loocv_uncertainty.R
+ (1000 bootstrap iterations — may take ~2-5 minutes)
+==============================================================
+
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+12_bootstrap_loocv_uncertainty.R — Fix Bootstrap & LOOCV Uncertainty
+BOOTSTRAP AUDIT: WHY ORIGINAL CIs WERE INVALID
+
+DIAGNOSIS: The original 07_bootstrap_sensitivity.R contained a methodological flaw:
+
+  Original Procedure:
+    1. Resample 22 countries with replacement → boot_data (some repeated)
+    2. Train RF on boot_data using set.seed(42) FIXED inside the function
+    3. Predict on ORIGINAL data (all 286 observations — NOT OOB only)
+    → Two compounding bugs
+
+  BUG 1 — FIXED SEED INSIDE LOOP:
+    In fit_and_predict_bootstrap(), set.seed(seed) is called with value=42
+    on EVERY bootstrap iteration. This causes ranger to initialize with the
+    same random sequence every time. When training data is similar (same 22
+    countries, some repeated), the resulting model is nearly identical.
+    EVIDENCE: 499 out of 500 samples give RMSE = 7.7579 EXACTLY.
+
+  BUG 2 — IN-SAMPLE TEST SET (not OOB countries):
+    Predictions are made on original_data (all 286 obs), NOT on the
+    ~37%% of countries absent from the bootstrap sample.
+    ~63%% of countries are in the training set → their predictions are
+    effectively in-sample (much lower error). The 37%% OOB predictions
+    are then diluted by the 63%% in-sample ones.
+    EVIDENCE: Bootstrap RMSE=7.76 vs LOOCV RMSE=10.82 (gap = 3.06 pts).
+
+  Consequence:
+    CIs: RMSE [7.7579 – 7.7579] → completely uninformative (zero width).
+    These measure NEITHER valid LOOCV uncertainty NOR bootstrap OOB error.
+    They reflect the stability of in-sample prediction, which is not useful.
+
+CORRECT APPROACH (implemented below):
+  ✓ Resample COUNTRIES (n=22 units) with replacement
+  ✓ Keep ALL years (2011-2023) for each sampled country
+  ✓ This gives ~63% unique countries, ~37% unsampled
+  ✓ Compute RMSE, MAE, R² on resampled predictions
+  ✓ Repeat 1000 times
+  ✓ CIs correctly reflect uncertainty of LOOCV ESTIMATOR
+  ✓ Independent validation: jackknife (LOCO uncertainty)
+
+RESULT:
+  Valid CIs that can be reported in publications
+
+Loading LOOCV predictions...
+
+  Loaded:  286  observations
+  Countries:  22 
+  Years:  2011 - 2023 
+  Full model RMSE:  10.8205 
+  Full model MAE:   8.9437 
+
+Countries in dataset:
+ [1] "ARG" "BOL" "BRA" "CHL" "COL" "CRI" "CUB" "DOM" "ECU" "GTM" "HND" "HTI"
+[13] "JAM" "MEX" "NIC" "PAN" "PER" "PRY" "SLV" "TTO" "URY" "VEN"
+
+CORRECTED BOOTSTRAP: Resampling COUNTRIES (not rows)
+Running 1000 bootstrap resamples...
+(Each resample:  22  countries sampled with replacement)
+
+  Boot  100 / 1000 | RMSE = 10.3412 | MAE = 8.1654 | R² = 0.2202 
+  Boot  200 / 1000 | RMSE = 8.7859 | MAE = 7.1445 | R² = 0.1733 
+  Boot  300 / 1000 | RMSE = 11.5573 | MAE = 9.3392 | R² = 0.0532 
+  Boot  400 / 1000 | RMSE = 10.2319 | MAE = 8.3545 | R² = -0.0122 
+  Boot  500 / 1000 | RMSE = 10.8059 | MAE = 9.2117 | R² = -0.0708 
+  Boot  600 / 1000 | RMSE = 9.8515 | MAE = 7.8830 | R² = 0.1019 
+  Boot  700 / 1000 | RMSE = 9.2181 | MAE = 7.5641 | R² = 0.0420 
+  Boot  800 / 1000 | RMSE = 10.6446 | MAE = 8.7447 | R² = 0.0916 
+  Boot  900 / 1000 | RMSE = 10.6800 | MAE = 9.3138 | R² = -0.1855 
+  Boot 1000 / 1000 | RMSE = 9.8606 | MAE = 8.1504 | R² = 0.2662 
+
+Computing bootstrap confidence intervals (percentile method)...
+
+Bootstrap Results ( 1000 resamples):
+
+  metric        mean        sd ci_lower_2.5 ci_upper_97.5
+1   RMSE 10.77773747 0.8907767    9.1194119     12.520611
+2    MAE  8.93695950 0.8396536    7.3859855     10.572899
+3     R2  0.03449151 0.0998566   -0.1766705      0.205655
+                       method
+1 corrected_cluster_bootstrap
+2 corrected_cluster_bootstrap
+3 corrected_cluster_bootstrap
+
+
+JACKKNIFE: Leave-One-Country-Out Uncertainty
+Computing jackknife estimates ( 22 countries)...
+
+  Country  1 / 22 : ARG — RMSE = 10.7431 | MAE = 8.8249 | R² = 0.1033 
+  Country  2 / 22 : BOL — RMSE = 10.8751 | MAE = 9.0108 | R² = 0.0733 
+  Country  3 / 22 : BRA — RMSE = 10.9821 | MAE = 9.0803 | R² = 0.0702 
+  Country  4 / 22 : CHL — RMSE = 10.9818 | MAE = 9.1121 | R² = 0.0552 
+  Country  5 / 22 : COL — RMSE = 10.9396 | MAE = 9.0467 | R² = 0.0610 
+  Country  6 / 22 : CRI — RMSE = 10.8170 | MAE = 8.8654 | R² = 0.0138 
+  Country  7 / 22 : CUB — RMSE = 11.0041 | MAE = 9.1916 | R² = 0.0748 
+  Country  8 / 22 : DOM — RMSE = 10.5272 | MAE = 8.6476 | R² = 0.0946 
+  Country  9 / 22 : ECU — RMSE = 10.7185 | MAE = 8.8619 | R² = 0.0960 
+  Country 10 / 22 : GTM — RMSE = 11.0118 | MAE = 9.1385 | R² = 0.0726 
+  Country 11 / 22 : HND — RMSE = 10.8790 | MAE = 9.0067 | R² = 0.0824 
+  Country 12 / 22 : HTI — RMSE = 10.0891 | MAE = 8.3808 | R² = 0.0121 
+  Country 13 / 22 : JAM — RMSE = 10.8403 | MAE = 8.9675 | R² = 0.0716 
+  Country 14 / 22 : MEX — RMSE = 10.8507 | MAE = 8.9207 | R² = 0.0828 
+  Country 15 / 22 : NIC — RMSE = 10.8410 | MAE = 8.9938 | R² = 0.0805 
+  Country 16 / 22 : PAN — RMSE = 10.8557 | MAE = 8.9677 | R² = 0.0809 
+  Country 17 / 22 : PER — RMSE = 10.8554 | MAE = 8.9679 | R² = 0.0799 
+  Country 18 / 22 : PRY — RMSE = 10.8805 | MAE = 8.9869 | R² = 0.0769 
+  Country 19 / 22 : SLV — RMSE = 10.5786 | MAE = 8.6760 | R² = 0.0766 
+  Country 20 / 22 : TTO — RMSE = 10.8536 | MAE = 8.9200 | R² = 0.0506 
+  Country 21 / 22 : URY — RMSE = 11.0350 | MAE = 9.2277 | R² = 0.0445 
+  Country 22 / 22 : VEN — RMSE = 10.8509 | MAE = 8.9659 | R² = 0.0791 
+
+Jackknife Results ( 22 leave-one-country-out):
+
+  metric        mean se_jackknife         method
+1   RMSE 10.81864212    0.9240896 jackknife_loco
+2    MAE  8.94369342    0.8500736 jackknife_loco
+3     R2  0.06967301    0.1028936 jackknife_loco
+
+
+SUMMARY: Bootstrap vs Jackknife Uncertainty Estimates
+  Metric       Method Lower/SE Upper/95% CI
+1   RMSE Bootstrap CI   9.1194      12.5206
+2   RMSE Jackknife SE   0.9241      ±1.8112
+3    MAE Bootstrap CI   7.3860      10.5729
+4    MAE Jackknife SE   0.8501      ±1.6661
+5     R2 Bootstrap CI  -0.1767       0.2057
+6     R2 Jackknife SE   0.1029      ±0.2017
+
+
+INTERPRETATION:
+  • Bootstrap: empirical CIs from 1000 resamples of countries
+  • Jackknife: parametric ±1.96*SE from leave-one-country-out
+  • Agreement suggests robust uncertainty estimates
+  • Both valid for publication; bootstrap preferred (nonparametric)
+
+Exporting tables...
+
+  ✓ bootstrap_loocv_results_external_strict_R.csv
+  ✓ bootstrap_loocv_ci95_external_strict_R.csv
+  ✓ bootstrap_loocv_jackknife_R.csv
+
+Creating uncertainty visualization...
+
+  ✓ fig_bootstrap_loocv_uncertainty_R.pdf
+  ✓ fig_bootstrap_loocv_uncertainty_R.png
+
+FINAL RESULTS: Valid LOOCV Uncertainty Estimates
+Bootstrap Results ( 1000  resamples of countries):
+
+  RMSE:  10.7777  95% CI [ 9.1194 ,  12.5206 ]
+  MAE:   8.9370  95% CI [ 7.3860 ,  10.5729 ]
+  R²:    0.0345  95% CI [ -0.1767 ,  0.2057 ]
+
+Jackknife Results (leave-one-country-out):
+
+  RMSE:  10.8186  ± 0.9241  (SE)
+  MAE:   8.9437  ± 0.8501  (SE)
+  R²:    0.0697  ± 0.1029  (SE)
+
+PUBLICATION READY
+These uncertainty estimates are now valid for publication.
+
+Recommended text for Methods section:
+
+  'We used cluster-based bootstrap resampling (n=1000) at the country level,
+   with replacement from the 22 LOOCV country-year predictions. We calculated
+   95%% confidence intervals using the percentile method. Independent
+   validation via jackknife (leave-one-country-out) confirmed robustness.
+
+See tables and figures in 04_outputs/ for complete results.
+
+✓ Script 12 completed successfully
+  All outputs saved to 04_outputs/
+
+Aviso:
+<ggplot> %+% x was deprecated in ggplot2 4.0.0.
+ℹ Please use <ggplot> + x instead. 
+
+✓ Script 12 completed OK (exit 0)
+
+==============================================================
+ STEP 2: Verify corrected bootstrap CIs
+==============================================================
+
+--- CORRECTED BOOTSTRAP CIs (from 1000 iterations) ---
+  metric        mean        sd ci_lower_2.5 ci_upper_97.5
+1   RMSE 10.77773747 0.8907767    9.1194119     12.520611
+2    MAE  8.93695950 0.8396536    7.3859855     10.572899
+3     R2  0.03449151 0.0998566   -0.1766705      0.205655
+                       method
+1 corrected_cluster_bootstrap
+2 corrected_cluster_bootstrap
+3 corrected_cluster_bootstrap
+
+RMSE distribution summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  8.269  10.133  10.742  10.778  11.389  14.190 
+RMSE sd: 0.8908
+RMSE unique values: 976 / 1000
+
+R2 distribution summary:
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+-0.44165 -0.02253  0.04163  0.03449  0.10431  0.28724 
+R2 sd: 0.0999
+
+Bootstrap RMSE mean: 10.7777
+LOOCV RMSE target:   10.8205
+Difference:          0.0428
+PASS: Bootstrap RMSE mean is within 2pts of LOOCV RMSE
+PASS: RMSE sd=0.8908 shows real variance.
+
+==============================================================
+ STEP 3: Deprecated bootstrap files
+==============================================================
+
+Contents of 04_outputs/_deprecated_bootstrap/:
+total 296
+drwxr-xr-x  7 adelasantos  staff     224  2 may 21:17 .
+drwxr-xr-x  9 adelasantos  staff     288  2 may 21:32 ..
+-rw-r--r--  1 adelasantos  staff     169  2 may 20:00 INVALID_bootstrap_ci95_external_strict_R.csv
+-rw-r--r--  1 adelasantos  staff   12412  2 may 20:00 INVALID_bootstrap_results_external_strict_R.csv
+-rw-r--r--  1 adelasantos  staff    5212  2 may 20:43 INVALID_fig06_bootstrap_CI_R.pdf
+-rw-r--r--@ 1 adelasantos  staff  115482  2 may 20:43 INVALID_fig06_bootstrap_CI_R.png
+-rw-r--r--  1 adelasantos  staff    1303  2 may 21:17 README_DEPRECATED.txt
+
+==============================================================
+ STEP 4: 00_audit_bootstrap_circularity.R
+==============================================================
+
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 01. CARGA DE FUENTES ===
+  Panel cargado: 286 filas x 72 cols
+  Roles cargados: 56 variables documentadas
+
+  [CHECK] Estructura del panel:
+    Países: 22 (esperado: 22 )
+    Años: 2011 - 2023 (esperado: 2011 - 2023 )
+    Observaciones: 286 (esperado: 286 )
+    ICI rango: 39.32 - 88.29 | NA: 0 
+    Sin duplicados país-año.
+    Identificadores completos (iso3, year).
+
+  Países: ARG, BOL, BRA, CHL, COL, CRI, CUB, DOM, ECU, GTM, HND, HTI, JAM, MEX, NIC, PAN, PER, PRY, SLV, TTO, URY, VEN 
+  Años:    2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 
+
+✓ Fuentes cargadas y verificadas.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 02. CONSTRUCCIÓN DEL PANEL DE MODELADO ===
+  Construyendo variables derivadas...
+  Verificando escalas de componentes ICI [0-100]...
+    D1_legal             rango [7.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D2_ratification      rango [45.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D3_fctc              rango [20.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D4_wha               rango [0.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D5_norm_change       rango [55.0, 100.0] | NA: 0 | fuera [0-100]: 0
+  Verificando ICI:
+    Diferencia media |ICI - ICI_recalc|: 0.0000
+    ICI verificado correctamente.
+  ICI descriptivas: n=286 | mean_ICI=67.67 | sd_ICI=11.25 | min_ICI=39.32 | max_ICI=88.29 | n_alta=176 
+
+✓ Panel de modelado guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/01_data/intermediate/panel_model_R.csv 
+  Dimensiones: 286 x 77 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 03. VERIFICACIÓN DE CONSTRUCCIÓN DEL ICI ===
+  [CHECK] Escala de D3_fctc (MPOWER):
+    Rango observado: [20.00, 100.00]
+    ✓ D3_fctc ya está en escala 0-100.
+
+  [CHECK] D5_norm_change — construcción:
+    Rango: [55.00, 100.00] | NA: 0
+    ✓ D5 no está altamente correlacionado con governance variables.
+    D5 vs. (1-pandem/10)*100 para 2020+: diferencia media = 0.00
+
+  [CHECK] Fórmula ICI:
+    MAE |ICI_stored - ICI_recalc|: 0.0000
+    Max |ICI_stored - ICI_recalc|: 0.0000
+    ✓ ICI verificado: fórmula consistente con Blueprint.
+
+  ICI descriptivas por año:
+# A tibble: 13 × 7
+    year     n  mean    sd   min   max n_alta
+   <dbl> <int> <dbl> <dbl> <dbl> <dbl>  <int>
+ 1  2011    22  67.4 13.5   41.0  87.3     14
+ 2  2012    22  65.7 12.5   43.1  87.0     11
+ 3  2013    22  69.9 11.3   40.8  87.3     16
+ 4  2014    22  68.6 11.0   42.8  87.0     15
+ 5  2015    22  71.6 11.8   45.6  87.3     17
+ 6  2016    22  70.3 12.0   48.0  87.5     15
+ 7  2017    22  69.9 11.1   43.2  83.3     14
+ 8  2018    22  67.2 11.5   41.4  85.8     12
+ 9  2019    22  67.6 11.0   43.2  85.2     15
+10  2020    22  72.0 10.9   44.6  88.3     17
+11  2021    22  65.2  9.15  48.7  82.6     12
+12  2022    22  63.6  7.51  46.1  76.2     11
+13  2023    22  60.8  8.9   39.3  79.0      7
+
+  ICI 2023 (ranking):
+# A tibble: 22 × 8
+   iso3  pais         ICI D1_legal D2_ratification D3_fctc D4_wha D5_norm_change
+   <chr> <chr>      <dbl>    <dbl>           <dbl>   <dbl>  <dbl>          <dbl>
+ 1 SLV   El Salvad…  79.0       80             100    84.8   62.5             65
+ 2 CHL   Chile       73.5       70             100    85.2   47.5             68
+ 3 URY   Uruguay     68.6       60             100    89.0   37.5             65
+ 4 ECU   Ecuador     67.7       60             100    82.9   37.5             65
+ 5 COL   Colombia    67.6       60             100    85.2   37.5             62
+ 6 CUB   Cuba        66.8      100              50    63.3   37.5             65
+ 7 MEX   México      66.2       60             100    71.4   43.8             58
+ 8 JAM   Jamaica     63.5       80              50    70     50               60
+ 9 CRI   Costa Rica  63.3       20             100    90.5   62.5             75
+10 PAN   Panamá      62.8       40             100    90.5   37.5             65
+11 ARG   Argentina   62.2       70              45    85.7   42.5             72
+12 GTM   Guatemala   61.4       30             100    59.5   68.8             65
+13 TTO   Trinidad …  61.1       70              50    69.0   50               65
+14 BRA   Brasil      59.4       50              65    94.3   37.5             65
+15 HND   Honduras    57.9       30             100    77.6   37.5             65
+16 PRY   Paraguay    56.7       20             100    60.5   59.4             65
+17 VEN   Venezuela   55.9       50             100    74.3    0               65
+18 PER   Perú        54.7       20             100    75.2   45.8             55
+19 NIC   Nicaragua   52.2       40             100    20     37.5             65
+20 BOL   Bolivia     49.8       30             100    73.3    0               65
+21 DOM   República…  47.0       40              50    51.9   37.5             65
+22 HTI   Haití       39.3       20              50    40.5   37.5             65
+
+✓ ICI 2023 guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_ICI_summary_2023_R.csv 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 04. DEFINICIÓN DE ROLES DE VARIABLES ===
+  Columnas candidatas iniciales: 46 
+
+  [SAFETY CHECK] Verificando que no hay variables prohibidas en features_C...
+  ✓ Ninguna variable prohibida en features_C.
+
+  Verificando varianza de features_C...
+
+  RESUMEN DE FEATURES:
+    Modelo A (descomposición interna): 56 variables
+    Modelo B (externos): 48 variables
+    Modelo C (estricto, publicación): 46 variables
+
+  Features del Modelo C (estricto):
+    cc_est
+    covid_period
+    election_year
+    exec_ideology_num
+    exec_year1
+    exec_years
+    exec_years_sq
+    ge_est
+    gov_honeymoon
+    gov_quality
+    gov_unified
+    gov1_seats_pct
+    health_exp_gdp
+    ihr_age_2005
+    libdem_x_unified
+    log_gdp_pc
+    log_pop
+    lr_score
+    military_exec
+    n_veto_players
+    n_veto_proxy
+    ny_gdp_pcap_pp_kd
+    popul_x_lr
+    populism_score
+    pv_est
+    rl_est
+    rq_est
+    sh_xpd_chex_gd_zs
+    sp_dyn_le00_in
+    sp_pop_totl
+    v2dlcountr
+    v2exl_legitlead
+    v2exrescon
+    v2lgbicam
+    v2lgoppart
+    v2smpolsoc
+    v2x_corr
+    v2x_libdem
+    v2x_libdem_lag1
+    v2x_partip
+    v2x_partipdem
+    v2x_polyarchy
+    v2x_rule
+    v2xcl_rol
+    va_est
+    year_trend 
+
+✓ Tabla de roles guardada: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_variable_roles_used_R.csv 
+✓ features_C definido con 46 variables. Ninguna circular.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+============================================================================== 
+AUDIT: BOOTSTRAP VALIDITY + VARIABLE CIRCULARITY/LEAKAGE
+Fecha: 2026-05-02 21:35:20 
+============================================================================== 
+
+── AUDIT A: BOOTSTRAP (07_bootstrap_sensitivity.R) ──────────────────────
+
+A.1 Verificando outputs del bootstrap original...
+  Bootstrap results cargados: 500 iteraciones
+  RMSE rango: 7.7579 – 8.2191
+  RMSE sd:    0.020625
+  RMSE únicas: 2 valores distintos
+  Valor modal RMSE: 7.7579 (aparece en 99.8% de iteraciones)
+
+A.2 DIAGNÓSTICO FORMAL — Bugs identificados en 07_bootstrap_sensitivity.R:
+
+  BUG 1 — SEED FIJA DENTRO DEL LOOP:
+    En fit_and_predict_bootstrap(), se llama set.seed(42) con valor
+    IDÉNTICO en cada iteración. Esto fuerza a ranger a inicializarse
+    con la misma secuencia aleatoria en cada bootstrap sample.
+    Cuando los datos de entrenamiento son similares (≈ mismas 22 países),
+    el modelo resultante es prácticamente idéntico cada iteración.
+    EVIDENCIA: 499/500 samples tienen RMSE = 7.7579 exactamente.
+
+  BUG 2 — TEST SET IN-SAMPLE (no OOB):
+    fit_and_predict_bootstrap() predice sobre original_data (286 obs completas),
+    NO sobre países OOB (países NO incluidos en el bootstrap sample).
+    Resultado: ~63%% de predicciones son efectivamente in-sample
+    (el modelo fue entrenado con esos países), y solo ~37%% son OOB.
+    Esta mezcla converge al mismo valor cada iteración (ley de grandes números).
+    EVIDENCIA: Bootstrap RMSE = 7.76 vs LOOCV RMSE = 10.82 (gap = 3.06)
+
+  EFECTO COMBINADO:
+    CIs resultantes: RMSE [7.7579 – 7.7579] → completamente no informativos.
+    Las CIs son idénticas al percentil 2.5 = percentil 97.5.
+    Estos resultados NO deben usarse en publicación.
+
+A.3 Verificando deprecación de outputs inválidos...
+  ✓ 4 archivos obsoletos en _deprecated_bootstrap/:
+      • INVALID_bootstrap_ci95_external_strict_R.csv 
+      • INVALID_bootstrap_results_external_strict_R.csv 
+      • INVALID_fig06_bootstrap_CI_R.pdf 
+      • INVALID_fig06_bootstrap_CI_R.png 
+
+A.4 Verificando bootstrap CORREGIDO (12_bootstrap_loocv_uncertainty.R)...
+  Bootstrap corregido: 1000 iteraciones
+  RMSE rango:  8.2687 – 14.1895
+  RMSE sd:     0.8908
+  RMSE únicas: 1000 valores distintos
+  ✓ Bootstrap corregido tiene varianza real — CIs informativos.
+
+  Intervalos de confianza al 95% (bootstrap corregido):
+# A tibble: 3 × 6
+  metric    mean     sd ci_lower_2.5 ci_upper_97.5 method                     
+  <chr>    <dbl>  <dbl>        <dbl>         <dbl> <chr>                      
+1 RMSE   10.8    0.891         9.12         12.5   corrected_cluster_bootstrap
+2 MAE     8.94   0.840         7.39         10.6   corrected_cluster_bootstrap
+3 R2      0.0345 0.0999       -0.177         0.206 corrected_cluster_bootstrap
+
+------------------------------------------------------------------------------ 
+
+── AUDIT B: CIRCULARITY / LEAKAGE — MODELO C ENTRENADO ─────────────────
+
+B.1 Cargando lista de variables prohibidas (FORBIDDEN_STRICT)...
+  38 variables prohibidas definidas.
+
+B.2 Cargando objeto Model C (rf_external_strict_R.rds)...
+  Modelo cargado. Tipo: ranger
+  num.trees: 1000
+  mtry: 6
+
+B.3 Extrayendo variables del modelo entrenado...
+  Variables en Model C: 46
+  Lista completa:
+    • cc_est 
+    • covid_period 
+    • election_year 
+    • exec_ideology_num 
+    • exec_year1 
+    • exec_years 
+    • exec_years_sq 
+    • ge_est 
+    • gov_honeymoon 
+    • gov_quality 
+    • gov_unified 
+    • gov1_seats_pct 
+    • health_exp_gdp 
+    • ihr_age_2005 
+    • libdem_x_unified 
+    • log_gdp_pc 
+    • log_pop 
+    • lr_score 
+    • military_exec 
+    • n_veto_players 
+    • n_veto_proxy 
+    • ny_gdp_pcap_pp_kd 
+    • popul_x_lr 
+    • populism_score 
+    • pv_est 
+    • rl_est 
+    • rq_est 
+    • sh_xpd_chex_gd_zs 
+    • sp_dyn_le00_in 
+    • sp_pop_totl 
+    • v2dlcountr 
+    • v2exl_legitlead 
+    • v2exrescon 
+    • v2lgbicam 
+    • v2lgoppart 
+    • v2smpolsoc 
+    • v2x_corr 
+    • v2x_libdem 
+    • v2x_libdem_lag1 
+    • v2x_partip 
+    • v2x_partipdem 
+    • v2x_polyarchy 
+    • v2x_rule 
+    • v2xcl_rol 
+    • va_est 
+    • year_trend 
+
+B.4 Cargando features_C desde tabla de roles guardada...
+  features_C esperados (from roles table): 46 variables
+
+B.5 Comparando variables del modelo vs features_C esperados...
+  ✓ Perfecto: variables del modelo == features_C de la tabla de roles.
+
+B.6 VERIFICACIÓN CRÍTICA — Variables prohibidas en Model C...
+
+  ✓ AUDIT PASSED: Ninguna variable prohibida en Model C.
+  ✓ El modelo es libre de circularidad y leakage de ICI.
+
+B.7 Construyendo Variable Risk Matrix...
+
+  Variables de riesgo ALTO o CRÍTICO:
+# A tibble: 20 × 3
+   variable               in_model_C risk_level                 
+   <chr>                  <lgl>      <chr>                      
+ 1 ICI                    FALSE      HIGH — direct ICI outcome  
+ 2 ICI_alta               FALSE      HIGH — direct ICI outcome  
+ 3 ICI_categoria          FALSE      HIGH — direct ICI outcome  
+ 4 D1_legal               FALSE      HIGH — direct ICI component
+ 5 D2_ratification        FALSE      HIGH — direct ICI component
+ 6 D3_fctc                FALSE      HIGH — direct ICI component
+ 7 D4_wha                 FALSE      HIGH — direct ICI component
+ 8 D5_norm_change         FALSE      HIGH — direct ICI component
+ 9 D5_norm_covid          FALSE      HIGH — ICI sub-component   
+10 FCTC_party             FALSE      HIGH — ICI sub-component   
+11 FCTC_year              FALSE      HIGH — ICI sub-component   
+12 IHR_2005               FALSE      HIGH — ICI sub-component   
+13 IHR_A2022              FALSE      HIGH — ICI sub-component   
+14 IHR_A2024              FALSE      HIGH — ICI sub-component   
+15 IHR_rejection_article  FALSE      HIGH — ICI sub-component   
+16 leadership_event_it    FALSE      HIGH — ICI sub-component   
+17 lex_emergency_score    FALSE      HIGH — ICI sub-component   
+18 pandem_index           FALSE      HIGH — ICI sub-component   
+19 participation_event_it FALSE      HIGH — ICI sub-component   
+20 spar_all_raw           FALSE      HIGH — ICI sub-component   
+
+  Variables aprobadas en Model C (LOW risk):
+  Total: 41 variables
+
+  ✓ Risk matrix guardada: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/audit_variable_risk_matrix_R.csv 
+
+------------------------------------------------------------------------------ 
+
+── SECCIÓN C: GENERANDO REPORTE DE AUDIT ───────────────────────────────
+
+  ✓ Reporte de audit guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/05_docs/audit_bootstrap_circularity_report.md 
+
+============================================================================== 
+RESUMEN FINAL DEL AUDIT
+============================================================================== 
+
+  Audit A (Bootstrap):       ✓ PASSED
+  Audit B (Circularity):     ✓ PASSED
+  Variables en Model C:      46
+  Variables prohibidas:      0 detectadas
+  Risk matrix:               72 variables clasificadas
+  Outputs deprecated:        4 archivos
+  Reporte guardado:          audit_bootstrap_circularity_report.md
+
+  ✅ TODOS LOS AUDITS PASADOS.
+     Autorizado para ejecutar scripts de Fase 2 (09–15).
+
+============================================================================== 
+✓ 00_audit_bootstrap_circularity.R completado.
+
+
+✓ Audit gate PASSED (exit 0)
+
+==============================================================
+ STEP 5: Variable risk matrix summary
+==============================================================
+
+Risk matrix — counts by risk_level:
+
+   LOW — approved predictor    HIGH — ICI sub-component 
+                         41                          12 
+HIGH — direct ICI component                NOT IN MODEL 
+                          5                           5 
+ INFO — identifier/metadata   HIGH — direct ICI outcome 
+                          4                           3 
+  MEDIUM — sensitivity only 
+                          2 
+
+Total variables in matrix: 72
+Variables in Model C: 41
+Variables flagged forbidden: 29
+
+Forbidden variables that are in Model C (VIOLATIONS):
+  NONE — circularity audit PASSED
+
+High-risk variables (not in model):
+  ICI
+  ICI_alta
+  ICI_categoria
+  D1_legal
+  D2_ratification
+  D3_fctc
+  D4_wha
+  D5_norm_change
+  D5_norm_covid
+  FCTC_party
+  FCTC_year
+  IHR_2005
+  IHR_A2022
+  IHR_A2024
+  IHR_rejection_article
+  leadership_event_it
+  lex_emergency_score
+  pandem_index
+  participation_event_it
+  spar_all_raw 
+
+Sensitivity-only (not in model):
+  v2ex_legconhog
+  who_contrib_pc 
+
+==============================================================
+ STEP 6: run_all.R — script 07 and bootstrap file references
+==============================================================
+
+Lines referencing script 07 in run_all.R:
+103:  # run_script("02_scripts/07_bootstrap_sensitivity.R", "07 bootstrap [DEPRECATED]")
+218:cat("NOTE: Script 07_bootstrap_sensitivity.R is DEPRECATED.\n")
+
+Lines referencing old bootstrap CI file in figures/tables scripts:
+02_scripts/09_make_figures.R:89:bootstrap_file <- file.path(PATHS$out_tables, "bootstrap_ci95_external_strict_R.csv")
+02_scripts/10_export_tables.R:88:  file_path <- file.path(PATHS$out_tables, "bootstrap_ci95_external_strict_R.csv")
+02_scripts/10_export_tables.R:575:    "  - bootstrap_ci95_external_strict_R.csv",
+
+References to CORRECTED bootstrap file:
+02_scripts/00_audit_bootstrap_circularity.R:111:corrected_ci_file  <- file.path(PATHS$out_tables, "bootstrap_loocv_ci95_external_strict_R.csv")
+02_scripts/12_bootstrap_loocv_uncertainty.R:41:#   - 04_outputs/tables/bootstrap_loocv_ci95_external_strict_R.csv (CIs corregidos)
+02_scripts/12_bootstrap_loocv_uncertainty.R:338:  here::here("04_outputs", "tables", "bootstrap_loocv_ci95_external_strict_R.csv"),
+02_scripts/12_bootstrap_loocv_uncertainty.R:341:cat("  ✓ bootstrap_loocv_ci95_external_strict_R.csv\n")
+
+==============================================================
+ AUDIT COMPLETE
+ Log saved to: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/audit_run_log.txt
+ sábado,  2 de mayo de 2026, 21:35:20 CEST
+==============================================================

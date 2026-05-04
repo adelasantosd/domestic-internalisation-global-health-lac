@@ -1,0 +1,73 @@
+variable,in_model_C,is_forbidden,is_outcome,is_ici_component,is_ici_subcomponent,is_ici_lag,is_identifier,risk_level
+ICI,FALSE,TRUE,TRUE,FALSE,FALSE,FALSE,FALSE,HIGH — direct ICI outcome
+ICI_alta,FALSE,TRUE,TRUE,FALSE,FALSE,FALSE,FALSE,HIGH — direct ICI outcome
+ICI_categoria,FALSE,TRUE,TRUE,FALSE,FALSE,FALSE,FALSE,HIGH — direct ICI outcome
+D1_legal,FALSE,TRUE,FALSE,TRUE,FALSE,FALSE,FALSE,HIGH — direct ICI component
+D2_ratification,FALSE,TRUE,FALSE,TRUE,FALSE,FALSE,FALSE,HIGH — direct ICI component
+D3_fctc,FALSE,TRUE,FALSE,TRUE,FALSE,FALSE,FALSE,HIGH — direct ICI component
+D4_wha,FALSE,TRUE,FALSE,TRUE,FALSE,FALSE,FALSE,HIGH — direct ICI component
+D5_norm_change,FALSE,TRUE,FALSE,TRUE,FALSE,FALSE,FALSE,HIGH — direct ICI component
+D5_norm_covid,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+FCTC_party,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+FCTC_year,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+IHR_2005,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+IHR_A2022,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+IHR_A2024,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+IHR_rejection_article,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+cc_est,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+covid_period,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+election_year,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+exec_ideology_num,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+exec_year1,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+exec_years,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+ge_est,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+ghsi_score,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,NOT IN MODEL
+gov1_seats_pct,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+gov_quality,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+gov_unified,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+health_exp_gdp,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+iso3,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,INFO — identifier/metadata
+leadership_event_it,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+lex_emergency_score,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+log_gdp_pc,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+log_pop,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+lr_score,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+military_exec,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+n_veto_players,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+n_veto_proxy,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+ny_gdp_pcap_pp_kd,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+obs_id,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,TRUE,INFO — identifier/metadata
+pais,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,TRUE,INFO — identifier/metadata
+pandem_disinformation,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,NOT IN MODEL
+pandem_index,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+pandem_leg_limits,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,NOT IN MODEL
+pandem_media,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,NOT IN MODEL
+participation_event_it,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+populism_score,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+pv_est,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+rl_est,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+rq_est,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+sh_xpd_chex_gd_zs,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+sp_dyn_le00_in,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+sp_pop_totl,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+spar_all_raw,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,HIGH — ICI sub-component
+v2dlcountr,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2ex_legconhog,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,MEDIUM — sensitivity only
+v2exl_legitlead,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2exrescon,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2lgbicam,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2lgoppart,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2smpolsoc,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2x_corr,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2x_libdem,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2x_libdem_lag1,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2x_partip,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2x_partipdem,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2x_polyarchy,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2x_rule,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+v2xcl_rol,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+va_est,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor
+who_contrib_pc,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,MEDIUM — sensitivity only
+who_contrib_usd,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,NOT IN MODEL
+year,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,INFO — identifier/metadata
+year_trend,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,LOW — approved predictor

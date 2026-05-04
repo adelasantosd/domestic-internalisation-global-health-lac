@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Python / environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+*.key
+*.pem
+*token*
+*secret*
+*credentials*
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Large model objects if not needed for replication
+*.rds
+*.RDS
+
+# Large raw data files excluded from GitHub repository
+01_data/raw/bureaucracy/WB_WWBI.csv
+01_data/raw/dah/IHME_DAH_1990_2025.CSV
+01_data/raw/fiscal_imf/Copia de IMF_FISCALDECENTRALIZATION.csv
+01_data/raw/vdem/01_data:raw:vdem:V-Dem-CY-Full+Others-v15.csv

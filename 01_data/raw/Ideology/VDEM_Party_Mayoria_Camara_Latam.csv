@@ -1,0 +1,99 @@
+country_text_id,year,v2paid,v2paenname,tipo
+ARG,2001,623,Justicialist [Peronist] Party,mayoria_camara
+ARG,2003,623,Justicialist [Peronist] Party,mayoria_camara
+ARG,2005,2530,Front for Victory,mayoria_camara
+ARG,2007,2530,Front for Victory,mayoria_camara
+ARG,2009,2530,Front for Victory,mayoria_camara
+ARG,2011,2530,Front for Victory,mayoria_camara
+ARG,2013,2530,Front for Victory,mayoria_camara
+ARG,2015,2530,Front for Victory,mayoria_camara
+ARG,2017,7664,Citizen's Unity,mayoria_camara
+ARG,2019,8059,Frente Justicialista-Justicialist [Peronist] Party,mayoria_camara
+BOL,2002,568,Revolutionary Nationalist Movement,mayoria_camara
+BOL,2005,442,Movement for Socialism,mayoria_camara
+BOL,2009,442,Movement for Socialism,mayoria_camara
+BOL,2014,442,Movement for Socialism,mayoria_camara
+BOL,2019,442,Movement for Socialism,mayoria_camara
+BRA,2002,356,Workers' Party,mayoria_camara
+BRA,2006,654,Partido do Movimento Democrático Brasileiro,mayoria_camara
+BRA,2010,356,Workers' Party,mayoria_camara
+BRA,2014,356,Workers' Party,mayoria_camara
+BRA,2018,356,Workers' Party,mayoria_camara
+CHL,2001,1599,Independent Democratic Union,mayoria_camara
+CHL,2005,1599,Independent Democratic Union,mayoria_camara
+CHL,2009,1599,Independent Democratic Union,mayoria_camara
+CHL,2013,1599,Independent Democratic Union,mayoria_camara
+CHL,2017,928,National Renewal,mayoria_camara
+COL,2002,362,Colombian Liberal Party,mayoria_camara
+COL,2006,362,Colombian Liberal Party,mayoria_camara
+COL,2010,759,Social Party of National Unity,mayoria_camara
+COL,2014,759,Social Party of National Unity,mayoria_camara
+COL,2018,362,Colombian Liberal Party,mayoria_camara
+CRI,2002,1199,Social Christian Unity Party,mayoria_camara
+CRI,2006,1367,National Liberation Party,mayoria_camara
+CRI,2010,1367,National Liberation Party,mayoria_camara
+CRI,2014,1367,National Liberation Party,mayoria_camara
+CRI,2018,1367,National Liberation Party,mayoria_camara
+ECU,2002,950,Social Christian Party [Movement],mayoria_camara
+ECU,2006,1131,Institutional Renewal Party of National Action,mayoria_camara
+ECU,2007,4044,PAIS Alliance,mayoria_camara
+ECU,2009,4044,PAIS Alliance,mayoria_camara
+ECU,2013,4044,PAIS Alliance,mayoria_camara
+ECU,2017,4044,PAIS Alliance,mayoria_camara
+GTM,2003,538,Grand National Alliance,mayoria_camara
+GTM,2007,1668,National Unity of Hope,mayoria_camara
+GTM,2011,524,Patriotic Party,mayoria_camara
+GTM,2015,4337,Renewed Democratic Liberty,mayoria_camara
+GTM,2019,1668,National Unity of Hope,mayoria_camara
+GUY,2001,4246,People's Progressive Party,mayoria_camara
+GUY,2006,4246,People's Progressive Party,mayoria_camara
+GUY,2011,4246,People's Progressive Party,mayoria_camara
+GUY,2015,93380,alliance: APNU+AFC,mayoria_camara
+HND,2001,1416,National Party of Honduras,mayoria_camara
+HND,2005,593,Liberal Party of Honduras,mayoria_camara
+HND,2009,1416,National Party of Honduras,mayoria_camara
+HND,2013,1416,National Party of Honduras,mayoria_camara
+HND,2017,1416,National Party of Honduras,mayoria_camara
+MEX,2000,696,National Action Party,mayoria_camara
+MEX,2003,1474,Institutional Revolutionary Party,mayoria_camara
+MEX,2006,696,National Action Party,mayoria_camara
+MEX,2009,1474,Institutional Revolutionary Party,mayoria_camara
+MEX,2012,1474,Institutional Revolutionary Party,mayoria_camara
+MEX,2015,1474,Institutional Revolutionary Party,mayoria_camara
+MEX,2018,6110,National Regeneration Movement,mayoria_camara
+NIC,2001,286,Constitutionalist Liberal Party,mayoria_camara
+NIC,2006,769,Sandinista National Liberation Front,mayoria_camara
+NIC,2011,769,Sandinista National Liberation Front,mayoria_camara
+NIC,2016,769,Sandinista National Liberation Front,mayoria_camara
+PAN,2004,1351,Democratic Revolutionary Party,mayoria_camara
+PAN,2009,1351,Democratic Revolutionary Party,mayoria_camara
+PAN,2014,59,Democratic Change,mayoria_camara
+PAN,2019,1351,Democratic Revolutionary Party,mayoria_camara
+PER,2000,5130,Peru 2000,mayoria_camara
+PER,2001,4861,Peru Posible,mayoria_camara
+PER,2006,575,Union for Peru,mayoria_camara
+PER,2011,345,Peruvian Nationalist Party,mayoria_camara
+PER,2016,4214,Popular Force 2011,mayoria_camara
+PRY,2003,384,National Republican Association – Colorado Party,mayoria_camara
+PRY,2008,384,National Republican Association – Colorado Party,mayoria_camara
+PRY,2013,384,National Republican Association – Colorado Party,mayoria_camara
+PRY,2018,384,National Republican Association – Colorado Party,mayoria_camara
+SLV,2000,978,Farabundo Martí National Liberation Front,mayoria_camara
+SLV,2003,978,Farabundo Martí National Liberation Front,mayoria_camara
+SLV,2006,1709,Nationalist Republican Alliance,mayoria_camara
+SLV,2009,978,Farabundo Martí National Liberation Front,mayoria_camara
+SLV,2012,1709,Nationalist Republican Alliance,mayoria_camara
+SLV,2015,1709,Nationalist Republican Alliance,mayoria_camara
+SLV,2018,1709,Nationalist Republican Alliance,mayoria_camara
+SUR,2000,5799,New Front for Democracy and Development,mayoria_camara
+SUR,2005,5799,New Front for Democracy and Development,mayoria_camara
+SUR,2010,93491,alliance: Mega Combinatie,mayoria_camara
+SUR,2015,3731,National Democratic Party,mayoria_camara
+URY,2004,1658,Broad Front / Progressive Encounter,mayoria_camara
+URY,2009,1658,Broad Front / Progressive Encounter,mayoria_camara
+URY,2014,1658,Broad Front / Progressive Encounter,mayoria_camara
+URY,2019,1658,Broad Front / Progressive Encounter,mayoria_camara
+VEN,2000,1754,Fifth Republic Movement,mayoria_camara
+VEN,2005,1754,Fifth Republic Movement,mayoria_camara
+VEN,2010,5094,United Socialist Party of Venezuela,mayoria_camara
+VEN,2015,5094,United Socialist Party of Venezuela,mayoria_camara

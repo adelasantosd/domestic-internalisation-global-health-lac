@@ -1,0 +1,2003 @@
+==============================================================
+ PHASE 2: Validation & Strategy Pipeline
+ sábado,  2 de mayo de 2026, 23:39:17 CEST
+ Working directory: /Users/adelasantos/Documents/pan_governance_ml_clean
+==============================================================
+Rscript: /usr/local/bin/Rscript
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ AUDIT GATE: 00_audit_bootstrap_circularity.R
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 01. CARGA DE FUENTES ===
+  Panel cargado: 286 filas x 72 cols
+  Roles cargados: 56 variables documentadas
+
+  [CHECK] Estructura del panel:
+    Países: 22 (esperado: 22 )
+    Años: 2011 - 2023 (esperado: 2011 - 2023 )
+    Observaciones: 286 (esperado: 286 )
+    ICI rango: 39.32 - 88.29 | NA: 0 
+    Sin duplicados país-año.
+    Identificadores completos (iso3, year).
+
+  Países: ARG, BOL, BRA, CHL, COL, CRI, CUB, DOM, ECU, GTM, HND, HTI, JAM, MEX, NIC, PAN, PER, PRY, SLV, TTO, URY, VEN 
+  Años:    2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 
+
+✓ Fuentes cargadas y verificadas.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 02. CONSTRUCCIÓN DEL PANEL DE MODELADO ===
+  Construyendo variables derivadas...
+  Verificando escalas de componentes ICI [0-100]...
+    D1_legal             rango [7.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D2_ratification      rango [45.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D3_fctc              rango [20.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D4_wha               rango [0.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D5_norm_change       rango [55.0, 100.0] | NA: 0 | fuera [0-100]: 0
+  Verificando ICI:
+    Diferencia media |ICI - ICI_recalc|: 0.0000
+    ICI verificado correctamente.
+  ICI descriptivas: n=286 | mean_ICI=67.67 | sd_ICI=11.25 | min_ICI=39.32 | max_ICI=88.29 | n_alta=176 
+
+✓ Panel de modelado guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/01_data/intermediate/panel_model_R.csv 
+  Dimensiones: 286 x 77 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 03. VERIFICACIÓN DE CONSTRUCCIÓN DEL ICI ===
+  [CHECK] Escala de D3_fctc (MPOWER):
+    Rango observado: [20.00, 100.00]
+    ✓ D3_fctc ya está en escala 0-100.
+
+  [CHECK] D5_norm_change — construcción:
+    Rango: [55.00, 100.00] | NA: 0
+    ✓ D5 no está altamente correlacionado con governance variables.
+    D5 vs. (1-pandem/10)*100 para 2020+: diferencia media = 0.00
+
+  [CHECK] Fórmula ICI:
+    MAE |ICI_stored - ICI_recalc|: 0.0000
+    Max |ICI_stored - ICI_recalc|: 0.0000
+    ✓ ICI verificado: fórmula consistente con Blueprint.
+
+  ICI descriptivas por año:
+# A tibble: 13 × 7
+    year     n  mean    sd   min   max n_alta
+   <dbl> <int> <dbl> <dbl> <dbl> <dbl>  <int>
+ 1  2011    22  67.4 13.5   41.0  87.3     14
+ 2  2012    22  65.7 12.5   43.1  87.0     11
+ 3  2013    22  69.9 11.3   40.8  87.3     16
+ 4  2014    22  68.6 11.0   42.8  87.0     15
+ 5  2015    22  71.6 11.8   45.6  87.3     17
+ 6  2016    22  70.3 12.0   48.0  87.5     15
+ 7  2017    22  69.9 11.1   43.2  83.3     14
+ 8  2018    22  67.2 11.5   41.4  85.8     12
+ 9  2019    22  67.6 11.0   43.2  85.2     15
+10  2020    22  72.0 10.9   44.6  88.3     17
+11  2021    22  65.2  9.15  48.7  82.6     12
+12  2022    22  63.6  7.51  46.1  76.2     11
+13  2023    22  60.8  8.9   39.3  79.0      7
+
+  ICI 2023 (ranking):
+# A tibble: 22 × 8
+   iso3  pais         ICI D1_legal D2_ratification D3_fctc D4_wha D5_norm_change
+   <chr> <chr>      <dbl>    <dbl>           <dbl>   <dbl>  <dbl>          <dbl>
+ 1 SLV   El Salvad…  79.0       80             100    84.8   62.5             65
+ 2 CHL   Chile       73.5       70             100    85.2   47.5             68
+ 3 URY   Uruguay     68.6       60             100    89.0   37.5             65
+ 4 ECU   Ecuador     67.7       60             100    82.9   37.5             65
+ 5 COL   Colombia    67.6       60             100    85.2   37.5             62
+ 6 CUB   Cuba        66.8      100              50    63.3   37.5             65
+ 7 MEX   México      66.2       60             100    71.4   43.8             58
+ 8 JAM   Jamaica     63.5       80              50    70     50               60
+ 9 CRI   Costa Rica  63.3       20             100    90.5   62.5             75
+10 PAN   Panamá      62.8       40             100    90.5   37.5             65
+11 ARG   Argentina   62.2       70              45    85.7   42.5             72
+12 GTM   Guatemala   61.4       30             100    59.5   68.8             65
+13 TTO   Trinidad …  61.1       70              50    69.0   50               65
+14 BRA   Brasil      59.4       50              65    94.3   37.5             65
+15 HND   Honduras    57.9       30             100    77.6   37.5             65
+16 PRY   Paraguay    56.7       20             100    60.5   59.4             65
+17 VEN   Venezuela   55.9       50             100    74.3    0               65
+18 PER   Perú        54.7       20             100    75.2   45.8             55
+19 NIC   Nicaragua   52.2       40             100    20     37.5             65
+20 BOL   Bolivia     49.8       30             100    73.3    0               65
+21 DOM   República…  47.0       40              50    51.9   37.5             65
+22 HTI   Haití       39.3       20              50    40.5   37.5             65
+
+✓ ICI 2023 guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_ICI_summary_2023_R.csv 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 04. DEFINICIÓN DE ROLES DE VARIABLES ===
+  Columnas candidatas iniciales: 46 
+
+  [SAFETY CHECK] Verificando que no hay variables prohibidas en features_C...
+  ✓ Ninguna variable prohibida en features_C.
+
+  Verificando varianza de features_C...
+
+  RESUMEN DE FEATURES:
+    Modelo A (descomposición interna): 56 variables
+    Modelo B (externos): 48 variables
+    Modelo C (estricto, publicación): 46 variables
+
+  Features del Modelo C (estricto):
+    cc_est
+    covid_period
+    election_year
+    exec_ideology_num
+    exec_year1
+    exec_years
+    exec_years_sq
+    ge_est
+    gov_honeymoon
+    gov_quality
+    gov_unified
+    gov1_seats_pct
+    health_exp_gdp
+    ihr_age_2005
+    libdem_x_unified
+    log_gdp_pc
+    log_pop
+    lr_score
+    military_exec
+    n_veto_players
+    n_veto_proxy
+    ny_gdp_pcap_pp_kd
+    popul_x_lr
+    populism_score
+    pv_est
+    rl_est
+    rq_est
+    sh_xpd_chex_gd_zs
+    sp_dyn_le00_in
+    sp_pop_totl
+    v2dlcountr
+    v2exl_legitlead
+    v2exrescon
+    v2lgbicam
+    v2lgoppart
+    v2smpolsoc
+    v2x_corr
+    v2x_libdem
+    v2x_libdem_lag1
+    v2x_partip
+    v2x_partipdem
+    v2x_polyarchy
+    v2x_rule
+    v2xcl_rol
+    va_est
+    year_trend 
+
+✓ Tabla de roles guardada: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_variable_roles_used_R.csv 
+✓ features_C definido con 46 variables. Ninguna circular.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+============================================================================== 
+AUDIT: BOOTSTRAP VALIDITY + VARIABLE CIRCULARITY/LEAKAGE
+Fecha: 2026-05-02 23:39:21 
+============================================================================== 
+
+── AUDIT A: BOOTSTRAP (07_bootstrap_sensitivity.R) ──────────────────────
+
+A.1 Verificando outputs del bootstrap original...
+  Bootstrap results cargados: 500 iteraciones
+  RMSE rango: 7.7579 – 8.2191
+  RMSE sd:    0.020625
+  RMSE únicas: 2 valores distintos
+  Valor modal RMSE: 7.7579 (aparece en 99.8% de iteraciones)
+
+A.2 DIAGNÓSTICO FORMAL — Bugs identificados en 07_bootstrap_sensitivity.R:
+
+  BUG 1 — SEED FIJA DENTRO DEL LOOP:
+    En fit_and_predict_bootstrap(), se llama set.seed(42) con valor
+    IDÉNTICO en cada iteración. Esto fuerza a ranger a inicializarse
+    con la misma secuencia aleatoria en cada bootstrap sample.
+    Cuando los datos de entrenamiento son similares (≈ mismas 22 países),
+    el modelo resultante es prácticamente idéntico cada iteración.
+    EVIDENCIA: 499/500 samples tienen RMSE = 7.7579 exactamente.
+
+  BUG 2 — TEST SET IN-SAMPLE (no OOB):
+    fit_and_predict_bootstrap() predice sobre original_data (286 obs completas),
+    NO sobre países OOB (países NO incluidos en el bootstrap sample).
+    Resultado: ~63%% de predicciones son efectivamente in-sample
+    (el modelo fue entrenado con esos países), y solo ~37%% son OOB.
+    Esta mezcla converge al mismo valor cada iteración (ley de grandes números).
+    EVIDENCIA: Bootstrap RMSE = 7.76 vs LOOCV RMSE = 10.82 (gap = 3.06)
+
+  EFECTO COMBINADO:
+    CIs resultantes: RMSE [7.7579 – 7.7579] → completamente no informativos.
+    Las CIs son idénticas al percentil 2.5 = percentil 97.5.
+    Estos resultados NO deben usarse en publicación.
+
+A.3 Verificando deprecación de outputs inválidos...
+  ✓ 4 archivos obsoletos en _deprecated_bootstrap/:
+      • INVALID_bootstrap_ci95_external_strict_R.csv 
+      • INVALID_bootstrap_results_external_strict_R.csv 
+      • INVALID_fig06_bootstrap_CI_R.pdf 
+      • INVALID_fig06_bootstrap_CI_R.png 
+
+A.4 Verificando bootstrap CORREGIDO (12_bootstrap_loocv_uncertainty.R)...
+  Bootstrap corregido: 1000 iteraciones
+  RMSE rango:  8.2687 – 14.1895
+  RMSE sd:     0.8908
+  RMSE únicas: 1000 valores distintos
+  ✓ Bootstrap corregido tiene varianza real — CIs informativos.
+
+  Intervalos de confianza al 95% (bootstrap corregido):
+# A tibble: 3 × 6
+  metric    mean     sd ci_lower_2.5 ci_upper_97.5 method                     
+  <chr>    <dbl>  <dbl>        <dbl>         <dbl> <chr>                      
+1 RMSE   10.8    0.891         9.12         12.5   corrected_cluster_bootstrap
+2 MAE     8.94   0.840         7.39         10.6   corrected_cluster_bootstrap
+3 R2      0.0345 0.0999       -0.177         0.206 corrected_cluster_bootstrap
+
+------------------------------------------------------------------------------ 
+
+── AUDIT B: CIRCULARITY / LEAKAGE — MODELO C ENTRENADO ─────────────────
+
+B.1 Cargando lista de variables prohibidas (FORBIDDEN_STRICT)...
+  38 variables prohibidas definidas.
+
+B.2 Cargando objeto Model C (rf_external_strict_R.rds)...
+  Modelo cargado. Tipo: ranger
+  num.trees: 1000
+  mtry: 6
+
+B.3 Extrayendo variables del modelo entrenado...
+  Variables en Model C: 46
+  Lista completa:
+    • cc_est 
+    • covid_period 
+    • election_year 
+    • exec_ideology_num 
+    • exec_year1 
+    • exec_years 
+    • exec_years_sq 
+    • ge_est 
+    • gov_honeymoon 
+    • gov_quality 
+    • gov_unified 
+    • gov1_seats_pct 
+    • health_exp_gdp 
+    • ihr_age_2005 
+    • libdem_x_unified 
+    • log_gdp_pc 
+    • log_pop 
+    • lr_score 
+    • military_exec 
+    • n_veto_players 
+    • n_veto_proxy 
+    • ny_gdp_pcap_pp_kd 
+    • popul_x_lr 
+    • populism_score 
+    • pv_est 
+    • rl_est 
+    • rq_est 
+    • sh_xpd_chex_gd_zs 
+    • sp_dyn_le00_in 
+    • sp_pop_totl 
+    • v2dlcountr 
+    • v2exl_legitlead 
+    • v2exrescon 
+    • v2lgbicam 
+    • v2lgoppart 
+    • v2smpolsoc 
+    • v2x_corr 
+    • v2x_libdem 
+    • v2x_libdem_lag1 
+    • v2x_partip 
+    • v2x_partipdem 
+    • v2x_polyarchy 
+    • v2x_rule 
+    • v2xcl_rol 
+    • va_est 
+    • year_trend 
+
+B.4 Cargando features_C desde tabla de roles guardada...
+  features_C esperados (from roles table): 46 variables
+
+B.5 Comparando variables del modelo vs features_C esperados...
+  ✓ Perfecto: variables del modelo == features_C de la tabla de roles.
+
+B.6 VERIFICACIÓN CRÍTICA — Variables prohibidas en Model C...
+
+  ✓ AUDIT PASSED: Ninguna variable prohibida en Model C.
+  ✓ El modelo es libre de circularidad y leakage de ICI.
+
+B.7 Construyendo Variable Risk Matrix...
+
+  Variables de riesgo ALTO o CRÍTICO:
+# A tibble: 20 × 3
+   variable               in_model_C risk_level                 
+   <chr>                  <lgl>      <chr>                      
+ 1 ICI                    FALSE      HIGH — direct ICI outcome  
+ 2 ICI_alta               FALSE      HIGH — direct ICI outcome  
+ 3 ICI_categoria          FALSE      HIGH — direct ICI outcome  
+ 4 D1_legal               FALSE      HIGH — direct ICI component
+ 5 D2_ratification        FALSE      HIGH — direct ICI component
+ 6 D3_fctc                FALSE      HIGH — direct ICI component
+ 7 D4_wha                 FALSE      HIGH — direct ICI component
+ 8 D5_norm_change         FALSE      HIGH — direct ICI component
+ 9 D5_norm_covid          FALSE      HIGH — ICI sub-component   
+10 FCTC_party             FALSE      HIGH — ICI sub-component   
+11 FCTC_year              FALSE      HIGH — ICI sub-component   
+12 IHR_2005               FALSE      HIGH — ICI sub-component   
+13 IHR_A2022              FALSE      HIGH — ICI sub-component   
+14 IHR_A2024              FALSE      HIGH — ICI sub-component   
+15 IHR_rejection_article  FALSE      HIGH — ICI sub-component   
+16 leadership_event_it    FALSE      HIGH — ICI sub-component   
+17 lex_emergency_score    FALSE      HIGH — ICI sub-component   
+18 pandem_index           FALSE      HIGH — ICI sub-component   
+19 participation_event_it FALSE      HIGH — ICI sub-component   
+20 spar_all_raw           FALSE      HIGH — ICI sub-component   
+
+  Variables aprobadas en Model C (LOW risk):
+  Total: 41 variables
+
+  ✓ Risk matrix guardada: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/audit_variable_risk_matrix_R.csv 
+
+------------------------------------------------------------------------------ 
+
+── SECCIÓN C: GENERANDO REPORTE DE AUDIT ───────────────────────────────
+
+  ✓ Reporte de audit guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/05_docs/audit_bootstrap_circularity_report.md 
+
+============================================================================== 
+RESUMEN FINAL DEL AUDIT
+============================================================================== 
+
+  Audit A (Bootstrap):       ✓ PASSED
+  Audit B (Circularity):     ✓ PASSED
+  Variables en Model C:      46
+  Variables prohibidas:      0 detectadas
+  Risk matrix:               72 variables clasificadas
+  Outputs deprecated:        4 archivos
+  Reporte guardado:          audit_bootstrap_circularity_report.md
+
+  ✅ TODOS LOS AUDITS PASADOS.
+     Autorizado para ejecutar scripts de Fase 2 (09–15).
+
+============================================================================== 
+✓ 00_audit_bootstrap_circularity.R completado.
+
+  ✓ Audit gate PASSED
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Running: 09B — Baseline comparison [Phase 2A]
+ 23:39:22
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 01. CARGA DE FUENTES ===
+  Panel cargado: 286 filas x 72 cols
+  Roles cargados: 56 variables documentadas
+
+  [CHECK] Estructura del panel:
+    Países: 22 (esperado: 22 )
+    Años: 2011 - 2023 (esperado: 2011 - 2023 )
+    Observaciones: 286 (esperado: 286 )
+    ICI rango: 39.32 - 88.29 | NA: 0 
+    Sin duplicados país-año.
+    Identificadores completos (iso3, year).
+
+  Países: ARG, BOL, BRA, CHL, COL, CRI, CUB, DOM, ECU, GTM, HND, HTI, JAM, MEX, NIC, PAN, PER, PRY, SLV, TTO, URY, VEN 
+  Años:    2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 
+
+✓ Fuentes cargadas y verificadas.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 02. CONSTRUCCIÓN DEL PANEL DE MODELADO ===
+  Construyendo variables derivadas...
+  Verificando escalas de componentes ICI [0-100]...
+    D1_legal             rango [7.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D2_ratification      rango [45.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D3_fctc              rango [20.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D4_wha               rango [0.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D5_norm_change       rango [55.0, 100.0] | NA: 0 | fuera [0-100]: 0
+  Verificando ICI:
+    Diferencia media |ICI - ICI_recalc|: 0.0000
+    ICI verificado correctamente.
+  ICI descriptivas: n=286 | mean_ICI=67.67 | sd_ICI=11.25 | min_ICI=39.32 | max_ICI=88.29 | n_alta=176 
+
+✓ Panel de modelado guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/01_data/intermediate/panel_model_R.csv 
+  Dimensiones: 286 x 77 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 03. VERIFICACIÓN DE CONSTRUCCIÓN DEL ICI ===
+  [CHECK] Escala de D3_fctc (MPOWER):
+    Rango observado: [20.00, 100.00]
+    ✓ D3_fctc ya está en escala 0-100.
+
+  [CHECK] D5_norm_change — construcción:
+    Rango: [55.00, 100.00] | NA: 0
+    ✓ D5 no está altamente correlacionado con governance variables.
+    D5 vs. (1-pandem/10)*100 para 2020+: diferencia media = 0.00
+
+  [CHECK] Fórmula ICI:
+    MAE |ICI_stored - ICI_recalc|: 0.0000
+    Max |ICI_stored - ICI_recalc|: 0.0000
+    ✓ ICI verificado: fórmula consistente con Blueprint.
+
+  ICI descriptivas por año:
+# A tibble: 13 × 7
+    year     n  mean    sd   min   max n_alta
+   <dbl> <int> <dbl> <dbl> <dbl> <dbl>  <int>
+ 1  2011    22  67.4 13.5   41.0  87.3     14
+ 2  2012    22  65.7 12.5   43.1  87.0     11
+ 3  2013    22  69.9 11.3   40.8  87.3     16
+ 4  2014    22  68.6 11.0   42.8  87.0     15
+ 5  2015    22  71.6 11.8   45.6  87.3     17
+ 6  2016    22  70.3 12.0   48.0  87.5     15
+ 7  2017    22  69.9 11.1   43.2  83.3     14
+ 8  2018    22  67.2 11.5   41.4  85.8     12
+ 9  2019    22  67.6 11.0   43.2  85.2     15
+10  2020    22  72.0 10.9   44.6  88.3     17
+11  2021    22  65.2  9.15  48.7  82.6     12
+12  2022    22  63.6  7.51  46.1  76.2     11
+13  2023    22  60.8  8.9   39.3  79.0      7
+
+  ICI 2023 (ranking):
+# A tibble: 22 × 8
+   iso3  pais         ICI D1_legal D2_ratification D3_fctc D4_wha D5_norm_change
+   <chr> <chr>      <dbl>    <dbl>           <dbl>   <dbl>  <dbl>          <dbl>
+ 1 SLV   El Salvad…  79.0       80             100    84.8   62.5             65
+ 2 CHL   Chile       73.5       70             100    85.2   47.5             68
+ 3 URY   Uruguay     68.6       60             100    89.0   37.5             65
+ 4 ECU   Ecuador     67.7       60             100    82.9   37.5             65
+ 5 COL   Colombia    67.6       60             100    85.2   37.5             62
+ 6 CUB   Cuba        66.8      100              50    63.3   37.5             65
+ 7 MEX   México      66.2       60             100    71.4   43.8             58
+ 8 JAM   Jamaica     63.5       80              50    70     50               60
+ 9 CRI   Costa Rica  63.3       20             100    90.5   62.5             75
+10 PAN   Panamá      62.8       40             100    90.5   37.5             65
+11 ARG   Argentina   62.2       70              45    85.7   42.5             72
+12 GTM   Guatemala   61.4       30             100    59.5   68.8             65
+13 TTO   Trinidad …  61.1       70              50    69.0   50               65
+14 BRA   Brasil      59.4       50              65    94.3   37.5             65
+15 HND   Honduras    57.9       30             100    77.6   37.5             65
+16 PRY   Paraguay    56.7       20             100    60.5   59.4             65
+17 VEN   Venezuela   55.9       50             100    74.3    0               65
+18 PER   Perú        54.7       20             100    75.2   45.8             55
+19 NIC   Nicaragua   52.2       40             100    20     37.5             65
+20 BOL   Bolivia     49.8       30             100    73.3    0               65
+21 DOM   República…  47.0       40              50    51.9   37.5             65
+22 HTI   Haití       39.3       20              50    40.5   37.5             65
+
+✓ ICI 2023 guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_ICI_summary_2023_R.csv 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 04. DEFINICIÓN DE ROLES DE VARIABLES ===
+  Columnas candidatas iniciales: 46 
+
+  [SAFETY CHECK] Verificando que no hay variables prohibidas en features_C...
+  ✓ Ninguna variable prohibida en features_C.
+
+  Verificando varianza de features_C...
+
+  RESUMEN DE FEATURES:
+    Modelo A (descomposición interna): 56 variables
+    Modelo B (externos): 48 variables
+    Modelo C (estricto, publicación): 46 variables
+
+  Features del Modelo C (estricto):
+    cc_est
+    covid_period
+    election_year
+    exec_ideology_num
+    exec_year1
+    exec_years
+    exec_years_sq
+    ge_est
+    gov_honeymoon
+    gov_quality
+    gov_unified
+    gov1_seats_pct
+    health_exp_gdp
+    ihr_age_2005
+    libdem_x_unified
+    log_gdp_pc
+    log_pop
+    lr_score
+    military_exec
+    n_veto_players
+    n_veto_proxy
+    ny_gdp_pcap_pp_kd
+    popul_x_lr
+    populism_score
+    pv_est
+    rl_est
+    rq_est
+    sh_xpd_chex_gd_zs
+    sp_dyn_le00_in
+    sp_pop_totl
+    v2dlcountr
+    v2exl_legitlead
+    v2exrescon
+    v2lgbicam
+    v2lgoppart
+    v2smpolsoc
+    v2x_corr
+    v2x_libdem
+    v2x_libdem_lag1
+    v2x_partip
+    v2x_partipdem
+    v2x_polyarchy
+    v2x_rule
+    v2xcl_rol
+    va_est
+    year_trend 
+
+✓ Tabla de roles guardada: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_variable_roles_used_R.csv 
+✓ features_C definido con 46 variables. Ninguna circular.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+============================================================================== 
+09B_baseline_comparison.R — BASELINE COMPARISON (Phase 2A)
+Date: 2026-05-02 23:39:26 
+============================================================================== 
+
+STEP 1: Load data
+  Panel: 286 obs, 22 countries
+  LOOCV predictions: 286 
+  [CHECK] Model C has 46 variables: PASS
+  [CHECK] No forbidden variables in features_C: PASS
+
+  Analysis panel: 286 obs, 22 countries
+
+STEP 3: Baseline 1 — Global mean (LOOCV)
+  Predictions: 286 
+
+STEP 4: Baseline 2 — Year mean (LOOCV)
+  Predictions: 286 
+
+STEP 5: Baseline 3 — Country historical mean (temporal)
+  Predictions: 286 
+
+STEP 6: Baseline 4 — ICI_lag1 [ORACLE PERSISTENCE BENCHMARK
+         uses test-country historical ICI, not deployable from training set alone]
+  Predictions: 286 
+
+STEP 7: Baseline 5 — Linear OLS (country-held-out folds, in-fold imputation)
+  Linear features used: 10 — rq_est, v2exl_legitlead, sh_xpd_chex_gd_zs, log_gdp_pc, v2xcl_rol, gov_unified, election_year, year_trend, covid_period, ihr_age_2005 
+  Predictions: 286 
+
+STEP 8: Compile all predictions
+  ✓ baseline_comparison_predictions_R.csv written: 1716 rows
+
+STEP 9: Compute overall metrics
+  ✓ baseline_comparison_metrics_R.csv written
+# A tibble: 6 × 6
+  model                                 n  RMSE   MAE      R2 note              
+  <chr>                             <int> <dbl> <dbl>   <dbl> <chr>             
+1 rf_model_c                          286 10.8   8.94  0.0717 ""                
+2 global_mean                         286 11.6   9.57 -0.0640 ""                
+3 year_mean                           286 11.3   9.25 -0.0127 ""                
+4 country_hist_mean                   286  8.20  6.10  0.467  ""                
+5 lag1_persistence [benchmark only]   286  7.84  5.54  0.512  "BENCHMARK ONLY —…
+6 linear_ols                          286 12.0   9.76 -0.140  ""                
+
+STEP 10: Generate fig07_baseline_comparison_R
+`height` was translated to `width`.
+`height` was translated to `width`.
+`height` was translated to `width`.
+`height` was translated to `width`.
+  ✓ fig07_baseline_comparison_R.pdf/png written
+
+STEP 11: Classify Model C relative to baselines
+
+  RF RMSE:             10.8205
+  Global mean RMSE:    11.5848  — RF beats: YES
+  Year mean RMSE:      11.3022  — RF beats: YES
+  ICI lag-1 RMSE:      7.8432  — RF beats: NO
+  Linear OLS RMSE:     11.9900  — RF beats: YES
+
+  CLASSIFICATION: BEATS_SOME_BASELINES
+
+  ⚠ PATH DEPENDENCE FLAG:
+    RF Model C does not outperform the ICI lag-1 persistence benchmark.
+    The evidence supports path dependence (autocorrelation of ICI over time)
+    rather than strong out-of-sample cross-country structural prediction.
+    Model C is best interpreted as a configurational/diagnostic tool.
+
+STEP 12: Write interpretation document
+  ✓ baseline_comparison_interpretation.md written
+
+============================================================================== 
+PASS/FAIL CHECKS
+============================================================================== 
+  [PASS] No forbidden vars in features_C
+  [PASS] Baseline predictions N = 286 for RF
+  [PASS] baseline_comparison_metrics_R.csv written
+  [PASS] baseline_comparison_predictions_R.csv written
+  [PASS] fig07_baseline_comparison_R.pdf written
+  [PASS] fig07_baseline_comparison_R.png written
+  [PASS] baseline_comparison_interpretation.md written
+  [PASS] All 5 baselines computed
+  [PASS] Classification assigned
+
+=== 09B BASELINE COMPARISON: ALL CHECKS PASSED ===
+
+  Model C classification: BEATS_SOME_BASELINES
+  RF RMSE: 10.8205  |  R²: 0.0717
+  Lag-1 RMSE: 7.8432
+  Bootstrap RMSE 95% CI: [9.119, 12.521]
+  Bootstrap R² 95% CI:   [-0.177, 0.206]
+
+Aviso:
+`geom_errorbarh()` was deprecated in ggplot2 4.0.0.
+ℹ Please use the `orientation` argument of `geom_errorbar()` instead. 
+
+  ✓ 09B — Baseline comparison [Phase 2A] — OK
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Running: 10B — Temporal validation [Phase 2B]
+ 23:39:32
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 01. CARGA DE FUENTES ===
+  Panel cargado: 286 filas x 72 cols
+  Roles cargados: 56 variables documentadas
+
+  [CHECK] Estructura del panel:
+    Países: 22 (esperado: 22 )
+    Años: 2011 - 2023 (esperado: 2011 - 2023 )
+    Observaciones: 286 (esperado: 286 )
+    ICI rango: 39.32 - 88.29 | NA: 0 
+    Sin duplicados país-año.
+    Identificadores completos (iso3, year).
+
+  Países: ARG, BOL, BRA, CHL, COL, CRI, CUB, DOM, ECU, GTM, HND, HTI, JAM, MEX, NIC, PAN, PER, PRY, SLV, TTO, URY, VEN 
+  Años:    2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 
+
+✓ Fuentes cargadas y verificadas.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 02. CONSTRUCCIÓN DEL PANEL DE MODELADO ===
+  Construyendo variables derivadas...
+  Verificando escalas de componentes ICI [0-100]...
+    D1_legal             rango [7.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D2_ratification      rango [45.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D3_fctc              rango [20.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D4_wha               rango [0.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D5_norm_change       rango [55.0, 100.0] | NA: 0 | fuera [0-100]: 0
+  Verificando ICI:
+    Diferencia media |ICI - ICI_recalc|: 0.0000
+    ICI verificado correctamente.
+  ICI descriptivas: n=286 | mean_ICI=67.67 | sd_ICI=11.25 | min_ICI=39.32 | max_ICI=88.29 | n_alta=176 
+
+✓ Panel de modelado guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/01_data/intermediate/panel_model_R.csv 
+  Dimensiones: 286 x 77 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 03. VERIFICACIÓN DE CONSTRUCCIÓN DEL ICI ===
+  [CHECK] Escala de D3_fctc (MPOWER):
+    Rango observado: [20.00, 100.00]
+    ✓ D3_fctc ya está en escala 0-100.
+
+  [CHECK] D5_norm_change — construcción:
+    Rango: [55.00, 100.00] | NA: 0
+    ✓ D5 no está altamente correlacionado con governance variables.
+    D5 vs. (1-pandem/10)*100 para 2020+: diferencia media = 0.00
+
+  [CHECK] Fórmula ICI:
+    MAE |ICI_stored - ICI_recalc|: 0.0000
+    Max |ICI_stored - ICI_recalc|: 0.0000
+    ✓ ICI verificado: fórmula consistente con Blueprint.
+
+  ICI descriptivas por año:
+# A tibble: 13 × 7
+    year     n  mean    sd   min   max n_alta
+   <dbl> <int> <dbl> <dbl> <dbl> <dbl>  <int>
+ 1  2011    22  67.4 13.5   41.0  87.3     14
+ 2  2012    22  65.7 12.5   43.1  87.0     11
+ 3  2013    22  69.9 11.3   40.8  87.3     16
+ 4  2014    22  68.6 11.0   42.8  87.0     15
+ 5  2015    22  71.6 11.8   45.6  87.3     17
+ 6  2016    22  70.3 12.0   48.0  87.5     15
+ 7  2017    22  69.9 11.1   43.2  83.3     14
+ 8  2018    22  67.2 11.5   41.4  85.8     12
+ 9  2019    22  67.6 11.0   43.2  85.2     15
+10  2020    22  72.0 10.9   44.6  88.3     17
+11  2021    22  65.2  9.15  48.7  82.6     12
+12  2022    22  63.6  7.51  46.1  76.2     11
+13  2023    22  60.8  8.9   39.3  79.0      7
+
+  ICI 2023 (ranking):
+# A tibble: 22 × 8
+   iso3  pais         ICI D1_legal D2_ratification D3_fctc D4_wha D5_norm_change
+   <chr> <chr>      <dbl>    <dbl>           <dbl>   <dbl>  <dbl>          <dbl>
+ 1 SLV   El Salvad…  79.0       80             100    84.8   62.5             65
+ 2 CHL   Chile       73.5       70             100    85.2   47.5             68
+ 3 URY   Uruguay     68.6       60             100    89.0   37.5             65
+ 4 ECU   Ecuador     67.7       60             100    82.9   37.5             65
+ 5 COL   Colombia    67.6       60             100    85.2   37.5             62
+ 6 CUB   Cuba        66.8      100              50    63.3   37.5             65
+ 7 MEX   México      66.2       60             100    71.4   43.8             58
+ 8 JAM   Jamaica     63.5       80              50    70     50               60
+ 9 CRI   Costa Rica  63.3       20             100    90.5   62.5             75
+10 PAN   Panamá      62.8       40             100    90.5   37.5             65
+11 ARG   Argentina   62.2       70              45    85.7   42.5             72
+12 GTM   Guatemala   61.4       30             100    59.5   68.8             65
+13 TTO   Trinidad …  61.1       70              50    69.0   50               65
+14 BRA   Brasil      59.4       50              65    94.3   37.5             65
+15 HND   Honduras    57.9       30             100    77.6   37.5             65
+16 PRY   Paraguay    56.7       20             100    60.5   59.4             65
+17 VEN   Venezuela   55.9       50             100    74.3    0               65
+18 PER   Perú        54.7       20             100    75.2   45.8             55
+19 NIC   Nicaragua   52.2       40             100    20     37.5             65
+20 BOL   Bolivia     49.8       30             100    73.3    0               65
+21 DOM   República…  47.0       40              50    51.9   37.5             65
+22 HTI   Haití       39.3       20              50    40.5   37.5             65
+
+✓ ICI 2023 guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_ICI_summary_2023_R.csv 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 04. DEFINICIÓN DE ROLES DE VARIABLES ===
+  Columnas candidatas iniciales: 46 
+
+  [SAFETY CHECK] Verificando que no hay variables prohibidas en features_C...
+  ✓ Ninguna variable prohibida en features_C.
+
+  Verificando varianza de features_C...
+
+  RESUMEN DE FEATURES:
+    Modelo A (descomposición interna): 56 variables
+    Modelo B (externos): 48 variables
+    Modelo C (estricto, publicación): 46 variables
+
+  Features del Modelo C (estricto):
+    cc_est
+    covid_period
+    election_year
+    exec_ideology_num
+    exec_year1
+    exec_years
+    exec_years_sq
+    ge_est
+    gov_honeymoon
+    gov_quality
+    gov_unified
+    gov1_seats_pct
+    health_exp_gdp
+    ihr_age_2005
+    libdem_x_unified
+    log_gdp_pc
+    log_pop
+    lr_score
+    military_exec
+    n_veto_players
+    n_veto_proxy
+    ny_gdp_pcap_pp_kd
+    popul_x_lr
+    populism_score
+    pv_est
+    rl_est
+    rq_est
+    sh_xpd_chex_gd_zs
+    sp_dyn_le00_in
+    sp_pop_totl
+    v2dlcountr
+    v2exl_legitlead
+    v2exrescon
+    v2lgbicam
+    v2lgoppart
+    v2smpolsoc
+    v2x_corr
+    v2x_libdem
+    v2x_libdem_lag1
+    v2x_partip
+    v2x_partipdem
+    v2x_polyarchy
+    v2x_rule
+    v2xcl_rol
+    va_est
+    year_trend 
+
+✓ Tabla de roles guardada: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_variable_roles_used_R.csv 
+✓ features_C definido con 46 variables. Ninguna circular.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+============================================================================== 
+10B_temporal_validation.R — TEMPORAL VALIDATION (Phase 2B)
+Date: 2026-05-02 23:39:38 
+============================================================================== 
+
+STEP 0: PALETTE check
+  Required elements: accent, neutral, secondary 
+  Status: OK 
+
+STEP 1: Load data and verify variable governance
+  features_C loaded from table_variable_roles_used_R.csv: 46 vars
+  RF model loaded: 46 independent variables
+  [CHECK] Model C variable count = 46: PASS
+  [CHECK] No HIGH-risk variables in features_C: PASS
+  Panel: 286 obs | 22 countries | 2011–2023
+  Features (Model C): 46
+
+STEP 2: Define temporal splits
+
+  Train 2011-2018 → Test 2019-2023: n_train=176, n_test=110
+  Train 2011-2019 → Test 2020-2023: n_train=198, n_test=88
+  Train 2011-2020 → Test 2021-2023: n_train=220, n_test=66
+  Train 2011-2021 → Test 2022-2023: n_train=242, n_test=44
+  Train 2011-2022 → Test 2023: n_train=264, n_test=22
+
+STEP 4: Fit RF and benchmarks per temporal split
+
+  Split1 [Train 2011-2018 → Test 2019-2023]
+    RF:           RMSE=8.583, MAE=6.773, R²=0.278
+    GlobalMean:   RMSE=10.538  YearTrend: RMSE=11.309
+    LastTrainVal: RMSE=8.077  Lag1Oracle(retro): RMSE=7.333
+
+  Split2 [Train 2011-2019 → Test 2020-2023]
+    RF:           RMSE=8.981, MAE=7.215, R²=0.175
+    GlobalMean:   RMSE=10.428  YearTrend: RMSE=10.725
+    LastTrainVal: RMSE=8.677  Lag1Oracle(retro): RMSE=7.698
+
+  Split3 [Train 2011-2020 → Test 2021-2023]
+    RF:           RMSE=9.822, MAE=7.964, R²=-0.318
+    GlobalMean:   RMSE=10.363  YearTrend: RMSE=11.446
+    LastTrainVal: RMSE=11.949  Lag1Oracle(retro): RMSE=8.170
+
+  Split4 [Train 2011-2021 → Test 2022-2023]
+    RF:           RMSE=8.487, MAE=6.951, R²=-0.079
+    GlobalMean:   RMSE=10.444  YearTrend: RMSE=10.534
+    LastTrainVal: RMSE=8.324  Lag1Oracle(retro): RMSE=6.848
+
+  Split5 [Train 2011-2022 → Test 2023]
+    RF:           RMSE=7.222, MAE=5.977, R²=0.310
+    GlobalMean:   RMSE=11.482  YearTrend: RMSE=10.760
+    LastTrainVal: RMSE=5.656  Lag1Oracle(retro): RMSE=5.656
+
+STEP 5: Compile results and export
+  ✓ temporal_validation_metrics_R.csv written
+  ✓ temporal_validation_predictions_R.csv written
+  ✓ temporal_validation_country_errors_R.csv written
+
+STEP 6: Three-tier temporal strength assessment
+
+  No HIGH-risk vars in features_C:                    TRUE
+  All 5 splits ran:                                   TRUE (5/5)
+  RF beats global mean in majority of splits:         TRUE
+  RF beats year trend in majority of splits:          TRUE
+  RF beats/approaches last_train_value (deployable):  TRUE
+  RMSE ratio max/min across splits: 1.36 (stable if < 2.0: TRUE)
+
+  ═══ TEMPORAL VALIDATION STRENGTH: STRONG ═══
+
+  ✓ STRONG: RF beats or approaches the deployable baseline.
+    2026 projections may be produced as model-based scenarios.
+    Label: 'Model-based scenario — not a causal forecast.'
+
+------------------------------------------------------------------------------ 
+BENCHMARK CLASSIFICATION
+------------------------------------------------------------------------------ 
+  Benchmark                                         Role                          Authorises 2026?
+  ------------------------------------------------------------------------------------------
+  RF_model_c                                        Evaluated model               N/A (subject of evaluation)
+  global_train_mean                                 Deployable baseline           Yes — used in PASS/STRONG criteria
+  year_trend_baseline                               Deployable baseline           Yes — used in PASS/STRONG criteria
+  last_train_value [deployable]                     Deployable persistence baseline  Yes — used in STRONG criterion
+  lag1_oracle [retrospective, not deployable]       Retrospective oracle benchmark  NO — excluded from all classification
+------------------------------------------------------------------------------ 
+  NOTE: lag1_oracle uses ICI(t-1) from the FULL panel, including test-period
+  observations. It cannot be computed at deployment time and must never be
+  cited to support claims about future or 2026 predictive capacity.
+------------------------------------------------------------------------------ 
+
+STEP 7: Final comparison table
+
+  Split    Label                              N    RMSE     MAE     R² | GM<    YT<    LTV<   | Note
+   -------------------------------------------------------------------------------------------------------------- 
+  Split1   Train 2011-2018 → Test 2019-20   110   8.583   6.773   0.278 | YES    YES    no     | RF beats mean, not deployable baseline
+  Split2   Train 2011-2019 → Test 2020-20    88   8.981   7.215   0.175 | YES    YES    no     | RF beats mean, not deployable baseline
+  Split3   Train 2011-2020 → Test 2021-20    66   9.822   7.964  -0.318 | YES    YES    YES    | RF beats deployable baseline
+  Split4   Train 2011-2021 → Test 2022-20    44   8.487   6.951  -0.079 | YES    YES    no     | RF beats mean, not deployable baseline
+  Split5   Train 2011-2022 → Test 2023     22   7.222   5.977   0.310 | YES    YES    no     | RF beats mean, not deployable baseline
+
+  Lag-1 oracle RMSE (retrospective, not deployable): for reference only.
+
+STEP 8: Generate fig08_temporal_validation_R
+  ✓ fig08_temporal_validation_R.pdf/png written
+
+STEP 9: Write interpretation document
+  ✓ temporal_validation_interpretation.md written
+
+============================================================================== 
+PASS / FAIL CHECKS
+============================================================================== 
+  [PASS] No HIGH-risk variables in features_C
+  [PASS] All 5 splits produced predictions (5/5)
+  [PASS] temporal_validation_metrics_R.csv written
+  [PASS] temporal_validation_predictions_R.csv written
+  [PASS] temporal_validation_country_errors_R.csv written
+  [PASS] fig08_temporal_validation_R.pdf written
+  [PASS] fig08_temporal_validation_R.png written
+  [PASS] temporal_validation_interpretation.md written
+  [PASS] RF beats global mean in majority of splits [PASS criterion]
+  [PASS] RF beats year trend in majority of splits [PASS criterion]
+  [PASS] RF beats/approaches last_train_value baseline [STRONG criterion]
+  [PASS] lag1_oracle NOT used as predictor variable [ORACLE guard]
+
+  ═══ 10B TEMPORAL VALIDATION STRENGTH: STRONG ═══
+  ═══ CHECKS: ALL PASSED ═══
+
+Done. Script 10B_temporal_validation.R completed.
+
+------------------------------------------------------------------------------ 
+SCOPE REMINDER:
+  Temporal validation assesses future-year generalisation within the observed
+  panel; it does not validate country-level extrapolation or causal claims.
+------------------------------------------------------------------------------ 
+
+Hubo 37 avisos (use warnings() para verlos)
+
+  ✓ 10B — Temporal validation [Phase 2B] — OK
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Running: 11  — Parsimonious model [Phase 2C]
+ 23:39:43
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 01. CARGA DE FUENTES ===
+  Panel cargado: 286 filas x 72 cols
+  Roles cargados: 56 variables documentadas
+
+  [CHECK] Estructura del panel:
+    Países: 22 (esperado: 22 )
+    Años: 2011 - 2023 (esperado: 2011 - 2023 )
+    Observaciones: 286 (esperado: 286 )
+    ICI rango: 39.32 - 88.29 | NA: 0 
+    Sin duplicados país-año.
+    Identificadores completos (iso3, year).
+
+  Países: ARG, BOL, BRA, CHL, COL, CRI, CUB, DOM, ECU, GTM, HND, HTI, JAM, MEX, NIC, PAN, PER, PRY, SLV, TTO, URY, VEN 
+  Años:    2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 
+
+✓ Fuentes cargadas y verificadas.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 02. CONSTRUCCIÓN DEL PANEL DE MODELADO ===
+  Construyendo variables derivadas...
+  Verificando escalas de componentes ICI [0-100]...
+    D1_legal             rango [7.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D2_ratification      rango [45.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D3_fctc              rango [20.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D4_wha               rango [0.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D5_norm_change       rango [55.0, 100.0] | NA: 0 | fuera [0-100]: 0
+  Verificando ICI:
+    Diferencia media |ICI - ICI_recalc|: 0.0000
+    ICI verificado correctamente.
+  ICI descriptivas: n=286 | mean_ICI=67.67 | sd_ICI=11.25 | min_ICI=39.32 | max_ICI=88.29 | n_alta=176 
+
+✓ Panel de modelado guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/01_data/intermediate/panel_model_R.csv 
+  Dimensiones: 286 x 77 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 03. VERIFICACIÓN DE CONSTRUCCIÓN DEL ICI ===
+  [CHECK] Escala de D3_fctc (MPOWER):
+    Rango observado: [20.00, 100.00]
+    ✓ D3_fctc ya está en escala 0-100.
+
+  [CHECK] D5_norm_change — construcción:
+    Rango: [55.00, 100.00] | NA: 0
+    ✓ D5 no está altamente correlacionado con governance variables.
+    D5 vs. (1-pandem/10)*100 para 2020+: diferencia media = 0.00
+
+  [CHECK] Fórmula ICI:
+    MAE |ICI_stored - ICI_recalc|: 0.0000
+    Max |ICI_stored - ICI_recalc|: 0.0000
+    ✓ ICI verificado: fórmula consistente con Blueprint.
+
+  ICI descriptivas por año:
+# A tibble: 13 × 7
+    year     n  mean    sd   min   max n_alta
+   <dbl> <int> <dbl> <dbl> <dbl> <dbl>  <int>
+ 1  2011    22  67.4 13.5   41.0  87.3     14
+ 2  2012    22  65.7 12.5   43.1  87.0     11
+ 3  2013    22  69.9 11.3   40.8  87.3     16
+ 4  2014    22  68.6 11.0   42.8  87.0     15
+ 5  2015    22  71.6 11.8   45.6  87.3     17
+ 6  2016    22  70.3 12.0   48.0  87.5     15
+ 7  2017    22  69.9 11.1   43.2  83.3     14
+ 8  2018    22  67.2 11.5   41.4  85.8     12
+ 9  2019    22  67.6 11.0   43.2  85.2     15
+10  2020    22  72.0 10.9   44.6  88.3     17
+11  2021    22  65.2  9.15  48.7  82.6     12
+12  2022    22  63.6  7.51  46.1  76.2     11
+13  2023    22  60.8  8.9   39.3  79.0      7
+
+  ICI 2023 (ranking):
+# A tibble: 22 × 8
+   iso3  pais         ICI D1_legal D2_ratification D3_fctc D4_wha D5_norm_change
+   <chr> <chr>      <dbl>    <dbl>           <dbl>   <dbl>  <dbl>          <dbl>
+ 1 SLV   El Salvad…  79.0       80             100    84.8   62.5             65
+ 2 CHL   Chile       73.5       70             100    85.2   47.5             68
+ 3 URY   Uruguay     68.6       60             100    89.0   37.5             65
+ 4 ECU   Ecuador     67.7       60             100    82.9   37.5             65
+ 5 COL   Colombia    67.6       60             100    85.2   37.5             62
+ 6 CUB   Cuba        66.8      100              50    63.3   37.5             65
+ 7 MEX   México      66.2       60             100    71.4   43.8             58
+ 8 JAM   Jamaica     63.5       80              50    70     50               60
+ 9 CRI   Costa Rica  63.3       20             100    90.5   62.5             75
+10 PAN   Panamá      62.8       40             100    90.5   37.5             65
+11 ARG   Argentina   62.2       70              45    85.7   42.5             72
+12 GTM   Guatemala   61.4       30             100    59.5   68.8             65
+13 TTO   Trinidad …  61.1       70              50    69.0   50               65
+14 BRA   Brasil      59.4       50              65    94.3   37.5             65
+15 HND   Honduras    57.9       30             100    77.6   37.5             65
+16 PRY   Paraguay    56.7       20             100    60.5   59.4             65
+17 VEN   Venezuela   55.9       50             100    74.3    0               65
+18 PER   Perú        54.7       20             100    75.2   45.8             55
+19 NIC   Nicaragua   52.2       40             100    20     37.5             65
+20 BOL   Bolivia     49.8       30             100    73.3    0               65
+21 DOM   República…  47.0       40              50    51.9   37.5             65
+22 HTI   Haití       39.3       20              50    40.5   37.5             65
+
+✓ ICI 2023 guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_ICI_summary_2023_R.csv 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 04. DEFINICIÓN DE ROLES DE VARIABLES ===
+  Columnas candidatas iniciales: 46 
+
+  [SAFETY CHECK] Verificando que no hay variables prohibidas en features_C...
+  ✓ Ninguna variable prohibida en features_C.
+
+  Verificando varianza de features_C...
+
+  RESUMEN DE FEATURES:
+    Modelo A (descomposición interna): 56 variables
+    Modelo B (externos): 48 variables
+    Modelo C (estricto, publicación): 46 variables
+
+  Features del Modelo C (estricto):
+    cc_est
+    covid_period
+    election_year
+    exec_ideology_num
+    exec_year1
+    exec_years
+    exec_years_sq
+    ge_est
+    gov_honeymoon
+    gov_quality
+    gov_unified
+    gov1_seats_pct
+    health_exp_gdp
+    ihr_age_2005
+    libdem_x_unified
+    log_gdp_pc
+    log_pop
+    lr_score
+    military_exec
+    n_veto_players
+    n_veto_proxy
+    ny_gdp_pcap_pp_kd
+    popul_x_lr
+    populism_score
+    pv_est
+    rl_est
+    rq_est
+    sh_xpd_chex_gd_zs
+    sp_dyn_le00_in
+    sp_pop_totl
+    v2dlcountr
+    v2exl_legitlead
+    v2exrescon
+    v2lgbicam
+    v2lgoppart
+    v2smpolsoc
+    v2x_corr
+    v2x_libdem
+    v2x_libdem_lag1
+    v2x_partip
+    v2x_partipdem
+    v2x_polyarchy
+    v2x_rule
+    v2xcl_rol
+    va_est
+    year_trend 
+
+✓ Tabla de roles guardada: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_variable_roles_used_R.csv 
+✓ features_C definido con 46 variables. Ninguna circular.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+==============================================================================
+11_model_parsimonious_strict.R — PARSIMONIOUS STRICT MODEL (Phase 2C)
+Date: 2026-05-02 23:39:48 
+==============================================================================
+
+STEP 1: Load data
+  [CHECK] Model C has 46 variables: PASS
+
+STEP 2: Define parsimonious feature set
+
+  NOTE: Variables not in approved_vars (checking against panel): gov_honeymoon, ihr_age_2005 
+  Parsimonious set: 15 variables
+     1. rq_est
+     2. v2xcl_rol
+     3. v2exl_legitlead
+     4. sh_xpd_chex_gd_zs
+     5. log_gdp_pc
+     6. log_pop
+     7. exec_year1
+     8. gov_honeymoon
+     9. populism_score
+    10. v2lgoppart
+    11. ihr_age_2005
+    12. election_year
+    13. year_trend
+    14. covid_period
+    15. v2exrescon
+  => parsimonious_feature_set_R.csv written
+
+STEP 3: Panel: 286 obs | 22 countries | mtry: 3 
+
+STEP 4: LOOCV country-held-out
+  Fold  1/22: ARG — RMSE=12.844
+  Fold  2/22: BOL — RMSE=8.868
+  Fold  3/22: BRA — RMSE=5.393
+  Fold  4/22: CHL — RMSE=6.445
+  Fold  5/22: COL — RMSE=5.431
+  Fold  6/22: CRI — RMSE=9.961
+  Fold  7/22: CUB — RMSE=6.371
+  Fold  8/22: DOM — RMSE=12.952
+  Fold  9/22: ECU — RMSE=12.453
+  Fold 10/22: GTM — RMSE=5.297
+  Fold 11/22: HND — RMSE=9.304
+  Fold 12/22: HTI — RMSE=19.470
+  Fold 13/22: JAM — RMSE=12.378
+  Fold 14/22: MEX — RMSE=11.008
+  Fold 15/22: NIC — RMSE=10.547
+  Fold 16/22: PAN — RMSE=7.270
+  Fold 17/22: PER — RMSE=9.283
+  Fold 18/22: PRY — RMSE=8.585
+  Fold 19/22: SLV — RMSE=15.407
+  Fold 20/22: TTO — RMSE=12.283
+  Fold 21/22: URY — RMSE=4.080
+  Fold 22/22: VEN — RMSE=8.043
+  => parsimonious_loocv_predictions_R.csv written: 286 rows
+
+STEP 5: Compute metrics
+STEP 5b: Global mean LOOCV baseline (fold-by-fold)
+  Global mean baseline: RMSE=11.5848 | MAE=9.5712 | R2=-0.0640
+
+  Parsimonious: RMSE=10.3747 | MAE=8.5394 | R2=0.1467 | p=15
+  Full Model C: RMSE=10.8205 | MAE=8.9437 | R2=0.0717 | p=46
+  Global mean: RMSE=11.5848 | MAE=9.5712 | R2=-0.0640
+  RMSE delta (pars-full): -0.4458
+
+  => parsimonious_loocv_metrics_R.csv and parsimonious_vs_full_model_R.csv written
+
+# A tibble: 3 × 6
+  model                n_features  RMSE   MAE      R2 note                      
+  <chr>                     <int> <dbl> <dbl>   <dbl> <chr>                     
+1 Parsimonious strict          15  10.4  8.54  0.147  construct-based parsimoni…
+2 Full Model C                 46  10.8  8.94  0.0717 full 46-variable model    
+3 Global mean baseline          0  11.6  9.57 -0.0640 LOOCV fold-by-fold global…
+
+STEP 6: Corrected cluster bootstrap ( 1000 iterations)
+  ... 250 / 1000 
+  ... 500 / 1000 
+  ... 750 / 1000 
+  ... 1000 / 1000 
+  => parsimonious_bootstrap_ci95_R.csv written
+# A tibble: 3 × 6
+  metric   mean    sd ci_lower_2.5 ci_upper_97.5 method                     
+  <chr>   <dbl> <dbl>        <dbl>         <dbl> <chr>                      
+1 RMSE   10.3   0.840        8.78         12.0   corrected_cluster_bootstrap
+2 MAE     8.54  0.808        7.05         10.2   corrected_cluster_bootstrap
+3 R2      0.109 0.105       -0.115         0.286 corrected_cluster_bootstrap
+
+STEP 7: Train final model on full data
+  => rf_parsimonious_strict_R.rds saved | OOB R2: 0.7017 
+
+STEP 8: fig09_parsimonious_vs_full_model_R
+  => fig09 written
+
+STEP 9: Preference decision
+  Prefer: PARSIMONIOUS (RMSE delta = -0.4458)
+
+  => parsimonious_model_interpretation.md written
+
+==============================================================================
+PASS/FAIL CHECKS
+==============================================================================
+  [PASS] No forbidden vars in parsimonious set
+  [PASS] LOOCV produced 286 predictions
+  [PASS] rf_parsimonious_strict_R.rds saved
+  [PASS] parsimonious_feature_set_R.csv written
+  [PASS] parsimonious_loocv_predictions_R.csv written
+  [PASS] parsimonious_loocv_metrics_R.csv written
+  [PASS] parsimonious_vs_full_model_R.csv written
+  [PASS] parsimonious_bootstrap_ci95_R.csv written
+  [PASS] fig09_parsimonious_vs_full_model_R.pdf written
+  [PASS] parsimonious_model_interpretation.md written
+
+=== 11 PARSIMONIOUS MODEL: ALL CHECKS PASSED ===
+
+  Parsimonious: RMSE=10.3747 | R2=0.1467 | p=15
+  Full: RMSE=10.8205 | R2=0.0717 | p=46
+  => Prefer PARSIMONIOUS
+
+Aviso:
+In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Parsimonious vs Full Model C vs Global mean — LOOCV' in 'mbcsToSbcs': - substituted for — (U+2014)
+
+  ✓ 11  — Parsimonious model [Phase 2C] — OK
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Running: 13  — Window model [Phase 2E]
+ 23:40:12
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 01. CARGA DE FUENTES ===
+  Panel cargado: 286 filas x 72 cols
+  Roles cargados: 56 variables documentadas
+
+  [CHECK] Estructura del panel:
+    Países: 22 (esperado: 22 )
+    Años: 2011 - 2023 (esperado: 2011 - 2023 )
+    Observaciones: 286 (esperado: 286 )
+    ICI rango: 39.32 - 88.29 | NA: 0 
+    Sin duplicados país-año.
+    Identificadores completos (iso3, year).
+
+  Países: ARG, BOL, BRA, CHL, COL, CRI, CUB, DOM, ECU, GTM, HND, HTI, JAM, MEX, NIC, PAN, PER, PRY, SLV, TTO, URY, VEN 
+  Años:    2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 
+
+✓ Fuentes cargadas y verificadas.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 02. CONSTRUCCIÓN DEL PANEL DE MODELADO ===
+  Construyendo variables derivadas...
+  Verificando escalas de componentes ICI [0-100]...
+    D1_legal             rango [7.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D2_ratification      rango [45.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D3_fctc              rango [20.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D4_wha               rango [0.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D5_norm_change       rango [55.0, 100.0] | NA: 0 | fuera [0-100]: 0
+  Verificando ICI:
+    Diferencia media |ICI - ICI_recalc|: 0.0000
+    ICI verificado correctamente.
+  ICI descriptivas: n=286 | mean_ICI=67.67 | sd_ICI=11.25 | min_ICI=39.32 | max_ICI=88.29 | n_alta=176 
+
+✓ Panel de modelado guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/01_data/intermediate/panel_model_R.csv 
+  Dimensiones: 286 x 77 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 03. VERIFICACIÓN DE CONSTRUCCIÓN DEL ICI ===
+  [CHECK] Escala de D3_fctc (MPOWER):
+    Rango observado: [20.00, 100.00]
+    ✓ D3_fctc ya está en escala 0-100.
+
+  [CHECK] D5_norm_change — construcción:
+    Rango: [55.00, 100.00] | NA: 0
+    ✓ D5 no está altamente correlacionado con governance variables.
+    D5 vs. (1-pandem/10)*100 para 2020+: diferencia media = 0.00
+
+  [CHECK] Fórmula ICI:
+    MAE |ICI_stored - ICI_recalc|: 0.0000
+    Max |ICI_stored - ICI_recalc|: 0.0000
+    ✓ ICI verificado: fórmula consistente con Blueprint.
+
+  ICI descriptivas por año:
+# A tibble: 13 × 7
+    year     n  mean    sd   min   max n_alta
+   <dbl> <int> <dbl> <dbl> <dbl> <dbl>  <int>
+ 1  2011    22  67.4 13.5   41.0  87.3     14
+ 2  2012    22  65.7 12.5   43.1  87.0     11
+ 3  2013    22  69.9 11.3   40.8  87.3     16
+ 4  2014    22  68.6 11.0   42.8  87.0     15
+ 5  2015    22  71.6 11.8   45.6  87.3     17
+ 6  2016    22  70.3 12.0   48.0  87.5     15
+ 7  2017    22  69.9 11.1   43.2  83.3     14
+ 8  2018    22  67.2 11.5   41.4  85.8     12
+ 9  2019    22  67.6 11.0   43.2  85.2     15
+10  2020    22  72.0 10.9   44.6  88.3     17
+11  2021    22  65.2  9.15  48.7  82.6     12
+12  2022    22  63.6  7.51  46.1  76.2     11
+13  2023    22  60.8  8.9   39.3  79.0      7
+
+  ICI 2023 (ranking):
+# A tibble: 22 × 8
+   iso3  pais         ICI D1_legal D2_ratification D3_fctc D4_wha D5_norm_change
+   <chr> <chr>      <dbl>    <dbl>           <dbl>   <dbl>  <dbl>          <dbl>
+ 1 SLV   El Salvad…  79.0       80             100    84.8   62.5             65
+ 2 CHL   Chile       73.5       70             100    85.2   47.5             68
+ 3 URY   Uruguay     68.6       60             100    89.0   37.5             65
+ 4 ECU   Ecuador     67.7       60             100    82.9   37.5             65
+ 5 COL   Colombia    67.6       60             100    85.2   37.5             62
+ 6 CUB   Cuba        66.8      100              50    63.3   37.5             65
+ 7 MEX   México      66.2       60             100    71.4   43.8             58
+ 8 JAM   Jamaica     63.5       80              50    70     50               60
+ 9 CRI   Costa Rica  63.3       20             100    90.5   62.5             75
+10 PAN   Panamá      62.8       40             100    90.5   37.5             65
+11 ARG   Argentina   62.2       70              45    85.7   42.5             72
+12 GTM   Guatemala   61.4       30             100    59.5   68.8             65
+13 TTO   Trinidad …  61.1       70              50    69.0   50               65
+14 BRA   Brasil      59.4       50              65    94.3   37.5             65
+15 HND   Honduras    57.9       30             100    77.6   37.5             65
+16 PRY   Paraguay    56.7       20             100    60.5   59.4             65
+17 VEN   Venezuela   55.9       50             100    74.3    0               65
+18 PER   Perú        54.7       20             100    75.2   45.8             55
+19 NIC   Nicaragua   52.2       40             100    20     37.5             65
+20 BOL   Bolivia     49.8       30             100    73.3    0               65
+21 DOM   República…  47.0       40              50    51.9   37.5             65
+22 HTI   Haití       39.3       20              50    40.5   37.5             65
+
+✓ ICI 2023 guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_ICI_summary_2023_R.csv 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 04. DEFINICIÓN DE ROLES DE VARIABLES ===
+  Columnas candidatas iniciales: 46 
+
+  [SAFETY CHECK] Verificando que no hay variables prohibidas en features_C...
+  ✓ Ninguna variable prohibida en features_C.
+
+  Verificando varianza de features_C...
+
+  RESUMEN DE FEATURES:
+    Modelo A (descomposición interna): 56 variables
+    Modelo B (externos): 48 variables
+    Modelo C (estricto, publicación): 46 variables
+
+  Features del Modelo C (estricto):
+    cc_est
+    covid_period
+    election_year
+    exec_ideology_num
+    exec_year1
+    exec_years
+    exec_years_sq
+    ge_est
+    gov_honeymoon
+    gov_quality
+    gov_unified
+    gov1_seats_pct
+    health_exp_gdp
+    ihr_age_2005
+    libdem_x_unified
+    log_gdp_pc
+    log_pop
+    lr_score
+    military_exec
+    n_veto_players
+    n_veto_proxy
+    ny_gdp_pcap_pp_kd
+    popul_x_lr
+    populism_score
+    pv_est
+    rl_est
+    rq_est
+    sh_xpd_chex_gd_zs
+    sp_dyn_le00_in
+    sp_pop_totl
+    v2dlcountr
+    v2exl_legitlead
+    v2exrescon
+    v2lgbicam
+    v2lgoppart
+    v2smpolsoc
+    v2x_corr
+    v2x_libdem
+    v2x_libdem_lag1
+    v2x_partip
+    v2x_partipdem
+    v2x_polyarchy
+    v2x_rule
+    v2xcl_rol
+    va_est
+    year_trend 
+
+✓ Tabla de roles guardada: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_variable_roles_used_R.csv 
+✓ features_C definido con 46 variables. Ninguna circular.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+==============================================================================
+13_window_model.R — WINDOW OF OPPORTUNITY MODEL (Phase 2E)
+Date: 2026-05-02 23:40:14 
+==============================================================================
+
+STEP 1: Load data
+  Panel: 286 obs | 22 countries
+
+STEP 2: Construct window outcomes
+  Window dataset:  264 obs (year 2023 dropped)
+  Countries: 22 
+
+STEP 3: Event distribution
+  => window_outcome_distribution_R.csv written
+# A tibble: 5 × 4
+  outcome           n_total n_events prevalence
+  <chr>               <int>    <int>      <dbl>
+1 delta_ICI             264      264     1     
+2 positive_shift_5      264       46     0.174 
+3 positive_shift_10     264       14     0.0530
+4 legal_shift_5         264       68     0.258 
+5 norm_shift_10         264       23     0.0871
+  => window_country_event_summary_R.csv written
+
+STEP 4: Select window model features
+  Window model features: 46 
+  [CHECK] No forbidden/ICI-component variables in window features: PASS
+
+STEP 5: LOOCV classification (leave-one-country-out)
+
+  Primary outcome: positive_shift_5 | prevalence: 0.174 
+  Sufficient events (prevalence >= 15%). Running LOOCV classification.
+
+  => window_model_metrics_R.csv written
+# A tibble: 2 × 12
+  outcome     n_obs prevalence   AUC accuracy balanced_accuracy precision recall
+  <chr>       <int>      <dbl> <dbl>    <dbl>             <dbl>     <dbl>  <dbl>
+1 positive_s…   264     0.174  0.503    0.784             0.483    0.0769 0.0217
+2 positive_s…   264     0.0530 0.527    0.947             0.5     NA      0     
+# ℹ 4 more variables: F1 <dbl>, brier_score <dbl>, baseline_brier <dbl>,
+#   brier_skill <dbl>
+  => window_model_predictions_R.csv written: 528 rows
+
+STEP 6: fig10_window_frequency_R
+  => fig10 written
+
+STEP 7: fig11_window_model_performance_R
+  => fig11 written
+
+STEP 8: Write interpretation
+  => window_model_interpretation.md written
+
+------------------------------------------------------------------------------ 
+SCOPE: This model identifies historically observed window-like shifts;
+       it does not estimate causal reform effects.
+------------------------------------------------------------------------------ 
+
+==============================================================================
+PASS/FAIL CHECKS
+==============================================================================
+  [PASS] No forbidden vars in window features
+  [PASS] window_outcome_distribution_R.csv written
+  [PASS] window_model_metrics_R.csv written
+  [PASS] window_model_predictions_R.csv written
+  [PASS] window_country_event_summary_R.csv written
+  [PASS] fig10_window_frequency_R.pdf written
+  [PASS] fig11_window_model_performance_R.pdf written
+  [PASS] window_model_interpretation.md written
+
+=== 13 WINDOW MODEL: ALL CHECKS PASSED ===
+
+  Primary outcome prevalence: 0.174
+  Classification run: TRUE
+
+Aviso:
+In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Proportion of years with shift ≥5' in 'mbcsToSbcs': >= substituted for ≥ (U+2265)
+
+  ✓ 13  — Window model [Phase 2E] — OK
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Running: 14  — Strategic configurations [Phase 2F]
+ 23:40:18
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 01. CARGA DE FUENTES ===
+  Panel cargado: 286 filas x 72 cols
+  Roles cargados: 56 variables documentadas
+
+  [CHECK] Estructura del panel:
+    Países: 22 (esperado: 22 )
+    Años: 2011 - 2023 (esperado: 2011 - 2023 )
+    Observaciones: 286 (esperado: 286 )
+    ICI rango: 39.32 - 88.29 | NA: 0 
+    Sin duplicados país-año.
+    Identificadores completos (iso3, year).
+
+  Países: ARG, BOL, BRA, CHL, COL, CRI, CUB, DOM, ECU, GTM, HND, HTI, JAM, MEX, NIC, PAN, PER, PRY, SLV, TTO, URY, VEN 
+  Años:    2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 
+
+✓ Fuentes cargadas y verificadas.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 02. CONSTRUCCIÓN DEL PANEL DE MODELADO ===
+  Construyendo variables derivadas...
+  Verificando escalas de componentes ICI [0-100]...
+    D1_legal             rango [7.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D2_ratification      rango [45.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D3_fctc              rango [20.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D4_wha               rango [0.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D5_norm_change       rango [55.0, 100.0] | NA: 0 | fuera [0-100]: 0
+  Verificando ICI:
+    Diferencia media |ICI - ICI_recalc|: 0.0000
+    ICI verificado correctamente.
+  ICI descriptivas: n=286 | mean_ICI=67.67 | sd_ICI=11.25 | min_ICI=39.32 | max_ICI=88.29 | n_alta=176 
+
+✓ Panel de modelado guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/01_data/intermediate/panel_model_R.csv 
+  Dimensiones: 286 x 77 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 03. VERIFICACIÓN DE CONSTRUCCIÓN DEL ICI ===
+  [CHECK] Escala de D3_fctc (MPOWER):
+    Rango observado: [20.00, 100.00]
+    ✓ D3_fctc ya está en escala 0-100.
+
+  [CHECK] D5_norm_change — construcción:
+    Rango: [55.00, 100.00] | NA: 0
+    ✓ D5 no está altamente correlacionado con governance variables.
+    D5 vs. (1-pandem/10)*100 para 2020+: diferencia media = 0.00
+
+  [CHECK] Fórmula ICI:
+    MAE |ICI_stored - ICI_recalc|: 0.0000
+    Max |ICI_stored - ICI_recalc|: 0.0000
+    ✓ ICI verificado: fórmula consistente con Blueprint.
+
+  ICI descriptivas por año:
+# A tibble: 13 × 7
+    year     n  mean    sd   min   max n_alta
+   <dbl> <int> <dbl> <dbl> <dbl> <dbl>  <int>
+ 1  2011    22  67.4 13.5   41.0  87.3     14
+ 2  2012    22  65.7 12.5   43.1  87.0     11
+ 3  2013    22  69.9 11.3   40.8  87.3     16
+ 4  2014    22  68.6 11.0   42.8  87.0     15
+ 5  2015    22  71.6 11.8   45.6  87.3     17
+ 6  2016    22  70.3 12.0   48.0  87.5     15
+ 7  2017    22  69.9 11.1   43.2  83.3     14
+ 8  2018    22  67.2 11.5   41.4  85.8     12
+ 9  2019    22  67.6 11.0   43.2  85.2     15
+10  2020    22  72.0 10.9   44.6  88.3     17
+11  2021    22  65.2  9.15  48.7  82.6     12
+12  2022    22  63.6  7.51  46.1  76.2     11
+13  2023    22  60.8  8.9   39.3  79.0      7
+
+  ICI 2023 (ranking):
+# A tibble: 22 × 8
+   iso3  pais         ICI D1_legal D2_ratification D3_fctc D4_wha D5_norm_change
+   <chr> <chr>      <dbl>    <dbl>           <dbl>   <dbl>  <dbl>          <dbl>
+ 1 SLV   El Salvad…  79.0       80             100    84.8   62.5             65
+ 2 CHL   Chile       73.5       70             100    85.2   47.5             68
+ 3 URY   Uruguay     68.6       60             100    89.0   37.5             65
+ 4 ECU   Ecuador     67.7       60             100    82.9   37.5             65
+ 5 COL   Colombia    67.6       60             100    85.2   37.5             62
+ 6 CUB   Cuba        66.8      100              50    63.3   37.5             65
+ 7 MEX   México      66.2       60             100    71.4   43.8             58
+ 8 JAM   Jamaica     63.5       80              50    70     50               60
+ 9 CRI   Costa Rica  63.3       20             100    90.5   62.5             75
+10 PAN   Panamá      62.8       40             100    90.5   37.5             65
+11 ARG   Argentina   62.2       70              45    85.7   42.5             72
+12 GTM   Guatemala   61.4       30             100    59.5   68.8             65
+13 TTO   Trinidad …  61.1       70              50    69.0   50               65
+14 BRA   Brasil      59.4       50              65    94.3   37.5             65
+15 HND   Honduras    57.9       30             100    77.6   37.5             65
+16 PRY   Paraguay    56.7       20             100    60.5   59.4             65
+17 VEN   Venezuela   55.9       50             100    74.3    0               65
+18 PER   Perú        54.7       20             100    75.2   45.8             55
+19 NIC   Nicaragua   52.2       40             100    20     37.5             65
+20 BOL   Bolivia     49.8       30             100    73.3    0               65
+21 DOM   República…  47.0       40              50    51.9   37.5             65
+22 HTI   Haití       39.3       20              50    40.5   37.5             65
+
+✓ ICI 2023 guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_ICI_summary_2023_R.csv 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 04. DEFINICIÓN DE ROLES DE VARIABLES ===
+  Columnas candidatas iniciales: 46 
+
+  [SAFETY CHECK] Verificando que no hay variables prohibidas en features_C...
+  ✓ Ninguna variable prohibida en features_C.
+
+  Verificando varianza de features_C...
+
+  RESUMEN DE FEATURES:
+    Modelo A (descomposición interna): 56 variables
+    Modelo B (externos): 48 variables
+    Modelo C (estricto, publicación): 46 variables
+
+  Features del Modelo C (estricto):
+    cc_est
+    covid_period
+    election_year
+    exec_ideology_num
+    exec_year1
+    exec_years
+    exec_years_sq
+    ge_est
+    gov_honeymoon
+    gov_quality
+    gov_unified
+    gov1_seats_pct
+    health_exp_gdp
+    ihr_age_2005
+    libdem_x_unified
+    log_gdp_pc
+    log_pop
+    lr_score
+    military_exec
+    n_veto_players
+    n_veto_proxy
+    ny_gdp_pcap_pp_kd
+    popul_x_lr
+    populism_score
+    pv_est
+    rl_est
+    rq_est
+    sh_xpd_chex_gd_zs
+    sp_dyn_le00_in
+    sp_pop_totl
+    v2dlcountr
+    v2exl_legitlead
+    v2exrescon
+    v2lgbicam
+    v2lgoppart
+    v2smpolsoc
+    v2x_corr
+    v2x_libdem
+    v2x_libdem_lag1
+    v2x_partip
+    v2x_partipdem
+    v2x_polyarchy
+    v2x_rule
+    v2xcl_rol
+    va_est
+    year_trend 
+
+✓ Tabla de roles guardada: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_variable_roles_used_R.csv 
+✓ features_C definido con 46 variables. Ninguna circular.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+==============================================================================
+14_strategic_configurations.R — STRATEGIC CONFIGURATIONS (Phase 2F)
+Date: 2026-05-02 23:40:19 
+==============================================================================
+
+STEP 1: Load data
+  Panel: 286 obs | 22 countries
+  LOOCV predictions: 286 
+
+STEP 2: Select clustering variables (safe external predictors only)
+  Clustering variables: 16 
+  [CHECK] No forbidden vars in cluster set: PASS
+
+  Collinearity check (r > 0.85) — documented, not auto-removed:
+    v2xcl_rol — v2x_libdem: r = 0.869 [documented; removal requires theoretical justification]
+    v2x_libdem — v2exrescon: r = 0.876 [documented; removal requires theoretical justification]
+    gov_unified — n_veto_players: r = -0.993 [documented; removal requires theoretical justification]
+
+STEP 3: Prepare and standardise clustering data
+  Full data: 286 country-years
+  Data standardised
+
+STEP 4: Hierarchical clustering (Ward) and k-medoids
+  k=3: silhouette=0.2057
+  k=4: silhouette=0.1847
+  k=5: silhouette=0.1919
+
+  Selected k=3 (highest silhouette=0.2057)
+
+  => strategic_configuration_cluster_validation_R.csv written
+
+STEP 5: Characterise clusters by ICI, LOOCV error, and SHAP
+  => strategic_configuration_summary_R.csv written
+  => strategic_configuration_profiles_R.csv written (spec-required alias)
+# A tibble: 3 × 7
+  cluster cluster_label                n_obs mean_ICI mean_delta_ICI entry_point
+    <int> <chr>                        <int>    <dbl>          <dbl> <chr>      
+1       1 Moderate-capacity developing    91     71.6        -0.949  plausible …
+2       2 Constrained polarised          119     62.5        -0.0775 plausible …
+3       3 High-capacity structured        76     71.0        -0.831  plausible …
+# ℹ 1 more variable: confidence_level <chr>
+  => strategic_configuration_assignments_R.csv written
+
+STEP 6: fig12_strategic_configurations_pca_R
+  => fig12 written
+
+STEP 7: fig13_configuration_outcomes_R
+  => fig13 written
+
+STEP 8: Write interpretation
+  => strategic_configurations_interpretation.md written
+
+==============================================================================
+PASS/FAIL CHECKS
+==============================================================================
+  [PASS] No forbidden vars in cluster set
+  [PASS] strategic_configuration_assignments_R.csv written
+  [PASS] strategic_configuration_profiles_R.csv written (spec-required name)
+  [PASS] strategic_configuration_summary_R.csv written
+  [PASS] strategic_configuration_cluster_validation_R.csv written
+  [PASS] fig12_strategic_configurations_pca_R.pdf written
+  [PASS] fig13_configuration_outcomes_R.pdf written
+  [PASS] strategic_configurations_interpretation.md written
+
+=== 14 STRATEGIC CONFIGURATIONS: ALL CHECKS PASSED ===
+
+  Selected k=3 | Silhouette=0.2057
+  Configurations: Moderate-capacity developing / Constrained polarised / High-capacity structured
+
+Aviso:
+In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Strategic Configurations — PCA (all country-years)' in 'mbcsToSbcs': - substituted for — (U+2014)
+
+  ✓ 14  — Strategic configurations [Phase 2F] — OK
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Running: 15  — Country profiles [Phase 2G]
+ 23:40:21
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+here() starts at /Users/adelasantos/Documents/pan_governance_ml_clean
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 01. CARGA DE FUENTES ===
+  Panel cargado: 286 filas x 72 cols
+  Roles cargados: 56 variables documentadas
+
+  [CHECK] Estructura del panel:
+    Países: 22 (esperado: 22 )
+    Años: 2011 - 2023 (esperado: 2011 - 2023 )
+    Observaciones: 286 (esperado: 286 )
+    ICI rango: 39.32 - 88.29 | NA: 0 
+    Sin duplicados país-año.
+    Identificadores completos (iso3, year).
+
+  Países: ARG, BOL, BRA, CHL, COL, CRI, CUB, DOM, ECU, GTM, HND, HTI, JAM, MEX, NIC, PAN, PER, PRY, SLV, TTO, URY, VEN 
+  Años:    2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 
+
+✓ Fuentes cargadas y verificadas.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 02. CONSTRUCCIÓN DEL PANEL DE MODELADO ===
+  Construyendo variables derivadas...
+  Verificando escalas de componentes ICI [0-100]...
+    D1_legal             rango [7.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D2_ratification      rango [45.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D3_fctc              rango [20.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D4_wha               rango [0.0, 100.0] | NA: 0 | fuera [0-100]: 0
+    D5_norm_change       rango [55.0, 100.0] | NA: 0 | fuera [0-100]: 0
+  Verificando ICI:
+    Diferencia media |ICI - ICI_recalc|: 0.0000
+    ICI verificado correctamente.
+  ICI descriptivas: n=286 | mean_ICI=67.67 | sd_ICI=11.25 | min_ICI=39.32 | max_ICI=88.29 | n_alta=176 
+
+✓ Panel de modelado guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/01_data/intermediate/panel_model_R.csv 
+  Dimensiones: 286 x 77 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 03. VERIFICACIÓN DE CONSTRUCCIÓN DEL ICI ===
+  [CHECK] Escala de D3_fctc (MPOWER):
+    Rango observado: [20.00, 100.00]
+    ✓ D3_fctc ya está en escala 0-100.
+
+  [CHECK] D5_norm_change — construcción:
+    Rango: [55.00, 100.00] | NA: 0
+    ✓ D5 no está altamente correlacionado con governance variables.
+    D5 vs. (1-pandem/10)*100 para 2020+: diferencia media = 0.00
+
+  [CHECK] Fórmula ICI:
+    MAE |ICI_stored - ICI_recalc|: 0.0000
+    Max |ICI_stored - ICI_recalc|: 0.0000
+    ✓ ICI verificado: fórmula consistente con Blueprint.
+
+  ICI descriptivas por año:
+# A tibble: 13 × 7
+    year     n  mean    sd   min   max n_alta
+   <dbl> <int> <dbl> <dbl> <dbl> <dbl>  <int>
+ 1  2011    22  67.4 13.5   41.0  87.3     14
+ 2  2012    22  65.7 12.5   43.1  87.0     11
+ 3  2013    22  69.9 11.3   40.8  87.3     16
+ 4  2014    22  68.6 11.0   42.8  87.0     15
+ 5  2015    22  71.6 11.8   45.6  87.3     17
+ 6  2016    22  70.3 12.0   48.0  87.5     15
+ 7  2017    22  69.9 11.1   43.2  83.3     14
+ 8  2018    22  67.2 11.5   41.4  85.8     12
+ 9  2019    22  67.6 11.0   43.2  85.2     15
+10  2020    22  72.0 10.9   44.6  88.3     17
+11  2021    22  65.2  9.15  48.7  82.6     12
+12  2022    22  63.6  7.51  46.1  76.2     11
+13  2023    22  60.8  8.9   39.3  79.0      7
+
+  ICI 2023 (ranking):
+# A tibble: 22 × 8
+   iso3  pais         ICI D1_legal D2_ratification D3_fctc D4_wha D5_norm_change
+   <chr> <chr>      <dbl>    <dbl>           <dbl>   <dbl>  <dbl>          <dbl>
+ 1 SLV   El Salvad…  79.0       80             100    84.8   62.5             65
+ 2 CHL   Chile       73.5       70             100    85.2   47.5             68
+ 3 URY   Uruguay     68.6       60             100    89.0   37.5             65
+ 4 ECU   Ecuador     67.7       60             100    82.9   37.5             65
+ 5 COL   Colombia    67.6       60             100    85.2   37.5             62
+ 6 CUB   Cuba        66.8      100              50    63.3   37.5             65
+ 7 MEX   México      66.2       60             100    71.4   43.8             58
+ 8 JAM   Jamaica     63.5       80              50    70     50               60
+ 9 CRI   Costa Rica  63.3       20             100    90.5   62.5             75
+10 PAN   Panamá      62.8       40             100    90.5   37.5             65
+11 ARG   Argentina   62.2       70              45    85.7   42.5             72
+12 GTM   Guatemala   61.4       30             100    59.5   68.8             65
+13 TTO   Trinidad …  61.1       70              50    69.0   50               65
+14 BRA   Brasil      59.4       50              65    94.3   37.5             65
+15 HND   Honduras    57.9       30             100    77.6   37.5             65
+16 PRY   Paraguay    56.7       20             100    60.5   59.4             65
+17 VEN   Venezuela   55.9       50             100    74.3    0               65
+18 PER   Perú        54.7       20             100    75.2   45.8             55
+19 NIC   Nicaragua   52.2       40             100    20     37.5             65
+20 BOL   Bolivia     49.8       30             100    73.3    0               65
+21 DOM   República…  47.0       40              50    51.9   37.5             65
+22 HTI   Haití       39.3       20              50    40.5   37.5             65
+
+✓ ICI 2023 guardado: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_ICI_summary_2023_R.csv 
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+=== 04. DEFINICIÓN DE ROLES DE VARIABLES ===
+  Columnas candidatas iniciales: 46 
+
+  [SAFETY CHECK] Verificando que no hay variables prohibidas en features_C...
+  ✓ Ninguna variable prohibida en features_C.
+
+  Verificando varianza de features_C...
+
+  RESUMEN DE FEATURES:
+    Modelo A (descomposición interna): 56 variables
+    Modelo B (externos): 48 variables
+    Modelo C (estricto, publicación): 46 variables
+
+  Features del Modelo C (estricto):
+    cc_est
+    covid_period
+    election_year
+    exec_ideology_num
+    exec_year1
+    exec_years
+    exec_years_sq
+    ge_est
+    gov_honeymoon
+    gov_quality
+    gov_unified
+    gov1_seats_pct
+    health_exp_gdp
+    ihr_age_2005
+    libdem_x_unified
+    log_gdp_pc
+    log_pop
+    lr_score
+    military_exec
+    n_veto_players
+    n_veto_proxy
+    ny_gdp_pcap_pp_kd
+    popul_x_lr
+    populism_score
+    pv_est
+    rl_est
+    rq_est
+    sh_xpd_chex_gd_zs
+    sp_dyn_le00_in
+    sp_pop_totl
+    v2dlcountr
+    v2exl_legitlead
+    v2exrescon
+    v2lgbicam
+    v2lgoppart
+    v2smpolsoc
+    v2x_corr
+    v2x_libdem
+    v2x_libdem_lag1
+    v2x_partip
+    v2x_partipdem
+    v2x_polyarchy
+    v2x_rule
+    v2xcl_rol
+    va_est
+    year_trend 
+
+✓ Tabla de roles guardada: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/tables/table_variable_roles_used_R.csv 
+✓ features_C definido con 46 variables. Ninguna circular.
+✓ config.R cargado | Root: /Users/adelasantos/Documents/pan_governance_ml_clean 
+
+==============================================================================
+15_country_profiles_shap_strategy.R — COUNTRY PROFILES (Phase 2G)
+Date: 2026-05-02 23:40:22 
+==============================================================================
+
+STEP 1: Load all inputs
+  Panel: 286 obs
+  LOOCV country metrics: 22 countries
+  SHAP importance: 46 
+  Configurations: 22 countries
+
+STEP 2: Extract ICI 2023 summary
+  Countries in 2023: 22 
+
+  Median country RMSE: 10.08 
+
+STEP 3: Extract top SHAP drivers per country
+  SHAP drivers extracted for 22 countries
+
+STEP 4: Extract window probabilities
+  Window probabilities available for 22 countries
+
+STEP 5: Assemble master profile table
+  => country_profiles_shap_strategy_R.csv written: 22 countries
+  => country_profiles_summary_R.csv written
+
+STEP 6: Write per-country markdown profiles
+  => Written 22 country profile files
+
+STEP 6b: Write COUNTRY_PROFILE_INDEX.md
+  => COUNTRY_PROFILE_INDEX.md written
+
+STEP 7: Write country_profiles_overview.md
+  => country_profiles_overview.md written
+
+==============================================================================
+PASS/FAIL CHECKS
+==============================================================================
+  [PASS] country_profiles_shap_strategy_R.csv written
+  [PASS] country_profiles_summary_R.csv written
+  [PASS] country_profiles_overview.md written
+  [PASS] COUNTRY_PROFILE_INDEX.md written (inside country_profiles/)
+  [PASS] Individual country .md files written (expect 22)
+  [PASS] All 22 countries in master table
+  [PASS] Confidence assigned to all countries
+  [PASS] Plausible engagement route assigned to all countries
+
+=== 15 COUNTRY PROFILES: ALL CHECKS PASSED ===
+
+  Country profile files written: 23 
+  Confidence distribution:
+# A tibble: 2 × 2
+  prediction_confidence     n
+  <chr>                 <int>
+1 Low                       3
+2 Medium                   19
+
+
+  ✓ 15  — Country profiles [Phase 2G] — OK
+
+==============================================================
+ PHASE 2 COMPLETE
+ sábado,  2 de mayo de 2026, 23:40:22 CEST
+==============================================================
+
+Key Phase 2 outputs:
+  ✓ 04_outputs/tables/baseline_comparison_metrics_R.csv
+  ✓ 04_outputs/tables/temporal_validation_metrics_R.csv
+  ✓ 04_outputs/tables/parsimonious_vs_full_model_R.csv
+  ✓ 04_outputs/tables/window_model_metrics_R.csv
+  ✓ 04_outputs/tables/strategic_configuration_assignments_R.csv
+  ✓ 04_outputs/tables/country_profiles_shap_strategy_R.csv
+  ✓ 04_outputs/figures/fig07_baseline_comparison_R.pdf
+  ✓ 04_outputs/figures/fig08_temporal_validation_R.pdf
+  ✓ 04_outputs/figures/fig09_parsimonious_vs_full_model_R.pdf
+  ✗ MISSING: 04_outputs/figures/fig10_window_event_distribution_R.pdf
+  ✗ MISSING: 04_outputs/figures/fig12_strategic_configurations_map_or_heatmap_R.pdf
+  ✓ 05_docs/baseline_comparison_interpretation.md
+  ✓ 05_docs/temporal_validation_interpretation.md
+  ✓ 05_docs/parsimonious_model_interpretation.md
+  ✓ 05_docs/window_model_interpretation.md
+  ✓ 05_docs/strategic_configurations_interpretation.md
+  ✓ 05_docs/country_profiles_overview.md
+  ✓ 05_docs/PHASE2_VALIDATION_AND_STRATEGY_REPORT.md
+  ✓ 03_models/rf_parsimonious_strict_R.rds
+  Country profiles (.md):       22 / 22
+
+Full log: /Users/adelasantos/Documents/pan_governance_ml_clean/04_outputs/phase2_run_log.txt
+

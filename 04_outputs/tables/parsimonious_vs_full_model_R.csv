@@ -1,0 +1,4 @@
+model,n_features,RMSE,MAE,R2,note
+Parsimonious strict,15,10.374718652858277,8.539406994794417,0.14665826581319685,construct-based parsimonious model
+Full Model C,46,10.820521304561144,8.94369342275527,0.07174627910315257,full 46-variable model
+Global mean baseline,0,11.584775445638252,9.571237767116886,-0.06400965764815547,LOOCV fold-by-fold global mean — naive baseline

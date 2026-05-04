@@ -1,0 +1,28 @@
+output_file,type,source_script,status,publication_safe,uses_corrected_bootstrap,uses_deprecated_bootstrap,needs_revision,reason
+04_outputs/figures/fig01_ICI_distribution_by_year_R.pdf,figure,09_make_figures.R,generated,TRUE,FALSE,FALSE,FALSE,No bootstrap dependency; ICI panel data only
+04_outputs/figures/fig01_ICI_distribution_by_year_R.png,figure,09_make_figures.R,generated,TRUE,FALSE,FALSE,FALSE,No bootstrap dependency; ICI panel data only
+04_outputs/figures/fig02_ICI_ranking_2023_R.pdf,figure,09_make_figures.R,generated,TRUE,FALSE,FALSE,FALSE,No bootstrap dependency; 2023 ICI values only
+04_outputs/figures/fig02_ICI_ranking_2023_R.png,figure,09_make_figures.R,generated,TRUE,FALSE,FALSE,FALSE,No bootstrap dependency; 2023 ICI values only
+04_outputs/figures/fig03_observed_vs_predicted_LOOCV_R.pdf,figure,09_make_figures.R,generated,TRUE,FALSE,FALSE,FALSE,LOOCV predictions (out-of-sample); metrics from wide-format file fixed
+04_outputs/figures/fig03_observed_vs_predicted_LOOCV_R.png,figure,09_make_figures.R,generated,TRUE,FALSE,FALSE,FALSE,LOOCV predictions (out-of-sample); metrics from wide-format file fixed
+04_outputs/figures/fig04_country_prediction_error_R.pdf,figure,09_make_figures.R,generated,TRUE,FALSE,FALSE,FALSE,LOOCV country-level metrics; no bootstrap dependency
+04_outputs/figures/fig04_country_prediction_error_R.png,figure,09_make_figures.R,generated,TRUE,FALSE,FALSE,FALSE,LOOCV country-level metrics; no bootstrap dependency
+04_outputs/figures/fig05_SHAP_importance_external_strict_R.pdf,figure,09_make_figures.R,generated,TRUE,FALSE,FALSE,FALSE,SHAP permutation nsim=200; no bootstrap dependency
+04_outputs/figures/fig05_SHAP_importance_external_strict_R.png,figure,09_make_figures.R,generated,TRUE,FALSE,FALSE,FALSE,SHAP permutation nsim=200; no bootstrap dependency
+04_outputs/figures/fig06_bootstrap_loocv_uncertainty_R.pdf,figure,09_make_figures.R,needs_regeneration,TRUE,TRUE,FALSE,FALSE,Fixed: now uses bootstrap_loocv_ci95 (corrected); was fig06_bootstrap_CI_R (deprecated)
+04_outputs/figures/fig06_bootstrap_loocv_uncertainty_R.png,figure,09_make_figures.R,needs_regeneration,TRUE,TRUE,FALSE,FALSE,Fixed: now uses bootstrap_loocv_ci95 (corrected); was fig06_bootstrap_CI_R (deprecated)
+04_outputs/figures/fig06_bootstrap_CI_R.pdf,figure,09_make_figures.R,DEPRECATED,FALSE,FALSE,TRUE,TRUE,Old filename; based on deprecated bootstrap (fixed seed + in-sample bug)
+04_outputs/figures/fig06_bootstrap_CI_R.png,figure,09_make_figures.R,DEPRECATED,FALSE,FALSE,TRUE,TRUE,Old filename; based on deprecated bootstrap (fixed seed + in-sample bug)
+04_outputs/tables/table01_ICI_descriptives_by_country_R.csv,table,10_export_tables.R,generated,TRUE,FALSE,FALSE,FALSE,Descriptive stats from panel; no bootstrap dependency
+04_outputs/tables/table02_model_performance_R.csv,table,10_export_tables.R,needs_regeneration,TRUE,TRUE,FALSE,FALSE,Fixed: bootstrap section now uses corrected 1000-iter LOOCV cluster bootstrap
+04_outputs/tables/table03_SHAP_top15_predictors_R.csv,table,10_export_tables.R,generated,TRUE,FALSE,FALSE,FALSE,SHAP permutation nsim=200; no bootstrap dependency
+04_outputs/tables/table04_LOOCV_country_performance_R.csv,table,10_export_tables.R,needs_regeneration,TRUE,FALSE,FALSE,FALSE,Fixed: column names mean_ICI_observed/mean_ICI_predicted corrected
+04_outputs/tables/table05_variable_roles_appendix_R.csv,table,10_export_tables.R,needs_regeneration,TRUE,FALSE,FALSE,FALSE,Fixed: filter(in_model_C==TRUE) and correct column names used
+04_outputs/tables/bootstrap_loocv_ci95_external_strict_R.csv,intermediate,12_bootstrap_loocv_uncertainty.R,generated,TRUE,TRUE,FALSE,FALSE,Corrected bootstrap: 1000 iter cluster-by-country; RMSE CI=[9.12;12.52]
+04_outputs/tables/bootstrap_loocv_results_external_strict_R.csv,intermediate,12_bootstrap_loocv_uncertainty.R,generated,TRUE,TRUE,FALSE,FALSE,Corrected bootstrap raw results; RMSE sd=0.89 (real variance confirmed)
+04_outputs/tables/audit_variable_risk_matrix_R.csv,intermediate,00_audit_bootstrap_circularity.R,generated,TRUE,FALSE,FALSE,FALSE,Circularity audit PASSED: 0 forbidden variables in Model C; 41 approved predictors
+05_docs/audit_bootstrap_circularity_report.md,report,00_audit_bootstrap_circularity.R,generated,TRUE,FALSE,FALSE,FALSE,Bootstrap bugs documented; circularity audit PASSED; deprecations logged
+04_outputs/_deprecated_bootstrap/INVALID_bootstrap_ci95_external_strict_R.csv,intermediate,07_bootstrap_sensitivity.R,DEPRECATED,FALSE,FALSE,TRUE,FALSE,Two bugs: fixed seed inside loop + in-sample prediction; outputs invalid
+04_outputs/_deprecated_bootstrap/INVALID_bootstrap_results_external_strict_R.csv,intermediate,07_bootstrap_sensitivity.R,DEPRECATED,FALSE,FALSE,TRUE,FALSE,Two bugs: fixed seed inside loop + in-sample prediction; outputs invalid
+04_outputs/_deprecated_bootstrap/INVALID_fig06_bootstrap_CI_R.pdf,figure,07_bootstrap_sensitivity.R,DEPRECATED,FALSE,FALSE,TRUE,FALSE,Generated from invalid bootstrap; RMSE=7.76 (in-sample artifact; true LOOCV=10.82)
+04_outputs/_deprecated_bootstrap/INVALID_fig06_bootstrap_CI_R.png,figure,07_bootstrap_sensitivity.R,DEPRECATED,FALSE,FALSE,TRUE,FALSE,Generated from invalid bootstrap; RMSE=7.76 (in-sample artifact; true LOOCV=10.82)

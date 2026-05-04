@@ -1,0 +1,4 @@
+model,n_features,n_obs,R2_oob,RMSE_oob,note
+A_internal,56,286,0.8787,3.9181,Diagnóstico únicamente — incluye componentes ICI
+B_external,48,286,0.7069,6.0913,Predictores externos sin componentes ICI
+C_external_strict,46,286,0.6945,6.2187,MODELO PUBLICACIÓN — máxima exclusión de variables problemáticas

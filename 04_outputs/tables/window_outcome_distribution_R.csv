@@ -1,0 +1,6 @@
+outcome,n_total,n_events,prevalence
+delta_ICI,264,264,1
+positive_shift_5,264,46,0.17424242424242425
+positive_shift_10,264,14,0.05303030303030303
+legal_shift_5,264,68,0.25757575757575757
+norm_shift_10,264,23,0.08712121212121213

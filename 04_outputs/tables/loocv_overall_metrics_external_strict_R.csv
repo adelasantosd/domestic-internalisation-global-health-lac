@@ -1,0 +1,2 @@
+RMSE,MAE,R2,n_obs,n_countries,model,note
+10.8205,8.9437,0.0717,286,22,rf_external_strict,"Leave-One-Country-Out CV (Modelo C, publicación)"
