@@ -45,7 +45,7 @@ The Python exploratory work is preserved in `_archive/python_exploratory_not_for
 ## Project Structure
 
 ```
-pan_governance_ml_clean/
+domestic-internalisation-global-health-lac/
 ├── 00_run_all.R                          # Master runner script (execute this)
 ├── README.md                             # This file
 ├── pan_governance_ml_clean.Rproj         # RStudio project file
