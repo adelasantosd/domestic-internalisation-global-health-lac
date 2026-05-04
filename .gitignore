@@ -37,3 +37,6 @@ temp/
 01_data/raw/dah/IHME_DAH_1990_2025.CSV
 01_data/raw/fiscal_imf/Copia de IMF_FISCALDECENTRALIZATION.csv
 01_data/raw/vdem/01_data:raw:vdem:V-Dem-CY-Full+Others-v15.csv
+
+.Rapp.history
+
